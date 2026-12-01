@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-30T09:25:20.199Z",
+  "status": "passed",
+  "checks": [
+    "Superadmin, assigned admin and staff can read an existing learner summary",
+    "Teacher, unassigned admin, invalid learner and missing learner cannot read balances",
+    "Summary includes more than 100 fees and agrees with independent MySQL totals rather than a list page",
+    "Collectible search filters before pagination, includes partial debts, and enforces role and branch scope",
+    "Cancelled bill is excluded without changing the remaining active fees",
+    "Mixed currencies produce an explicit incomplete result, never a fabricated VND total"
+  ],
+  "realMySQL": true,
+  "realAuthAndFinance": true,
+  "sourceBusinessDataUnchanged": true,
+  "temporaryResourcesCleaned": true,
+  "failure": null
+}

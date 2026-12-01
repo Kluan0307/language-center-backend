@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-01T09:27:27.216Z",
+  "rows": [
+    {
+      "role": "SUPER_ADMIN",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 292,
+      "mainX": 260
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 16,
+      "mainX": 0
+    },
+    {
+      "role": "ADMIN",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 292,
+      "mainX": 260
+    },
+    {
+      "role": "ADMIN",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 16,
+      "mainX": 0
+    },
+    {
+      "role": "ADMIN",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 292,
+      "mainX": 260
+    },
+    {
+      "role": "ADMIN",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "charts": [
+        "Thu ròng trong 6 tháng"
+      ],
+      "hasFinance": true,
+      "titleX": 16,
+      "mainX": 0
+    },
+    {
+      "role": "STAFF",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "charts": [],
+      "hasFinance": false,
+      "titleX": 292,
+      "mainX": 260
+    },
+    {
+      "role": "STAFF",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "charts": [],
+      "hasFinance": false,
+      "titleX": 16,
+      "mainX": 0
+    },
+    {
+      "role": "TEACHER",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "charts": [],
+      "hasFinance": false,
+      "titleX": 292,
+      "mainX": 260
+    },
+    {
+      "role": "TEACHER",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "charts": [],
+      "hasFinance": false,
+      "titleX": 16,
+      "mainX": 0
+    }
+  ],
+  "errors": [],
+  "containers": [
+    {
+      "service": "academic-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "api-gateway",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "assistant-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "auth-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "finance-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "mysql",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "teaching-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "web-admin",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "website",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    }
+  ],
+  "businessFormsSubmitted": false,
+  "expectedAuthenticationWrites": "Normal login last_login and session metadata only"
+}

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": [
+    "Consistent reporting fixtures prepared only in isolated MySQL clone",
+    "Lead cohorts, first conversion dates, unique profiles and transfer-excluded enrollment counts agree",
+    "Admission detail populations reconcile without inventing legacy conversion dates",
+    "Four admission groupings preserve cohort totals",
+    "Completed-session roster respects exclusive enrollment-period end and separates unrecorded from absent",
+    "Latest confirmed outcomes exclude reopened results and drill down to exact class",
+    "Debt is calculated per bill from receipt-minus-correction without netting unrelated credit",
+    "Debt aging, cancelled exclusions, cache discrepancies and paginated bill totals agree",
+    "Every new endpoint enforces manager-only roles through real Spring Security",
+    "Unassigned admin cannot request another branch even with known IDs",
+    "All-assigned aggregation remains inside assigned branches",
+    "Invalid grouping, aging and pagination fail explicitly",
+    "Branch comparison preserves assigned scope, empty branches, previous period and manager-only access",
+    "Branch cash comparison retains a valid negative prior-period refund rather than inventing a percentage",
+    "Full lead CSV exceeds one page and neutralizes formula-like names while retaining exact cohort",
+    "Full conversion CSV preserves conversion-event population rather than exporting the lead cohort",
+    "Full training CSV contains every filtered class, not the first interactive page",
+    "Full debt CSV reconciles every bill and credit with scoped report totals",
+    "Full cash CSV retains all receipt/correction rows, signs and exact report net",
+    "All full exports independently enforce role and branch authorization",
+    "Oversized full export returns an explicit error instead of a silently truncated CSV",
+    "Debt report rejects mixed-currency totals"
+  ],
+  "isolatedMySql": true,
+  "sourceBusinessUnchanged": true
+}

@@ -1,0 +1,1 @@
+{"checkedAt":"2026-12-01T14:39:48.217351600Z","synthetic":true,"bills":10000,"payments":20000,"corrections":13333,"activeBills":9000,"distinctStudents":5000,"debt":5550000.00,"paid":3450000.00,"reportQueries":1,"firstSequentialReportMs":120.4747,"independentMoneyParity":true,"scopeIsolation":true,"note":"SQL-only test; not an API throughput measurement"}

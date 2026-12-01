@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "shared course selected before any branch is chosen",
+    "program matches selected course",
+    "choosing branch preserves compatible shared course",
+    "client navigation to generic form clears prior course",
+    "another course CTA preselects the new course",
+    "prefilled form fits mobile viewport",
+    "class CTA retains course, branch and class",
+    "invalid course cannot be preselected",
+    "no uncaught browser runtime exceptions"
+  ],
+  "skipped": [],
+  "leadSubmitted": false
+}

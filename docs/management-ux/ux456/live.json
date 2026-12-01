@@ -1,0 +1,442 @@
+{
+  "checkedAt": "2026-11-30T16:12:14.042Z",
+  "rows": [
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Tạo buổi học từ lịch tuần"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/leads?workQueue=leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 20,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/support-requests?workQueue=support",
+      "route": "/support-requests",
+      "heading": "Hỗ trợ học viên",
+      "rows": 8,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/classes?classId=56&branchId=4",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/grades?classId=56&branchId=4",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/students?studentId=803&branchId=2",
+      "route": "/students",
+      "heading": "Học viên",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm học viên"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Tạo buổi học từ lịch tuần"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền",
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/leads?workQueue=leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 5,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/support-requests?workQueue=support",
+      "route": "/support-requests",
+      "heading": "Hỗ trợ học viên",
+      "rows": 2,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/classes?classId=26&branchId=1",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/grades?classId=26&branchId=1",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/students?studentId=801&branchId=1",
+      "route": "/students",
+      "heading": "Học viên",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm học viên"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thu tiền",
+        "Thu tiền"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/leads?workQueue=leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 5,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/support-requests?workQueue=support",
+      "route": "/support-requests",
+      "heading": "Hỗ trợ học viên",
+      "rows": 2,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/classes?classId=26&branchId=1",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/students?studentId=801&branchId=1",
+      "route": "/students",
+      "heading": "Học viên",
+      "rows": 10,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Thêm học viên"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan giảng dạy",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-classes",
+      "route": "/my-classes",
+      "heading": "Lớp của tôi",
+      "rows": 5,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-schedule",
+      "route": "/my-schedule",
+      "heading": "Lịch dạy của tôi",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/attendance",
+      "route": "/attendance",
+      "heading": "Điểm danh",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [
+        "Chọn buổi để điểm danh"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/grades",
+      "route": "/grades",
+      "heading": "Bảng điểm",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-classes?classId=25&branchId=1",
+      "route": "/my-classes",
+      "heading": "Lớp của tôi",
+      "rows": 5,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/grades?classId=25&branchId=1",
+      "route": "/grades",
+      "heading": "Bảng điểm",
+      "rows": 0,
+      "badges": [],
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    }
+  ],
+  "errors": [],
+  "businessFormsSubmitted": false,
+  "notes": "Existing local accounts used once for read-only UI audit. No password/config changed."
+}

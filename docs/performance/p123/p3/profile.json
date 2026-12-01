@@ -1,0 +1,454 @@
+{
+  "checkedAt": "2026-12-01T10:21:09.817Z",
+  "variant": "p3",
+  "semanticParityWithBaseline": true,
+  "records": [
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 0,
+      "elapsedMs": 597.8726999999926,
+      "sqlStatements": 11,
+      "databaseMs": 6.791699999999992,
+      "rowsExamined": 972,
+      "serverTiming": "app;dur=596.327, sql;dur=11.808, pool;dur=0.824, auth;dur=281.123, queries;desc=\"6\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 1,
+      "elapsedMs": 43.5226999999868,
+      "sqlStatements": 5,
+      "databaseMs": 1.2151000000000067,
+      "rowsExamined": 4,
+      "serverTiming": "app;dur=32.398, sql;dur=0.000, pool;dur=0.000, auth;dur=23.705, queries;desc=\"0\""
+    },
+    {
+      "actor": 0,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 0,
+      "elapsedMs": 559.7856000000029,
+      "sqlStatements": 6,
+      "databaseMs": 5.373900000000006,
+      "rowsExamined": 303,
+      "serverTiming": "app;dur=552.311, sql;dur=6.498, pool;dur=0.695, auth;dur=229.214, queries;desc=\"1\""
+    },
+    {
+      "actor": 0,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 1,
+      "elapsedMs": 59.63960000000952,
+      "sqlStatements": 5,
+      "databaseMs": 1.6436999999999955,
+      "rowsExamined": 4,
+      "serverTiming": "app;dur=42.943, sql;dur=0.000, pool;dur=0.000, auth;dur=29.992, queries;desc=\"0\""
+    },
+    {
+      "actor": 0,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 0,
+      "elapsedMs": 71.24559999999474,
+      "sqlStatements": 10,
+      "databaseMs": 12.84429999999999,
+      "rowsExamined": 4683,
+      "serverTiming": "app;dur=61.096, sql;dur=15.031, pool;dur=0.512, auth;dur=21.724, queries;desc=\"5\""
+    },
+    {
+      "actor": 0,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 1,
+      "elapsedMs": 69.76230000000214,
+      "sqlStatements": 10,
+      "databaseMs": 13.278999999999996,
+      "rowsExamined": 4683,
+      "serverTiming": "app;dur=58.604, sql;dur=15.014, pool;dur=0.079, auth;dur=24.622, queries;desc=\"5\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 0,
+      "elapsedMs": 310.9832000000024,
+      "sqlStatements": 11,
+      "databaseMs": 8.289500000000004,
+      "rowsExamined": 1223,
+      "serverTiming": "app;dur=308.205, sql;dur=12.200, pool;dur=0.921, auth;dur=159.279, queries;desc=\"6\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 1,
+      "elapsedMs": 43.88199999999779,
+      "sqlStatements": 5,
+      "databaseMs": 1.4609000000000094,
+      "rowsExamined": 4,
+      "serverTiming": "app;dur=32.291, sql;dur=0.000, pool;dur=0.000, auth;dur=22.827, queries;desc=\"0\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 0,
+      "elapsedMs": 67.28569999999308,
+      "sqlStatements": 7,
+      "databaseMs": 15.246099999999998,
+      "rowsExamined": 1630,
+      "serverTiming": "app;dur=59.091, sql;dur=15.524, pool;dur=0.436, auth;dur=21.997, queries;desc=\"2\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 1,
+      "elapsedMs": 48.223400000002584,
+      "sqlStatements": 5,
+      "databaseMs": 1.2425000000000068,
+      "rowsExamined": 4,
+      "serverTiming": "app;dur=28.680, sql;dur=0.000, pool;dur=0.000, auth;dur=22.010, queries;desc=\"0\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 0,
+      "elapsedMs": 88.18270000000484,
+      "sqlStatements": 11,
+      "databaseMs": 16.443899999999985,
+      "rowsExamined": 2786,
+      "serverTiming": "app;dur=76.039, sql;dur=19.416, pool;dur=0.513, auth;dur=31.772, queries;desc=\"6\""
+    },
+    {
+      "actor": 0,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 1,
+      "elapsedMs": 36.57420000000275,
+      "sqlStatements": 5,
+      "databaseMs": 1.2281999999999869,
+      "rowsExamined": 4,
+      "serverTiming": "app;dur=26.378, sql;dur=0.000, pool;dur=0.000, auth;dur=20.841, queries;desc=\"0\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 0,
+      "elapsedMs": 106.94140000001062,
+      "sqlStatements": 12,
+      "databaseMs": 3.485299999999995,
+      "rowsExamined": 310,
+      "serverTiming": "app;dur=100.162, sql;dur=4.881, pool;dur=0.476, auth;dur=24.514, queries;desc=\"7\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 1,
+      "elapsedMs": 38.813300000008894,
+      "sqlStatements": 5,
+      "databaseMs": 1.3906000000000063,
+      "rowsExamined": 6,
+      "serverTiming": "app;dur=28.493, sql;dur=0.000, pool;dur=0.000, auth;dur=24.381, queries;desc=\"0\""
+    },
+    {
+      "actor": 1,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 0,
+      "elapsedMs": 49.39969999999448,
+      "sqlStatements": 6,
+      "databaseMs": 2.3060000000000116,
+      "rowsExamined": 80,
+      "serverTiming": "app;dur=39.150, sql;dur=2.737, pool;dur=0.503, auth;dur=23.508, queries;desc=\"1\""
+    },
+    {
+      "actor": 1,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 1,
+      "elapsedMs": 45.73110000000452,
+      "sqlStatements": 5,
+      "databaseMs": 1.5815000000000055,
+      "rowsExamined": 6,
+      "serverTiming": "app;dur=34.608, sql;dur=0.000, pool;dur=0.000, auth;dur=27.193, queries;desc=\"0\""
+    },
+    {
+      "actor": 1,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 0,
+      "elapsedMs": 54.573199999998906,
+      "sqlStatements": 10,
+      "databaseMs": 8.581400000000002,
+      "rowsExamined": 1069,
+      "serverTiming": "app;dur=44.408, sql;dur=10.013, pool;dur=0.423, auth;dur=21.909, queries;desc=\"5\""
+    },
+    {
+      "actor": 1,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 1,
+      "elapsedMs": 63.56980000001204,
+      "sqlStatements": 10,
+      "databaseMs": 8.717500000000001,
+      "rowsExamined": 1069,
+      "serverTiming": "app;dur=55.111, sql;dur=10.613, pool;dur=0.048, auth;dur=27.798, queries;desc=\"5\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 0,
+      "elapsedMs": 53.85429999999178,
+      "sqlStatements": 11,
+      "databaseMs": 4.406100000000009,
+      "rowsExamined": 350,
+      "serverTiming": "app;dur=44.028, sql;dur=5.996, pool;dur=0.546, auth;dur=24.093, queries;desc=\"6\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 1,
+      "elapsedMs": 40.10659999999916,
+      "sqlStatements": 5,
+      "databaseMs": 1.6614000000000146,
+      "rowsExamined": 6,
+      "serverTiming": "app;dur=30.787, sql;dur=0.000, pool;dur=0.000, auth;dur=24.310, queries;desc=\"0\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 0,
+      "elapsedMs": 51.84910000000673,
+      "sqlStatements": 7,
+      "databaseMs": 5.9214999999999804,
+      "rowsExamined": 410,
+      "serverTiming": "app;dur=43.104, sql;dur=6.193, pool;dur=0.392, auth;dur=21.242, queries;desc=\"2\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 1,
+      "elapsedMs": 39.81919999999809,
+      "sqlStatements": 5,
+      "databaseMs": 1.3731000000000222,
+      "rowsExamined": 6,
+      "serverTiming": "app;dur=30.252, sql;dur=0.000, pool;dur=0.000, auth;dur=22.941, queries;desc=\"0\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 0,
+      "elapsedMs": 53.66620000000694,
+      "sqlStatements": 11,
+      "databaseMs": 7.241700000000009,
+      "rowsExamined": 525,
+      "serverTiming": "app;dur=44.886, sql;dur=8.695, pool;dur=0.430, auth;dur=22.464, queries;desc=\"6\""
+    },
+    {
+      "actor": 1,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 1,
+      "elapsedMs": 40.847200000003795,
+      "sqlStatements": 5,
+      "databaseMs": 1.3689000000000249,
+      "rowsExamined": 6,
+      "serverTiming": "app;dur=29.657, sql;dur=0.000, pool;dur=0.000, auth;dur=23.719, queries;desc=\"0\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 0,
+      "elapsedMs": 56.502800000002026,
+      "sqlStatements": 12,
+      "databaseMs": 5.3019999999999925,
+      "rowsExamined": 309,
+      "serverTiming": "app;dur=47.637, sql;dur=7.991, pool;dur=0.453, auth;dur=25.818, queries;desc=\"7\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/stats/overview",
+      "repeat": 1,
+      "elapsedMs": 32.77740000000631,
+      "sqlStatements": 5,
+      "databaseMs": 1.151200000000017,
+      "rowsExamined": 8,
+      "serverTiming": "app;dur=23.198, sql;dur=0.000, pool;dur=0.000, auth;dur=19.587, queries;desc=\"0\""
+    },
+    {
+      "actor": 2,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 0,
+      "elapsedMs": 70.5905000000057,
+      "sqlStatements": 6,
+      "databaseMs": 3.919700000000006,
+      "rowsExamined": 83,
+      "serverTiming": "app;dur=60.822, sql;dur=2.865, pool;dur=0.652, auth;dur=41.315, queries;desc=\"1\""
+    },
+    {
+      "actor": 2,
+      "service": "finance",
+      "route": "/reports/cash",
+      "repeat": 1,
+      "elapsedMs": 61.08320000000822,
+      "sqlStatements": 5,
+      "databaseMs": 1.758800000000008,
+      "rowsExamined": 8,
+      "serverTiming": "app;dur=44.235, sql;dur=0.000, pool;dur=0.000, auth;dur=32.987, queries;desc=\"0\""
+    },
+    {
+      "actor": 2,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 0,
+      "elapsedMs": 49.70329999999376,
+      "sqlStatements": 10,
+      "databaseMs": 6.854000000000013,
+      "rowsExamined": 1075,
+      "serverTiming": "app;dur=42.049, sql;dur=7.564, pool;dur=0.409, auth;dur=22.687, queries;desc=\"5\""
+    },
+    {
+      "actor": 2,
+      "service": "finance",
+      "route": "/reports/debt",
+      "repeat": 1,
+      "elapsedMs": 45.08090000000084,
+      "sqlStatements": 10,
+      "databaseMs": 6.9709,
+      "rowsExamined": 1075,
+      "serverTiming": "app;dur=37.020, sql;dur=8.356, pool;dur=0.084, auth;dur=17.548, queries;desc=\"5\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 0,
+      "elapsedMs": 41.88310000000638,
+      "sqlStatements": 11,
+      "databaseMs": 3.4632000000000005,
+      "rowsExamined": 345,
+      "serverTiming": "app;dur=32.987, sql;dur=4.184, pool;dur=0.375, auth;dur=18.946, queries;desc=\"6\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/admissions",
+      "repeat": 1,
+      "elapsedMs": 33.32399999999325,
+      "sqlStatements": 5,
+      "databaseMs": 1.2774,
+      "rowsExamined": 8,
+      "serverTiming": "app;dur=25.030, sql;dur=0.000, pool;dur=0.000, auth;dur=19.155, queries;desc=\"0\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 0,
+      "elapsedMs": 75.70279999999912,
+      "sqlStatements": 7,
+      "databaseMs": 6.668199999999985,
+      "rowsExamined": 412,
+      "serverTiming": "app;dur=68.123, sql;dur=6.021, pool;dur=0.485, auth;dur=44.423, queries;desc=\"2\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/training",
+      "repeat": 1,
+      "elapsedMs": 31.340500000005704,
+      "sqlStatements": 5,
+      "databaseMs": 1.3212000000000046,
+      "rowsExamined": 8,
+      "serverTiming": "app;dur=23.770, sql;dur=0.000, pool;dur=0.000, auth;dur=18.439, queries;desc=\"0\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 0,
+      "elapsedMs": 44.16349999999511,
+      "sqlStatements": 11,
+      "databaseMs": 6.248099999999994,
+      "rowsExamined": 522,
+      "serverTiming": "app;dur=36.512, sql;dur=7.533, pool;dur=0.367, auth;dur=17.639, queries;desc=\"6\""
+    },
+    {
+      "actor": 2,
+      "service": "academic",
+      "route": "/reports/branches",
+      "repeat": 1,
+      "elapsedMs": 32.10160000000906,
+      "sqlStatements": 5,
+      "databaseMs": 1.1698999999999842,
+      "rowsExamined": 8,
+      "serverTiming": "app;dur=24.495, sql;dur=0.000, pool;dur=0.000, auth;dur=19.202, queries;desc=\"0\""
+    }
+  ],
+  "checks": [
+    {
+      "service": "academic",
+      "route": "/stats/overview",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "service": "finance",
+      "route": "/reports/cash",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "service": "finance",
+      "route": "/reports/debt",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "service": "academic",
+      "route": "/reports/admissions",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "service": "academic",
+      "route": "/reports/training",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "service": "academic",
+      "route": "/reports/branches",
+      "foreignStatus": 404,
+      "anonymousStatus": 401
+    },
+    {
+      "route": "/public/audiences",
+      "publicRepeatedResponseEqual": true
+    },
+    {
+      "route": "/public/catalog/COURSE",
+      "publicRepeatedResponseEqual": true
+    },
+    {
+      "route": "/public/catalog/PROGRAM",
+      "publicRepeatedResponseEqual": true
+    }
+  ],
+  "notes": "SQL count/time include real Auth SELECTs on the isolated shared database; diagnostic Server-Timing is per business service. Timings are sequential diagnostics, not capacity results."
+}

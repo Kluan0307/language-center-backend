@@ -70,6 +70,9 @@ public class AuthController {
     return ResponseEntity.ok(authService.getByUsername(authentication.getName()));
   }
 
+  @GetMapping("/session")
+  public AuthService.SessionResponse session(Authentication authentication){return authService.session(authentication.getName());}
+
   @GetMapping("/teachers")
   public List<TeacherResponse> teachers(
       Authentication authentication, @RequestParam(required = false) Long branchId) {

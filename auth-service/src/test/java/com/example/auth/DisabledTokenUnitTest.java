@@ -14,8 +14,7 @@ class DisabledTokenUnitTest {
   void disabledUserCannotAuthenticateWithAnExistingToken() throws Exception {
     var jwt = mock(JwtUtil.class);
     var users = mock(CustomUserDetailsService.class);
-    when(jwt.extractUsername("old")).thenReturn("staff");
-    when(jwt.validateToken("old", "staff")).thenReturn(true);
+    when(jwt.verify("old")).thenReturn(new JwtUtil.VerifiedToken("staff",1L,0));
     when(users.loadUserByUsername("staff"))
         .thenReturn(
             User.withUsername("staff").password("hash").roles("STAFF").disabled(true).build());

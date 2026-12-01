@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-01T15:25:08.266Z",
+  "healthyContainers": 10,
+  "temporaryLoadContainers": 0,
+  "applicationImagesChanged": false,
+  "loadTrafficSent": false,
+  "acceptance": "blocked-before-load",
+  "validation": {
+    "nodeTests": 6,
+    "k6CompileOnly": true
+  },
+  "note": "No disposable load stack created; application data and service images were not mutated by RDS8 tooling"
+}

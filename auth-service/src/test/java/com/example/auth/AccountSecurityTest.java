@@ -98,6 +98,13 @@ class AccountSecurityTest {
     SecurityContextHolder.clearContext();
   }
 
+  @Test void minimalSessionMatchesCurrentPersonnelAuthorizationFields(){
+    for(var role:List.of(Role.SUPER_ADMIN,Role.ADMIN,Role.STAFF,Role.TEACHER)){
+      var account=account(role,1L,2L);actor(account);var me=auth.getByUsername(account.getUsername());var session=auth.session(account.getUsername());
+      assertEquals(me.getAccountId(),session.accountId());assertEquals(me.getProfileId(),session.profileId());assertEquals(me.getBranchId(),session.branchId());assertEquals(me.getBranchIds(),session.branchIds());assertEquals(me.getRole(),session.role());assertEquals(me.getUsername(),session.username());assertEquals(Boolean.TRUE.equals(me.getStatus()),session.status());assertEquals(me.isMustChangePassword(),session.mustChangePassword());
+    }
+  }
+
   @Test
   void unknownUsernameUsesAuthenticationProviderAndReturnsGenericFailure() {
     var request = new LoginRequest();

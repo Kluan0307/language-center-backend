@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-11-29T16:52:45.426Z",
+  "rows": [
+    {
+      "service": "academic-service",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "api-gateway",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "assistant-service",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "auth-service",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "finance-service",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "mysql",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "teaching-service",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "web-admin",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    },
+    {
+      "service": "website",
+      "status": "running",
+      "health": "healthy",
+      "currentImageMatches": true
+    }
+  ],
+  "temporaryAcceptanceContainers": 0
+}

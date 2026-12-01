@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-11-30T02:37:56.737Z",
+  "status": "passed",
+  "checks": [
+    {
+      "role": "SUPER_ADMIN",
+      "summaryHttp": 200
+    },
+    {
+      "role": "ADMIN",
+      "summaryHttp": 200
+    },
+    {
+      "role": "STAFF",
+      "summaryHttp": 200
+    },
+    {
+      "role": "TEACHER",
+      "summaryHttp": 403
+    }
+  ],
+  "containers": [
+    {
+      "service": "academic-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "api-gateway",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "assistant-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "auth-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "finance-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "mysql",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "teaching-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "web-admin",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "website",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    }
+  ],
+  "temporaryAcceptanceContainers": 0,
+  "businessFormsSubmitted": false
+}

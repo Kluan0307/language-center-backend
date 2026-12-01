@@ -31,7 +31,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
   private boolean passwordRoute(HttpServletRequest request) {
     String path = request.getServletPath();
     if (path == null || path.isEmpty()) path = request.getRequestURI();
-    return ("GET".equals(request.getMethod()) && path.equals("/api/v1/auth/me"))
+    return ("GET".equals(request.getMethod()) && (path.equals("/api/v1/auth/me")||path.equals("/api/v1/auth/session")))
         || ("POST".equals(request.getMethod())
             && (path.equals("/api/v1/auth/me/password")
                 || path.equals("/api/v1/auth/me/logout-all")));
@@ -54,17 +54,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     String token = authHeader.substring(7); // bỏ chữ "Bearer " (7 ký tự)
 
     try {
-      String username = jwtUtil.extractUsername(token);
+      var verified=jwtUtil.verify(token);
+      String username = verified.username();
 
       if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
         UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
         if (userDetails.isEnabled()
             && userDetails.isAccountNonLocked()
-            && jwtUtil.validateToken(token, username)
             && userDetails instanceof AccountPrincipal principal
-            && principal.accountId().equals(jwtUtil.extractAccountId(token))
-            && principal.sessionVersion() == jwtUtil.extractSessionVersion(token)) {
+            && principal.accountId().equals(verified.accountId())
+            && principal.sessionVersion() == verified.sessionVersion()) {
           if (principal.mustChangePassword() && !passwordRoute(request)) {
             response.setStatus(403);
             response.setContentType("application/json;charset=UTF-8");

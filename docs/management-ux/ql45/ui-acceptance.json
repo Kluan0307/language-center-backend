@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-11-27T17:43:56.597Z",
+  "status": "passed",
+  "syntheticOnly": true,
+  "checks": [
+    "attendance entry guides users to actual schedule",
+    "class attendance selects actual session, retains class and branch",
+    "class secondary actions are grouped",
+    "class with no real sessions explains preparation instead of recording by date",
+    "bound class defaults to scheme and hides legacy exam picker",
+    "return label identifies class workspace",
+    "entry disabled before confirmed workflow",
+    "preview failure keeps entry disabled",
+    "submitted workflow explains disabled mutations",
+    "locked entry links to workflow without changing it",
+    "unbound class retains legacy grade board",
+    "binding failure does not silently select legacy board",
+    "exam selection preserves return context",
+    "attendance return identifies dashboard",
+    "dirty attendance return requires confirmation and creates no record",
+    "double save records one actual-session attendance",
+    "authorized manager can continue from saved attendance to grades",
+    "teacher attendance entry opens personal teaching schedule",
+    "substitute with session-only permission has no whole-class grade link",
+    "staff attendance does not expose grade action",
+    "attendance page fits 390px",
+    "no uncaught browser errors or unhandled fixture APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "notes": "Only isolated fixture APIs received attendance form writes. Existing local business data unchanged."
+}

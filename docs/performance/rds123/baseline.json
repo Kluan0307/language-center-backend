@@ -1,0 +1,55 @@
+{
+  "capturedAt": "2026-12-01T14:02:02.350Z",
+  "dataset": {
+    "students": 403,
+    "leads": 82,
+    "school_classes": 40,
+    "class_sessions": 320,
+    "enrollments": 433,
+    "enrollment_periods": 433,
+    "attendances": 1869,
+    "tuition": 433,
+    "payments": 299,
+    "payment_corrections": 0,
+    "final_results": 0
+  },
+  "schemaSha256": "7eaf3941abd84ce5117a84ffde399cc5aad0f5fd3dfb72da3c3e6c2333f044eb",
+  "images": {
+    "academic-service": "sha256:1a28c388e3c26fa68c8b39a399ed8d09b18e46297799924238a11b8cfdd25c1b",
+    "api-gateway": "sha256:b47eae43ff105746d4fba120d5fdb8400f5feef866b8f3fc4a697af4abc00687",
+    "assistant-service": "sha256:5ea971c736cc29524b44bd1aba782f98c4a949eec65c9d5a81989e6a0841fd59",
+    "auth-service": "sha256:e88d3f5df5b124d4f4086bdce8b8ab522cf5b47a7ed074180f2c1bfe5ab6c297",
+    "finance-service": "sha256:4a77bcd3c56d7ba344a924ce5b491217c248d1d69693ecc7ce710912f948cf5e",
+    "mysql": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "redis": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "teaching-service": "sha256:6ea3318a00ab5e2905236b03ce41aeed9b611c566f20e15134b3d621e8e6a5ce",
+    "web-admin": "sha256:8bb02779eb08ced1d57dd582af57b43dcf7adab57ca3c81ffe50e2a440846eba",
+    "website": "sha256:1bc273f38bd8d5429803b7c6d1024b99c0731da39715602f1be4a06ac4fe5cc0"
+  },
+  "roles": [
+    {
+      "role": "SUPER_ADMIN",
+      "count": 1
+    },
+    {
+      "role": "ADMIN",
+      "count": 2
+    },
+    {
+      "role": "STAFF",
+      "count": 8
+    },
+    {
+      "role": "TEACHER",
+      "count": 8
+    },
+    {
+      "role": "STUDENT",
+      "count": 401
+    }
+  ],
+  "limitations": [
+    "No official final_results: training-result workload is not representative; cannot accept full system capacity on this dataset"
+  ],
+  "businessDataWritten": false
+}

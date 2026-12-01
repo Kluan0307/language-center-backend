@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-01T15:20:27.158Z",
+  "status": "blocked-before-load",
+  "trafficSent": false,
+  "environment": {
+    "freeHostMemoryMiB": 1133,
+    "hostMemoryMiB": 16022,
+    "dockerCpus": 12,
+    "dockerMemoryMiB": 7761
+  },
+  "dataset": {
+    "students": 403,
+    "leads": 82,
+    "school_classes": 40,
+    "enrollments": 433,
+    "class_sessions": 320,
+    "attendances": 1869,
+    "tuition": 433,
+    "payments": 299,
+    "payment_corrections": 0,
+    "final_results": 0
+  },
+  "blockers": [
+    "Need at least 3072 MiB free host RAM for the additional isolated stack"
+  ],
+  "datasetWarnings": [
+    "Current copied dataset is not representative of larger report workloads; need >=1000 students plus legitimate result revisions and refund/void cases on a separate benchmark dataset"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-11-29T16:05:42.097Z",
+  "stages": [
+    "TB1",
+    "TB2",
+    "TB3"
+  ],
+  "status": "passed",
+  "academicTests": {
+    "suites": 45,
+    "tests": 370,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTests": 141,
+  "isolatedMySQLChecks": 12,
+  "syntheticBrowserChecks": 12,
+  "regressionBrowserChecks": 44,
+  "readOnlyLive": {
+    "roles": 4,
+    "pages": 19,
+    "errors": 0,
+    "businessFormsSubmitted": false
+  },
+  "migration": {
+    "checkedAt": "2026-11-29T15:59:45.803Z",
+    "migration": "V034",
+    "existingTablesVerified": 100,
+    "existingRowsUnchanged": true,
+    "privateBackupCreated": true,
+    "addedTables": [
+      "management_event_outbox",
+      "management_notifications"
+    ]
+  },
+  "docker": [
+    {
+      "service": "academic-service",
+      "healthy": true,
+      "image": "sha256:69eb708faadfed802b9ca8a8117f0a4cce8d837f2308e672998ab2765548ba38"
+    },
+    {
+      "service": "web-admin",
+      "healthy": true,
+      "image": "sha256:bc5a25ec20d39129ed02931e04596cc71c067bcac56d5ca5957e909fdca4bf9b"
+    }
+  ],
+  "next": "TB4: bell and inbox UI; TB5: remaining event sources; TB6: broader acceptance"
+}

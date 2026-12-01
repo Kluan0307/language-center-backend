@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "checks": [
+    "transferred registration shows canonical bill and current class",
+    "canonical lookup uses original class and registration",
+    "registration fee workspace fits 390px",
+    "review step creates no payment",
+    "review shows the partial balance",
+    "payment confirmation fits 390px",
+    "double confirmation creates one payment for the exact bill",
+    "balance change returns to editing and retains amount",
+    "lost response retries the frozen request without a second receipt",
+    "pending delivery does not guess another student bill",
+    "delivery retry uses existing registration instead of re-enrollment",
+    "denied registration exposes no collection button",
+    "website choices display names instead of raw slugs",
+    "intake primary action opens the exact registration",
+    "website choices display names instead of raw slugs",
+    "missing assessment keeps final confirmation disabled",
+    "assessment journey retains selected class in the return path",
+    "registration preselects learner and class without bypassing entry",
+    "registration form fits 390px",
+    "invalid registration does not fall back to unrelated fee list",
+    "teacher route guard still rejects finance",
+    "no uncaught browser errors"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 3,
+  "uniqueReceipts": 2
+}

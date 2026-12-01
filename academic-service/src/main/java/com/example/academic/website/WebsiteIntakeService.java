@@ -98,6 +98,7 @@ public class WebsiteIntakeService {
     lead.setUpdatedAt(now);leads.saveAndFlush(lead);
     var event=new LeadActivity();event.setLeadId(lead.getId());event.setAction(fresh?"CREATED":"WEBSITE_INQUIRY");event.setNote(description);event.setChannel("WEBSITE");event.setNewStatus(lead.getStatus().name());event.setAssigneeId(lead.getAssignedTo());event.setAssigneeName(lead.getAssignedToName());event.setOldAssigneeId(oldOwner);event.setOldAssigneeName(oldOwnerName);event.setActorId(0L);event.setActorName("Website");event.setOccurredAt(now);activities.save(event);
     var receipt=new WebsiteInquiry();receipt.setRequestId(key);receipt.setFingerprint(fingerprint);receipt.setPhoneHash(phoneHash);receipt.setLeadId(lead.getId());receipt.setBranchId(branch.getId());receipt.setProgramSlug(program==null?null:program.getSlug());receipt.setCourseSlug(r.courseSlug());receipt.setClassSlug(r.classSlug());receipt.setConsentVersion(CONSENT_VERSION);receipt.setCreatedAt(now);inquiries.saveAndFlush(receipt);
+    com.example.academic.management.ManagementEvents.add(em,"website:inquiry:"+key,"LEAD_NEW",lead.getId(),branch.getId(),"Có yêu cầu tư vấn mới từ website");
     return WebsiteIntakeDto.Accepted.received();
   }
   private WebsiteIntakeDto.Accepted replay(WebsiteInquiry previous,String fingerprint){

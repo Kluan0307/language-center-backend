@@ -64,13 +64,15 @@ public class TuitionService {
       Long classId,
       Long studentId,
       Boolean overdue) {return list(page,size,keyword,status,branchId,classId,studentId,overdue,false);}
-  public PageResponse<TuitionDto> list(int page,int size,String keyword,Tuition.Status status,Long branchId,Long classId,Long studentId,Boolean overdue,boolean allAssigned){
+  public PageResponse<TuitionDto> list(int page,int size,String keyword,Tuition.Status status,Long branchId,Long classId,Long studentId,Boolean overdue,boolean allAssigned){return list(page,size,keyword,status,branchId,classId,studentId,overdue,allAssigned,null);}
+  public PageResponse<TuitionDto> list(int page,int size,String keyword,Tuition.Status status,Long branchId,Long classId,Long studentId,Boolean overdue,boolean allAssigned,Boolean collectible){
     var branches=scope.selection(branchId,allAssigned);
     Specification<Tuition> query =
         Query.<Tuition>all().and((r,q,b)->branches==null?b.conjunction():branches.isEmpty()?b.disjunction():r.get("branchId").in(branches))
             .and(Query.keyword(keyword, "studentName", "className", "courseName"))
             .and(Query.eq("classId", classId))
             .and(Query.eq("studentId", studentId));
+    if(Boolean.TRUE.equals(collectible))query=query.and((r,q,b)->b.and(b.notEqual(r.get("status"),Tuition.Status.CANCELLED),b.equal(r.get("currency"),"VND"),b.greaterThan(r.get("amount"),r.get("paidAmount"))));
     if (status != null)
       query =
           query.and(

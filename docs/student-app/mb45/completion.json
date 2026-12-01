@@ -1,0 +1,152 @@
+{
+  "completedAt": "2026-11-26T07:35:33.701Z",
+  "scope": [
+    "MB4: finance workflow and feedback",
+    "MB5: data states, downloads and responsive UI"
+  ],
+  "typecheck": "passed",
+  "unitTests": {
+    "passed": 127,
+    "failed": 0
+  },
+  "webExport": "passed",
+  "ui": {
+    "status": "passed",
+    "checks": [
+      "fees explain receipts versus online attempts",
+      "stale eligibility does not offer a payment claim",
+      "stale fees fit 360px",
+      "stale checkout keeps typed amount and disables confirmation",
+      "new balance invalidates previous confirmation and oversized partial amount",
+      "inspection and invalid confirmation never create a payment",
+      "order list distinguishes confirmation from receipt creation",
+      "long order badges fit 360px",
+      "verified zero balance has an explicit clear state",
+      "double tap starts one download",
+      "leaving documents aborts pending file transfer",
+      "long class names and actions fit 320px",
+      "finance summary fits 320px",
+      "finance fits tablet width",
+      "no uncaught browser runtime exceptions"
+    ]
+  },
+  "workflows": {
+    "status": "passed",
+    "checks": [
+      "class history collapsed by default",
+      "class hub fits phone",
+      "zero grade and ungraded exam differ",
+      "grade screen retains class context",
+      "support receives class automatically",
+      "support sends owned class context once",
+      "support reply appears in thread",
+      "closing support requires explicit confirmation",
+      "confirmed support close succeeds",
+      "missing attendance is not absence",
+      "documents retain enrollment filter",
+      "class fees exclude unrelated class",
+      "class fees do not show global sum",
+      "amount above balance cannot continue",
+      "confirmation shows student and class",
+      "checkout creates one frozen payment request",
+      "pending is not reported as paid",
+      "backend confirmation reveals receipt action",
+      "receipt keeps original payment amount",
+      "payment result clears the old class filter for full receipt history",
+      "history deep link survives login",
+      "finance uses one level of tabs",
+      "payment support keeps UUID",
+      "payment support survives login",
+      "notification opens session and marks read",
+      "read marker failure does not block content or fake read state",
+      "general announcement remains readable and marks read",
+      "inbox remains available without push",
+      "profile details collapsed",
+      "profile support is prefilled",
+      "support form fits 320px",
+      "profile fits 320px",
+      "logout waits for confirmation",
+      "confirmed logout returns to login",
+      "no uncaught browser runtime exceptions"
+    ]
+  },
+  "sessionRegression": {
+    "status": "passed",
+    "checks": [
+      "measured class detail request count: 1",
+      "shared class context reuses one owned response",
+      "last published grade stays readable during temporary outage",
+      "manual refresh recovers without changing screens",
+      "forbidden response removes previously cached grades",
+      "resume outage keeps the unsent draft",
+      "resume does not return to login",
+      "reconnection preserves the draft",
+      "new account cannot see previous account class data",
+      "new account fetches fresh private data",
+      "no uncaught browser runtime exceptions"
+    ]
+  },
+  "databaseChanged": false,
+  "environmentChanged": false,
+  "apkBuilt": false,
+  "physicalDeviceTested": false,
+  "pending": "MB6 release and physical device acceptance",
+  "source": [
+    {
+      "file": "src/features/finance/presentation.ts",
+      "sha256": "266f1e99e2be36b4a8b26001389a818d7af50dd07892fc1d806d8445b001cb83"
+    },
+    {
+      "file": "src/features/finance/FeeOverview.tsx",
+      "sha256": "c17b081f4f3b7c44b9b1a2669b843e06fb056ddaa21a1fbeac7b1c6f97ee2ef5"
+    },
+    {
+      "file": "src/features/finance/FinanceList.tsx",
+      "sha256": "ce3fe2ea0d4efdc2d67a65ed136f6f5da4d2a78690e3d5e322a0f32658efe135"
+    },
+    {
+      "file": "src/features/finance/FinanceDetail.tsx",
+      "sha256": "64362d233461702c8693ea1699abe1148d21aea7afe9b0f6647b4ef230aa12d7"
+    },
+    {
+      "file": "src/features/finance/components.tsx",
+      "sha256": "8c95c05f0f4a85ebdf6e94f0bd7214c2f114211fd049f35e4348b01a6fb1fbab"
+    },
+    {
+      "file": "src/features/online/Orders.tsx",
+      "sha256": "3bd77a9593a8908c42fe6067ba4b312536e989a86c490254ec1c24324de47259"
+    },
+    {
+      "file": "src/features/online/Checkout.tsx",
+      "sha256": "661f64f3e061a25cca4affce0b86957ed88b3a7f8afdd8357ec03bfd59d6b17f"
+    },
+    {
+      "file": "src/features/documents/transfer.ts",
+      "sha256": "116e9a43aa8b4473d8840f13783129c1db10e76f0a2fbb2b94c501902cde5d5b"
+    },
+    {
+      "file": "src/features/documents/downloads.ts",
+      "sha256": "a25184276d13f4e575bea8bc9d1ae88b243e2404e77c3f1f886d008183430a1a"
+    },
+    {
+      "file": "src/app/documents.tsx",
+      "sha256": "1cdff04b3243149b22d4d90793c6fcd4aae63efd1d67fc842c43f2077365f5be"
+    },
+    {
+      "file": "src/features/progress/GradingPublishedResult.tsx",
+      "sha256": "69476e724a3122605699a4cbe8922876d4b83e305aeb12b2e406e1b2d2433939"
+    },
+    {
+      "file": "src/components/Details.tsx",
+      "sha256": "4b80dc69c7649e7c8555942666470db7f9ee9e22cd573a010882549decb2270d"
+    },
+    {
+      "file": "src/components/ui.tsx",
+      "sha256": "430149da136618e8208cc22a250ecb3eaea1a3620ccc7f83fbef8fb8bed593d1"
+    },
+    {
+      "file": "tests/mb45.test.cjs",
+      "sha256": "427ad951a9a8f76292e0e073eb612ad7230d21451223d9204df55ba56a1a6ee6"
+    }
+  ]
+}

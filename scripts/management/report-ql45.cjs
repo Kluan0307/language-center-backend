@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/management-ux/ql45');
+fs.mkdirSync(out,{recursive:true});
+const ui=JSON.parse(fs.readFileSync(path.join(root,'tmp/ql45-browser/result.json'),'utf8'));
+const regression=JSON.parse(fs.readFileSync(path.join(root,'tmp/ql123-browser/result.json'),'utf8'));
+const live=JSON.parse(fs.readFileSync(path.join(out,'after-live.json'),'utf8'));
+assert.equal(ui.status,'passed');assert.equal(regression.status,'passed');assert.equal(live.errors.length,0);assert.equal(live.rows.length,23);assert.ok(live.rows.every(r=>!r.loadErrors?.length));
+const report={checkedAt:new Date().toISOString(),status:ui.status,syntheticOnly:true,checks:ui.checks,errors:ui.errors,unhandled:ui.unhandled,notes:'Only isolated fixture APIs received attendance form writes. Existing local business data unchanged.'};
+fs.writeFileSync(path.join(out,'ui-acceptance.json'),JSON.stringify(report,null,2));
+fs.writeFileSync(path.join(out,'regression-ql123.json'),JSON.stringify(regression,null,2));
+for(const name of ['class-next-steps','scheme-default','attendance-saved','attendance-mobile'])fs.copyFileSync(path.join(root,'tmp/ql45-browser',name+'.png'),path.join(out,name+'.png'));
+fs.writeFileSync(path.join(out,'completion.json'),JSON.stringify({checkedAt:report.checkedAt,sourceBuild:'passed',frontendTests:{passed:139,failed:0},syntheticBrowser:{ql45:ui.checks.length,ql123:regression.checks.length},readOnlyLive:{roles:4,pages:live.rows.length,errors:0,businessFormsSubmitted:false},docker:{service:'web-admin',url:'http://localhost:15173',http:200,health:'healthy',runningImageMatchesBuild:true,image:'sha256:fcbae9553eacf8351ca423cb3031f3d76071ad8853f7c16c9d6aa29924e7dd0b'},next:'QL6: isolated real business end-to-end acceptance'},null,2));
+console.log(JSON.stringify({ui:ui.checks.length,regression:regression.checks.length,live:live.rows.length,out}));

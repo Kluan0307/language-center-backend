@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-11-29T16:05:41.816Z",
+  "status": "passed",
+  "checks": [
+    "badge carries exact server count and selected working branch",
+    "badge opens a matching queue rather than unrelated list",
+    "work item opens exact Lead detail",
+    "successful business change refreshes shared badge without page reload",
+    "counter failure shows unknown instead of misleading zero",
+    "counter recovers when service is available",
+    "full list remains accessible from the queue",
+    "teacher only gets assigned teaching work, never operations badges",
+    "attendance queue links to an actual session",
+    "queue fits mobile viewport",
+    "mobile drawer includes pending teaching work",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true
+}

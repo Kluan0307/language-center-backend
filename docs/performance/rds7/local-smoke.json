@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-01T15:11:42.431Z",
+  "checks": [
+    {
+      "route": "/api/v1/academic/stats/overview",
+      "status": 200,
+      "parity": true
+    },
+    {
+      "route": "/api/v1/academic/reports/admissions?period=CUSTOM&from=2026-01-01&to=2026-12-01&comparison=NONE&grouping=MONTH",
+      "status": 200,
+      "parity": true
+    },
+    {
+      "route": "/api/v1/academic/reports/training?period=CUSTOM&from=2026-01-01&to=2026-12-01&comparison=NONE&grouping=MONTH",
+      "status": 200,
+      "parity": true
+    },
+    {
+      "route": "/api/v1/academic/reports/branches?period=CUSTOM&from=2026-01-01&to=2026-12-01&comparison=NONE",
+      "status": 200,
+      "parity": true
+    },
+    {
+      "route": "/api/v1/finance/reports/cash?period=CUSTOM&from=2026-01-01&to=2026-12-01&comparison=NONE&grouping=MONTH",
+      "status": 200,
+      "parity": true
+    },
+    {
+      "route": "/api/v1/finance/reports/debt",
+      "status": 200,
+      "parity": true
+    }
+  ],
+  "sessionFieldsMatchMe": true,
+  "meBytes": 546,
+  "sessionBytes": 146,
+  "committedAuthWriteInvalidatesBothOwners": true,
+  "anonymousSessionStatus": 401,
+  "foreignBranchBlocked": true,
+  "businessFingerprintPreserved": true,
+  "sourceFingerprint": "6c837a3601796a583a650c13986ff6266dfa4356b5aa7546acf85024160f7ee4",
+  "healthyContainers": 10
+}

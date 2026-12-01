@@ -163,6 +163,7 @@ public class LeadService {
         null,
         null);
     repository.flush();
+    if(id==null)com.example.academic.management.ManagementEvents.add(entityManager,"lead:new:"+l.getId(),"LEAD_NEW",l.getId(),l.getBranchId(),"Có khách hàng mới cần tiếp nhận");
     return LeadDto.of(l);
   }
 

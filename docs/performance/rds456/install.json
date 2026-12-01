@@ -1,0 +1,65 @@
+{
+  "installedAt": "2026-12-01T14:56:52.194Z",
+  "transactionInvalidationEnabled": true,
+  "services": [
+    {
+      "service": "academic-service",
+      "image": "sha256:0477fd132648a8187719eade07e346396a5fc28873adf6097818a81c32319b3c"
+    },
+    {
+      "service": "auth-service",
+      "image": "sha256:2f2825a69514db68f79b83e0fd35259ccdb41bd0ffc8fb53dfb975fd80644c5e"
+    },
+    {
+      "service": "finance-service",
+      "image": "sha256:2da34f138ca92a147ed9084ad676d9238b1f82219b2fb8ec130063a1919d5a32"
+    },
+    {
+      "service": "redis",
+      "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    },
+    {
+      "service": "teaching-service",
+      "image": "sha256:b92ea87fbb8392e37568b9e40d6fd68017817cf0118b7c5b4f5ccc7a10c6fe1f"
+    }
+  ],
+  "rollback": [
+    {
+      "service": "auth-service",
+      "image": "sha256:e88d3f5df5b124d4f4086bdce8b8ab522cf5b47a7ed074180f2c1bfe5ab6c297",
+      "tag": "language-center/auth-service:local",
+      "candidate": "sha256:2f2825a69514db68f79b83e0fd35259ccdb41bd0ffc8fb53dfb975fd80644c5e"
+    },
+    {
+      "service": "academic-service",
+      "image": "sha256:263fc636739b1226cf470a3149af681186f48d834ebf8c245fda017efaed4ab4",
+      "tag": "language-center/academic-service:local",
+      "candidate": "sha256:0477fd132648a8187719eade07e346396a5fc28873adf6097818a81c32319b3c"
+    },
+    {
+      "service": "finance-service",
+      "image": "sha256:99374473778c762d6ea176fb34183f84e7538924d1a828e164274fafabefc2f1",
+      "tag": "language-center/finance-service:local",
+      "candidate": "sha256:2da34f138ca92a147ed9084ad676d9238b1f82219b2fb8ec130063a1919d5a32"
+    },
+    {
+      "service": "teaching-service",
+      "image": "sha256:6ea3318a00ab5e2905236b03ce41aeed9b611c566f20e15134b3d621e8e6a5ce",
+      "tag": "language-center/teaching-service:local",
+      "candidate": "sha256:b92ea87fbb8392e37568b9e40d6fd68017817cf0118b7c5b4f5ccc7a10c6fe1f"
+    }
+  ],
+  "dependentConnectionsRefreshed": {
+    "checkedAt": "2026-12-01T14:59:39.577Z",
+    "services": [
+      {
+        "service": "api-gateway",
+        "healthy": true
+      },
+      {
+        "service": "assistant-service",
+        "healthy": true
+      }
+    ]
+  }
+}

@@ -1,3 +1,35 @@
+**Tổng quan — tối ưu hiển thị:** thẻ số liệu rõ hơn, hàng đợi gọn ở đầu trang, biểu đồ theo role; thu tiền/công nợ dùng nguồn chứng từ cùng Báo cáo. Đã kiểm tra desktop/mobile và năm tài khoản local. [Chi tiết và kiểm chứng](docs/overview/UPDATE.md).
+
+**BC9 — Bàn giao báo cáo:** đã đối chiếu SQL/API, kiểm tra năm tài khoản, desktop/mobile và sửa lỗi phạm vi/bộ lọc khi mở chi tiết. Hướng dẫn chung gọn hơn, overview chỉ tải ở tab Vận hành. [Tổng mục báo cáo](docs/reports/README.md), [bằng chứng và cách kiểm tra lại BC9](docs/reports/BC9.md). Nghiệm thu người dùng thật còn chờ.
+
+**BC7–BC8 — Báo cáo:** so sánh các chi nhánh theo kỳ/phạm vi; xuất đầy đủ sổ thu, công nợ, tuyển sinh và đào tạo tại backend, tối đa 20.000 dòng/16 MB, có phân quyền và snapshot từng lần xuất. [Hướng dẫn và API](docs/reports/BC7-BC8.md).
+
+**BC4–BC6 — Báo cáo quản lý:** bổ sung công nợ/tuổi nợ theo chứng từ, tuyển sinh theo nhóm lead và ngày chuyển đổi, đào tạo/điểm danh theo buổi thực tế và kết quả chính thức. Có so sánh kỳ, bảng chi tiết, CSV và phân quyền theo chi nhánh. [Tài liệu/API/cách dùng](docs/reports/BC4-BC6.md).
+
+**Thông báo quản lý TB1–TB3:** đã có outbox/inbox cá nhân, API đếm và badge sidebar theo quyền/chi nhánh; số công việc độc lập với chưa đọc. Tổng quan dùng cùng hàng đợi. V034 thêm hai bảng, dữ liệu cũ đã đối chiếu nguyên vẹn; academic và web-admin local đã cập nhật. Chuông và trang inbox thuộc TB4; nguồn sự kiện còn lại thuộc TB5. [Hướng dẫn và bằng chứng](docs/management-notifications/TB1-TB3.md).
+
+**UX7–UX8:** Tổng quan quản lý có đủ hàng đợi và hướng dẫn xử lý; báo cáo giữ phạm vi khi mở chi tiết. Đã có nghiệm thu kỹ thuật xuyên bốn service và kịch bản quan sát người dùng (chưa thực hiện với người dùng thật). [Bàn giao](docs/management-ux/UX7-UX8.md).
+
+**UX4–UX6:** Tìm khoản thu có phân trang, theo dõi số dư sau phiếu thu, tạo lớp theo ba bước và tập trung bảng điểm theo quy chế của lớp. [Hướng dẫn và bằng chứng](docs/management-ux/UX4-UX6.md).
+
+**UX1–UX3:** Chuẩn hóa thao tác tuyển sinh, hướng dẫn bước tiếp theo, tổng quan hồ sơ có công nợ đầy đủ và các hành động bảo lưu/tiếp tục học/chuyển lớp/ngừng học có kiểm tra ảnh hưởng. Finance bổ sung API student-summary; không cần migration. [Hướng dẫn và nghiệm thu](docs/management-ux/UX1-UX3.md).
+
+**TB6:** Đã nghiệm thu thông báo đồng thời trên hai Academic, phục hồi worker và quyền hiện tại; bổ sung tự tải lại khi mạng trở lại, polling danh sách và xóa dữ liệu cũ khi đổi quyền. [Kết quả, benchmark local và giới hạn](docs/management-notifications/TB6.md).
+
+**TB4–TB5:** Đã bổ sung chuông Topbar, trang thông báo và các nguồn sự kiện từ bốn service. Đọc/chưa đọc độc lập với công việc; kiểm tra lại quyền chi nhánh và phân công. Có migration V035, không xóa dữ liệu cũ. [Hướng dẫn và kiểm chứng](docs/management-notifications/TB4-TB5.md).
+
+**Quản lý QL6:** đạt 15 nhóm nghiệm thu qua Auth/Academic/Finance/Teaching thật trên database bản sao, từ tiếp nhận đến thu phí, điểm danh, công bố điểm, hoàn thành và đóng lớp. Đối chiếu dữ liệu nguồn không đổi; tài nguyên tạm đã dọn. VNPAY/push Internet và kiểm thử tải là phạm vi riêng. [Bằng chứng và cách chạy lại](docs/management-ux/QL6.md).
+
+**Quản lý QL4–QL5:** đã nối lớp → lịch buổi → điểm danh → bảng điểm, chuẩn hóa thao tác và đường quay lại. 139 tests, 22 UI QL4–QL5 và 22 UI hồi quy QL1–QL3 đạt; đọc kiểm tra 4 role/23 lượt màn hình. Web-admin local đã cập nhật. [Cách dùng và bằng chứng](docs/management-ux/QL4-QL5.md).
+
+**Quản lý QL1–QL3:** đã rà soát 4 role/18 lượt màn hình, nối luồng tiếp nhận và học phí, thêm kiểm tra trước khi ghi phiếu. 134 tests/22 UI đạt; cập nhật riêng web-admin local. [Cách dùng và bằng chứng](docs/management-ux/QL1-QL3.md).
+
+**Mobile MB6 (26/11/2026):** đã build/xác minh APK 1.2.0 (3), giữ chữ ký để cài đè bản trước. HTTPS tunnel chưa mở và chưa có thiết bị ADB; nghiệm thu native còn chờ. [APK, cài đặt và trạng thái](docs/student-app/MB6.md).
+
+**Mobile MB4–MB5 (26/11/2026):** đã làm rõ học phí/phiếu thu/giao dịch, xử lý điều kiện thanh toán cũ, chặn tải file lặp và hủy khi rời màn hình; tối ưu badge/tiêu đề trên màn nhỏ. Source đã kiểm thử, APK mới và nghiệm thu thiết bị chờ MB6. [Chi tiết](docs/student-app/MB4-MB5.md).
+
+**Mobile MB1–MB3 (26/11/2026):** đã rà soát APK/source, cải thiện đăng nhập/kết nối và lối vào nhanh điểm số/chuyên cần/tài liệu theo lớp. Chưa build APK mới hoặc nghiệm thu điện thoại. [Chi tiết và kiểm chứng](docs/student-app/MB1-MB3.md).
+
 **Tiếp nhận TN3–TN4 (26/11/2026):** web đã thay modal cũ bằng Hồ sơ → Đăng ký → Xác nhận, chọn sẵn lớp mong muốn, kiểm tra hồ sơ tương tự và điều kiện, khôi phục khi mất phản hồi. Tạo lead có thể ghi nhận lớp/khung giờ ngay từ đầu. Đã kiểm thử cạnh tranh chỗ cuối và chống trùng trên MySQL; dữ liệu nghiệp vụ thật giữ nguyên. [Cách dùng và nghiệm thu](docs/intake/TN3-TN4.md).
 
 **Tiếp nhận TN1–TN2 (26/11/2026):** bổ sung lớp/khung giờ mong muốn, liên kết lựa chọn website và lịch sử; API xem trước và xác nhận tạo/dùng hồ sơ kèm đăng ký lớp, kiểm tra đầu vào, hồ sơ tương tự và chống lặp. V033 giữ nguyên dữ liệu cũ, schema 100 bảng. Giao diện đã hoàn thiện tại TN3–TN4. [Hợp đồng API và bàn giao](docs/intake/TN1-TN2.md).
@@ -481,3 +513,16 @@ Trước chạy bản mới: backup/apply migration còn thiếu đến [V013](d
 [Thông báo, trang chủ và cấu hình Expo/FCM](docs/student-app/phase-9-completion.md). Inbox/local đã kiểm chứng, push thật chờ project/credentials/thiết bị; mặc định tắt. V018 chưa áp dụng database nguồn.
 
 **Website L10:** chuẩn bị standalone/Docker/HTTPS, readiness và preflight. Chưa triển khai Internet. [Hướng dẫn](docs/website-l10.md).
+**BC1–BC3 — Báo cáo:** đã bổ sung kỳ ngày/tuần/tháng/quý/năm, so sánh hai kỳ, biểu đồ thu ròng và sổ thu có phân quyền. Quy ước chỉ số, API và hướng dẫn sử dụng: [BC1–BC3](docs/reports/BC1-BC3.md), [từ điển chỉ số](docs/reports/BC1-METRICS.md).
+
+**P1–P3 — Hiệu năng:** chẩn đoán SQL/Auth, migration V036 cho index báo cáo và cache Caffeine có phân quyền. Cấu hình, giới hạn dữ liệu cache, kiểm thử và kết quả đo tải: [P1–P3](docs/performance/p123/README.md). Với database Docker cũ, chạy `node scripts/management/apply-report-indexes.cjs`; không xóa dữ liệu để khởi tạo lại.
+
+**P4–P6:** [P4 xác thực](docs/performance/p4/README.md), [P5 giảm request frontend](docs/performance/P5.md), [P6 cấu hình và nghiệm thu tải](docs/performance/p6/README.md). P6 có Compose override CPU và bộ đo 10 phút; lượt local hiện dừng trước khi phát tải do thiếu RAM, chưa xác nhận 500–1.000 request/giây.
+
+**RDS1–RDS3:** [baseline, Redis và cache dùng chung](docs/performance/rds123/README.md). Redis dùng mạng Docker riêng, không mở cổng host; Academic/Finance có thể chọn Redis hoặc Caffeine. Với môi trường Docker cũ, chạy `node scripts/docker/ensure-redis-env.cjs` trước khi dùng Compose mới. Chưa có nghiệm thu RPS mới; dataset tải còn thiếu kết quả cuối khóa và điều chỉnh thu.
+
+**RDS4–RDS6:** [invalidation sau commit, phiên đăng nhập gọn và SQL báo cáo](docs/performance/rds456/README.md). Có kiểm thử Redis thật và MySQL dữ liệu giả lập lớn trên container riêng. Không thêm cache phân quyền, không thay dữ liệu nghiệp vụ đang dùng; chưa xác nhận mốc RPS mới.
+
+**RDS7:** [kiểm thử lỗi và xử lý đồng thời](docs/performance/rds7/README.md). 53 ca đạt, gồm 16 ca Redis thật: stop/start, timeout, cache hỏng, generation khi truy vấn đang chạy và 32 request cùng khóa. Kiểm tra Auth lỗi/thu hồi quyền và đối chiếu API local đạt; chưa phải nghiệm thu RPS.
+
+**RDS8:** [bộ đo tải dài, tiêu chí và cách chạy](docs/performance/rds8/README.md). Đã chuẩn bị ramp/soak 600 giây, diagnostics và đánh giá tự động. Lượt thử bị chặn trước tải: chỉ còn 1.133 MiB RAM trống; chưa có RPS mới được nghiệm thu.

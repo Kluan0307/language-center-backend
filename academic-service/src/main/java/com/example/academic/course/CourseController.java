@@ -12,8 +12,9 @@ import org.springframework.web.bind.annotation.*;
 public class CourseController {
   private final CourseService service;
   private final CourseClassificationService classification;
+  private final com.example.academic.performance.ReadCache cache;
   @GetMapping("/classification-catalog")
-  public CourseClassificationService.Catalog catalog(){return classification.catalog();}
+  public CourseClassificationService.Catalog catalog(){return cache.reference("classification-catalog",()->classification.catalog());}
 
   @GetMapping
   public PageResponse<CourseDto> list(

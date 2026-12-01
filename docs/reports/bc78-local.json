@@ -1,0 +1,214 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T17:50:33.069Z",
+  "checks": [
+    {
+      "role": "SUPER_ADMIN",
+      "service": "academic",
+      "route": "/reports/branches?allAssigned=true",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "service": "finance",
+      "route": "/reports/cash/export",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "service": "academic",
+      "route": "/reports/admissions/export",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "service": "academic",
+      "route": "/reports/training/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/branches?allAssigned=true",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "finance",
+      "route": "/reports/cash/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/admissions/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/training/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/branches?allAssigned=true",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "finance",
+      "route": "/reports/cash/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/admissions/export",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "service": "academic",
+      "route": "/reports/training/export",
+      "status": 200
+    },
+    {
+      "role": "STAFF",
+      "service": "academic",
+      "route": "/reports/branches?allAssigned=true",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "service": "finance",
+      "route": "/reports/cash/export",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "service": "academic",
+      "route": "/reports/admissions/export",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "service": "academic",
+      "route": "/reports/training/export",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "service": "academic",
+      "route": "/reports/branches?allAssigned=true",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "service": "finance",
+      "route": "/reports/cash/export",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "service": "academic",
+      "route": "/reports/admissions/export",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "service": "academic",
+      "route": "/reports/training/export",
+      "status": 403
+    }
+  ],
+  "containers": [
+    {
+      "service": "academic-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "api-gateway",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "assistant-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "auth-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "finance-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "mysql",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "teaching-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "web-admin",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "website",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    }
+  ],
+  "businessWrites": false,
+  "temporaryAcceptanceContainers": 0
+}

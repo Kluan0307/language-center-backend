@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T18:05:53.163Z",
+  "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "calendarEnd": "2026-11-30",
+    "partial": false
+  },
+  "checks": [
+    "All 13 report/export endpoints enforce five real account scopes and manager roles",
+    "Both managers are denied every report/export in an unassigned branch",
+    "Unauthenticated clients cannot read report or export data",
+    "Cash summary, calendar series and branch groups reconcile with independent receipt/correction SQL",
+    "Current debt, overdue and credit reconcile per bill without cross-bill netting",
+    "Admission roots, actual-session roster and additive branch metrics agree with SQL and their source reports",
+    "No invalid receipt/correction/actual-session relationships detected; legacy and reconciliation flags recorded separately",
+    "Bounded local warm timings sampled; no concurrent-load or production SLA claim",
+    "Source business tables and account permissions unchanged; expected login metadata excluded"
+  ],
+  "quality": {
+    "unknownCorrectionTypes": 0,
+    "orphanPayments": 0,
+    "invalidAttendanceAssociation": 0,
+    "legacyAttendance": 0,
+    "cacheMismatches": 0
+  },
+  "timings": [
+    {
+      "service": "finance",
+      "route": "/reports/cash?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 30,
+      "p95Ms": 31,
+      "maxMs": 31
+    },
+    {
+      "service": "finance",
+      "route": "/reports/cash/ledger?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 22,
+      "p95Ms": 24,
+      "maxMs": 24
+    },
+    {
+      "service": "finance",
+      "route": "/reports/debt",
+      "samples": 5,
+      "medianMs": 33,
+      "p95Ms": 37,
+      "maxMs": 37
+    },
+    {
+      "service": "finance",
+      "route": "/reports/debt/bills",
+      "samples": 5,
+      "medianMs": 25,
+      "p95Ms": 29,
+      "maxMs": 29
+    },
+    {
+      "service": "academic",
+      "route": "/reports/admissions?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 23,
+      "p95Ms": 24,
+      "maxMs": 24
+    },
+    {
+      "service": "academic",
+      "route": "/reports/admissions/leads?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 19,
+      "p95Ms": 23,
+      "maxMs": 23
+    },
+    {
+      "service": "academic",
+      "route": "/reports/training?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 57,
+      "p95Ms": 70,
+      "maxMs": 70
+    },
+    {
+      "service": "academic",
+      "route": "/reports/training/classes?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 57,
+      "p95Ms": 61,
+      "maxMs": 61
+    },
+    {
+      "service": "academic",
+      "route": "/reports/branches?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 45,
+      "p95Ms": 50,
+      "maxMs": 50
+    },
+    {
+      "service": "finance",
+      "route": "/reports/cash/export?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 26,
+      "p95Ms": 28,
+      "maxMs": 28
+    },
+    {
+      "service": "finance",
+      "route": "/reports/debt/export",
+      "samples": 5,
+      "medianMs": 33,
+      "p95Ms": 40,
+      "maxMs": 40
+    },
+    {
+      "service": "academic",
+      "route": "/reports/admissions/export?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 23,
+      "p95Ms": 44,
+      "maxMs": 44
+    },
+    {
+      "service": "academic",
+      "route": "/reports/training/export?period=MONTH&anchor=2026-11-01&comparison=PREVIOUS",
+      "samples": 5,
+      "medianMs": 49,
+      "p95Ms": 54,
+      "maxMs": 54
+    }
+  ],
+  "slowTargets": [],
+  "sampling": "5 sequential warm samples per endpoint, source dataset only; not a load test",
+  "sourceBusinessUnchanged": true,
+  "expectedAuthenticationWrites": "Normal login sessions and accounts.last_login; excluded from business fingerprint"
+}

@@ -1,0 +1,30 @@
+{
+  "version": "RDS8-v1",
+  "mode": "600-second-soak",
+  "cacheProvider": "redis",
+  "rate": 50,
+  "rampRates": [
+    25,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "seconds": 600,
+  "criteria": {
+    "p95MsLessThan": 500,
+    "httpErrorRateLessThan": 0.001,
+    "contentErrorRateLessThan": 0.001,
+    "droppedFractionLessThan": 0.01,
+    "completedFractionAtLeast": 0.99,
+    "achievedRateFractionAtLeast": 0.99,
+    "requireP99AndAllSixRoutes": true,
+    "requireDiagnostics": true
+  },
+  "scope": "Six read-only management report APIs; three preauthenticated manager accounts; does not accept all application workflows",
+  "datasetRepresentative": false,
+  "datasetWarnings": [
+    "Current copied dataset is not representative of larger report workloads; need >=1000 students plus legitimate result revisions and refund/void cases on a separate benchmark dataset"
+  ]
+}

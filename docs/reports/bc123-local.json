@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T16:52:59.493Z",
+  "checks": [
+    {
+      "role": "SUPER_ADMIN",
+      "route": "/reports/cash?period=MONTH&comparison=PREVIOUS",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "route": "/reports/cash?period=YEAR&grouping=MONTH&comparison=YEAR",
+      "status": 200
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "route": "/reports/cash/ledger?period=MONTH&comparison=NONE&size=5",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash?period=MONTH&comparison=PREVIOUS",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash?period=YEAR&grouping=MONTH&comparison=YEAR",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash/ledger?period=MONTH&comparison=NONE&size=5",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash?period=MONTH&comparison=PREVIOUS",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash?period=YEAR&grouping=MONTH&comparison=YEAR",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "route": "/reports/cash/ledger?period=MONTH&comparison=NONE&size=5",
+      "status": 200
+    },
+    {
+      "role": "STAFF",
+      "route": "/reports/cash?period=MONTH&comparison=PREVIOUS",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "route": "/reports/cash?period=YEAR&grouping=MONTH&comparison=YEAR",
+      "status": 403
+    },
+    {
+      "role": "STAFF",
+      "route": "/reports/cash/ledger?period=MONTH&comparison=NONE&size=5",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "route": "/reports/cash?period=MONTH&comparison=PREVIOUS",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "route": "/reports/cash?period=YEAR&grouping=MONTH&comparison=YEAR",
+      "status": 403
+    },
+    {
+      "role": "TEACHER",
+      "route": "/reports/cash/ledger?period=MONTH&comparison=NONE&size=5",
+      "status": 403
+    }
+  ],
+  "containers": [
+    {
+      "service": "academic-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "api-gateway",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "assistant-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "auth-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "finance-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "mysql",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "teaching-service",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "web-admin",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "website",
+      "health": "healthy",
+      "status": "running",
+      "imageMatchesCurrentTag": true
+    }
+  ],
+  "businessWrites": false,
+  "temporaryAcceptanceContainers": 0
+}

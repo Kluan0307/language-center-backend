@@ -68,6 +68,7 @@ public class InternalSupportService {
     t.setUpdatedAt(now());
     em.persist(t);
     em.flush();
+    com.example.auth.management.ManagementEvents.add(em,"internal:new:"+t.getId(),"INTERNAL_WAITING",t.getId(),t.getBranchId(),"Có yêu cầu hỗ trợ nội bộ mới");
     return t;
   }
 
@@ -154,6 +155,7 @@ public class InternalSupportService {
     t.setStatus(next);
     t.setUpdatedAt(now());
     em.flush();
+    com.example.auth.management.ManagementEvents.add(em,"internal:reply:"+reply.getId(),a.getId().equals(t.getOwnerId())?"INTERNAL_WAITING":"INTERNAL_REPLY",t.getId(),t.getBranchId(),a.getId().equals(t.getOwnerId())?"Yêu cầu hỗ trợ nội bộ có phản hồi mới":"Trung tâm đã phản hồi yêu cầu hỗ trợ của bạn");
     return detail(id, username);
   }
 

@@ -1,0 +1,6 @@
+{
+  "status": "blocked-before-load",
+  "trafficSent": false,
+  "freeHostMemoryMB": 2147.95703125,
+  "reason": "Need 3 GiB free before creating isolated applications/MySQL/Redis"
+}

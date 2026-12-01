@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..'),app=path.resolve(root,'../../language-center-student-app');
+function readReport(directory){const r=JSON.parse(fs.readFileSync(path.join(root,'tmp',directory,'result.json'),'utf8'));if(r.status!=='passed')throw Error(directory+' is not passed');return {status:r.status,checks:r.checks};}
+function log(name){const bytes=fs.readFileSync(path.join(root,'storage',name));return bytes.toString(bytes[0]===255&&bytes[1]===254?'utf16le':'utf8');}
+const tests=log('mb45-tests.log');if(!tests.includes('# pass 127')||!tests.includes('# fail 0'))throw Error('Unit tests incomplete');
+if(!log('mb45-export.log').includes('Exported:'))throw Error('Expo web export incomplete');
+const report={completedAt:new Date().toISOString(),scope:['MB4: finance workflow and feedback','MB5: data states, downloads and responsive UI'],typecheck:'passed',unitTests:{passed:127,failed:0},webExport:'passed',ui:readReport('student-mb45-verification'),workflows:readReport('student-m456-verification'),sessionRegression:readReport('student-m78-verification'),databaseChanged:false,environmentChanged:false,apkBuilt:false,physicalDeviceTested:false,pending:'MB6 release and physical device acceptance'};
+const files=['src/features/finance/presentation.ts','src/features/finance/FeeOverview.tsx','src/features/finance/FinanceList.tsx','src/features/finance/FinanceDetail.tsx','src/features/finance/components.tsx','src/features/online/Orders.tsx','src/features/online/Checkout.tsx','src/features/documents/transfer.ts','src/features/documents/downloads.ts','src/app/documents.tsx','src/features/progress/GradingPublishedResult.tsx','src/components/Details.tsx','src/components/ui.tsx','tests/mb45.test.cjs'];
+report.source=files.map(file=>({file,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(app,file))).digest('hex')}));
+fs.mkdirSync(path.join(root,'docs/student-app/mb45'),{recursive:true});fs.writeFileSync(path.join(root,'docs/student-app/mb45/completion.json'),JSON.stringify(report,null,2)+'\n');
+const backendNote='**Mobile MB4–MB5 (26/11/2026):** đã làm rõ học phí/phiếu thu/giao dịch, xử lý điều kiện thanh toán cũ, chặn tải file lặp và hủy khi rời màn hình; tối ưu badge/tiêu đề trên màn nhỏ. Source đã kiểm thử, APK mới và nghiệm thu thiết bị chờ MB6. [Chi tiết](docs/student-app/MB4-MB5.md).';
+const mobileNote='**MB4–MB5 (26/11/2026):** source đã cập nhật trạng thái học phí/phiếu thu/giao dịch, cảnh báo số dư cũ, chặn tải lặp và hủy tải khi rời màn hình; cải thiện badge/tiêu đề trên màn nhỏ. TypeScript và 127 bài kiểm thử đạt. Chưa build APK mới; bản cài bên dưới vẫn cũ, build/cài lại ở MB6. Chi tiết trong backend `docs/student-app/MB4-MB5.md`.';
+for(const [file,note,marker] of [[path.join(root,'README.md'),backendNote,'**Mobile MB4–MB5'],[path.join(app,'README.md'),mobileNote,'**MB4–MB5']]){
+ const text=fs.readFileSync(file,'utf8');if(!text.includes(marker))fs.writeFileSync(file,note+'\n\n'+text);
+}
+console.log(JSON.stringify({status:'recorded',unitTests:127,ui:report.ui.checks.length,workflows:report.workflows.checks.length,sessionRegression:report.sessionRegression.checks.length,apkBuilt:false}));

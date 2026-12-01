@@ -1,0 +1,28 @@
+{
+  "approximateRows": [
+    {
+      "table": "attendances",
+      "rows": 1869
+    },
+    {
+      "table": "final_results",
+      "rows": 0
+    },
+    {
+      "table": "leads",
+      "rows": 82
+    },
+    {
+      "table": "payments",
+      "rows": 299
+    },
+    {
+      "table": "school_classes",
+      "rows": 40
+    },
+    {
+      "table": "students",
+      "rows": 403
+    }
+  ]
+}

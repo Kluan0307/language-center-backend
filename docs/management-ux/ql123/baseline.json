@@ -1,0 +1,196 @@
+{
+  "checkedAt": "2026-11-27T17:00:08.108Z",
+  "rows": [
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm Lead"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/enrollment",
+      "route": "/enrollment",
+      "heading": "Đăng ký & xếp lớp",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Ghi danh"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 3,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm Lead"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/enrollment",
+      "route": "/enrollment",
+      "heading": "Đăng ký & xếp lớp",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Ghi danh"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thu tiền",
+        "Thu tiền"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan",
+      "rows": 3,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/leads",
+      "route": "/leads",
+      "heading": "Khách hàng tiềm năng",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm Lead"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/enrollment",
+      "route": "/enrollment",
+      "heading": "Đăng ký & xếp lớp",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Ghi danh"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/tuition",
+      "route": "/tuition",
+      "heading": "Học phí & công nợ",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thu tiền",
+        "Thu tiền"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/payments",
+      "route": "/payments",
+      "heading": "Phiếu thu",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thu tiền"
+      ],
+      "overflow": false
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/dashboard",
+      "route": "/dashboard",
+      "heading": "Tổng quan giảng dạy",
+      "rows": 3,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-schedule",
+      "route": "/my-schedule",
+      "heading": "Lịch dạy của tôi",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/tuition",
+      "route": "/forbidden",
+      "heading": "Bạn không có quyền truy cập",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Về tổng quan"
+      ],
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "businessFormsSubmitted": false,
+  "notes": "Existing local accounts used once for read-only UI audit. No password/config changed."
+}

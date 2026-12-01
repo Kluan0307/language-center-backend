@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.*;
 @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN','STAFF')")
 public class TuitionController {
   private final TuitionService service;
+  private final StudentTuitionSummaryService studentSummary;
+
+  @GetMapping("/tuitions/student-summary")
+  public StudentTuitionSummaryService.Summary studentSummary(@RequestParam Long studentId,@RequestParam(required=false) Long branchId){
+    return studentSummary.get(studentId,branchId);
+  }
 
   @GetMapping({"/tuitions", "/tuition"})
   public PageResponse<TuitionDto> list(
@@ -22,8 +28,8 @@ public class TuitionController {
       @RequestParam(required = false) Long branchId,
       @RequestParam(required = false) Long classId,
       @RequestParam(required = false) Long studentId,
-      @RequestParam(required = false) Boolean overdue,@RequestParam(defaultValue="false") boolean allAssigned) {
-    return service.list(page, size, keyword, status, branchId, classId, studentId, overdue, allAssigned);
+      @RequestParam(required = false) Boolean overdue,@RequestParam(defaultValue="false") boolean allAssigned,@RequestParam(required=false) Boolean collectible) {
+    return service.list(page, size, keyword, status, branchId, classId, studentId, overdue, allAssigned,collectible);
   }
 
   @GetMapping({"/tuitions/{id}", "/tuition/{id}"})

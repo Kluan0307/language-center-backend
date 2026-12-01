@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checks": [
+    "report has shared period, comparison and grouping controls",
+    "chart shows current and comparison series with signed values",
+    "zero base has no manufactured percent",
+    "ledger drilldowns preserve receipt and branch",
+    "refund details preserve correction identity",
+    "CSV exports distinguish whole summary from one ledger page",
+    "rerunning report also refreshes detail ledger",
+    "no comparison hides comparison series",
+    "year view uses monthly grouping and explicitly selected assigned branch",
+    "custom URL preserves exact comparison, course, method and assigned scope",
+    "report contains table scroll within mobile viewport",
+    "successful empty response has a distinct empty state",
+    "failed request never renders empty-success or stale metrics",
+    "operational overview stays explicitly current-state",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 0,
+  "uniqueReceipts": 0
+}

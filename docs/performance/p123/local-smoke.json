@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-01T10:33:30.557Z",
+  "checks": [
+    {
+      "route": "/api/v1/academic/stats/overview",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/reports/admissions?grouping=MONTH",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/reports/training?grouping=MONTH",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/reports/branches",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/finance/reports/cash?grouping=MONTH",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/finance/reports/debt",
+      "status": 200,
+      "repeatedResponseEqual": false,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/courses/classification-catalog",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/public/catalog/COURSE",
+      "status": 200,
+      "repeatedResponseEqual": true,
+      "diagnosticsOff": true
+    },
+    {
+      "route": "/api/v1/academic/reports/training?branchId=999999",
+      "status": 404
+    },
+    {
+      "route": "/api/v1/finance/reports/cash?branchId=999999",
+      "status": 404
+    },
+    {
+      "route": "anonymous cash report",
+      "status": 401
+    }
+  ],
+  "healthyContainers": 9,
+  "temporaryContainers": 0,
+  "temporaryNetworks": 0,
+  "temporaryEnvironmentOrTokenFiles": 0
+}

@@ -1,0 +1,106 @@
+{
+  "checkedAt": "2026-11-26T06:52:22.921Z",
+  "installedOnUserDevice": {
+    "distribution": "APK",
+    "version": "unknown",
+    "device": "unknown",
+    "physicalTestsPerformed": false
+  },
+  "source": {
+    "version": "1.1.0",
+    "androidVersionCode": 2,
+    "expo": "~58.0.24",
+    "reactNative": "0.88.1",
+    "tabs": [
+      "Trang chủ",
+      "Lịch học",
+      "Học tập",
+      "Học phí",
+      "Cá nhân"
+    ],
+    "fingerprints": [
+      {
+        "file": "src/lib/session/manager.ts",
+        "sha256": "25cbda3e406990d0fcf0a73a289a80d853a1f62a99fef4eb95edc430f24bc697"
+      },
+      {
+        "file": "src/lib/session/storage.ts",
+        "sha256": "b6e797ed7d180483aaf0d0e9126e15eb066064b6371668fbb908f509a566e2a7"
+      },
+      {
+        "file": "src/lib/query/client.ts",
+        "sha256": "57ac47d7afb130bd5164812e1082266f323b3e3ad7dd7e8f1abd80fa81d15bcc"
+      },
+      {
+        "file": "src/config/env.ts",
+        "sha256": "de17aec05e295184b42b25c760285114f895aeb9b008372234300a63f96ba1e1"
+      },
+      {
+        "file": "src/app/(tabs)/index.tsx",
+        "sha256": "63a1c9929a1392d2485507b73bb67ce339c00ca77818ac0cfa27f6a98762aba0"
+      },
+      {
+        "file": "src/app/(tabs)/learning.tsx",
+        "sha256": "6b4cca3cfdc3d395f9685699178a66e8f89871884fda9b16a86d128ef333b0d5"
+      },
+      {
+        "file": "src/features/progress/GradingPublishedResult.tsx",
+        "sha256": "4a84ec7e1947ddb679bd13260ca5eab9b24d2bfaf734342dc72f6398d7113e1a"
+      }
+    ]
+  },
+  "existingApks": [
+    {
+      "filename": "LanguageCenter-1.0.0-sandbox-arm64-20261112103722.apk",
+      "bytes": 28747961,
+      "modifiedAt": "2026-11-12T10:37:21.674Z",
+      "sha256": "5484783e87435639ec4af930ef8cda656bdac6f3dae3ab255dbb7e4accc8b2d8"
+    },
+    {
+      "filename": "LanguageCenter-1.1.0-sandbox-arm64-20261115014613.apk",
+      "bytes": 28783665,
+      "modifiedAt": "2026-11-15T01:46:13.136Z",
+      "sha256": "b8f3f20e9544e02d300cf65b854d92f3f35e95be1c6d56319f14900c9e892c80"
+    }
+  ],
+  "developmentApiConfiguration": {
+    "configured": true,
+    "valid": true,
+    "protocol": "http:",
+    "port": "8080"
+  },
+  "alreadyImplemented": [
+    "RAM cache partitioned by account",
+    "Serialized native token storage",
+    "Abort and timeout on API requests",
+    "Private cache invalidation on logout",
+    "Offline read warnings",
+    "Retake history and personal CSV"
+  ],
+  "findings": [
+    {
+      "id": "MB1-A",
+      "priority": "high",
+      "finding": "Existing APK artifacts predate the latest grading and MB1–MB3 code; installed user version is unknown.",
+      "action": "Expose app version and prepare updated source. Build/install and physical acceptance remain MB6."
+    },
+    {
+      "id": "MB1-B",
+      "priority": "high",
+      "finding": "Published grading-result route was not included in zero-freshness publication policy.",
+      "action": "Include grading-result and test publication withdrawal."
+    },
+    {
+      "id": "MB1-C",
+      "priority": "high",
+      "finding": "403 during cold session restore was handled differently from revalidation; duplicate login attempts lacked a manager-level guard.",
+      "action": "Unify expiration, guard concurrent login and cancel abandoned authentication."
+    },
+    {
+      "id": "MB1-D",
+      "priority": "medium",
+      "finding": "Home had no direct learning task selector; grades/attendance/documents required opening class details first.",
+      "action": "Add shortcuts and a scoped class picker, keep five tabs and existing class detail paths."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-11-29T15:59:24.009Z",
+  "status": "passed",
+  "checks": [
+    "superadmin MySQL counts match item pages for every authorized queue",
+    "admin1 MySQL counts match item pages for every authorized queue",
+    "staff1 MySQL counts match item pages for every authorized queue",
+    "teacher1 MySQL counts match item pages for every authorized queue",
+    "Role and cross-branch checks cannot be bypassed through badge endpoints",
+    "Rejected business request emits no management event",
+    "Committed Lead atomically creates one outbox event and increments pending work",
+    "Unread is per-account; reading never clears the business badge",
+    "Recipient identity and current permissions protect inbox reads",
+    "Read-all honors the supplied observation cutoff and scope",
+    "Handling the Lead clears pending work while retaining its notification history",
+    "Redelivery after interruption creates no duplicate recipient notifications"
+  ],
+  "realMySQL": true,
+  "realAuthAndAcademic": true,
+  "sourceBusinessDataUnchanged": true,
+  "temporaryResourcesCleaned": true,
+  "failure": null
+}

@@ -36,7 +36,7 @@ public class StatsService {
 
     var overall = calculate(branch, selected == null ? null : selected.getName());
     List<StatsDto.Overview> grouped =
-        group
+        group && branch != null ? List.of(overall) : group
             ? branches
                 .findAll(
                     Query.<Branch>eq("id", branch), org.springframework.data.domain.Sort.by("id"))
@@ -57,14 +57,14 @@ public class StatsService {
     long monthly = 0, occupied = 0, capacity = 0;
     List<StatsDto.Overview> rows = new ArrayList<>();
     for (var b : selected) {
-      var r = calculate(b.getId(), b.getName());
+      var occupancy = repository.occupancy(b.getId());
+      var r = calculate(b.getId(), b.getName(),occupancy);
       rows.add(r);
       merge(students, r.studentsByStatus());
       merge(levels, r.studentsByLevel());
       merge(classes, r.classesByStatus());
       merge(leads, r.leadsByStatus());
       monthly += r.newStudentsThisMonth();
-      var occupancy = repository.occupancy(b.getId());
       occupied += occupancy[0];
       capacity += occupancy[1];
     }
@@ -103,6 +103,9 @@ public class StatsService {
   }
 
   private StatsDto.Overview calculate(Long branch, String name) {
+    return calculate(branch,name,repository.occupancy(branch));
+  }
+  private StatsDto.Overview calculate(Long branch, String name,long[] occupancy) {
     Map<String, Long> studentStatus = counters(Student.Status.values());
     studentStatus.putAll(repository.studentsByStatus(branch));
     Map<String, Long> levels = repository.studentsByLevel(branch);
@@ -112,7 +115,6 @@ public class StatsService {
     Map<String, Long> leadStatus = counters(Lead.Status.values());
     leadStatus.putAll(repository.leadsByStatus(branch));
     long monthly = repository.monthlyStudents(branch);
-    long[] occupancy = repository.occupancy(branch);
     long occupied = occupancy[0], capacity = occupancy[1];
     return new StatsDto.Overview(
         branch,

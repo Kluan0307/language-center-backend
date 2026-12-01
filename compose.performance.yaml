@@ -1,0 +1,13 @@
+# Optional CPU headroom. Pool sizes remain 5 until measurements justify increasing them.
+# Merge after compose.yaml; does not replace data volumes or service routes.
+services:
+  mysql:
+    cpus: 2.0
+  auth-service:
+    cpus: 2.0
+  academic-service:
+    cpus: 1.5
+  finance-service:
+    cpus: 2.0
+  api-gateway:
+    cpus: 1.0

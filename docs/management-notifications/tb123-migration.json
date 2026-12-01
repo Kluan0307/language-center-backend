@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-29T15:59:45.803Z",
+  "migration": "V034",
+  "existingTablesVerified": 100,
+  "existingRowsUnchanged": true,
+  "privateBackupCreated": true,
+  "addedTables": [
+    "management_event_outbox",
+    "management_notifications"
+  ]
+}

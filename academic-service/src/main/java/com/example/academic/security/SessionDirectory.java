@@ -42,11 +42,13 @@ public class SessionDirectory {
   }
 
   public Session get(String bearer) {
-    return client
+    long start=System.nanoTime();
+    try { return client
         .get()
-        .uri("/api/v1/auth/me")
+        .uri("/api/v1/auth/session")
         .header("Authorization", bearer)
         .retrieve()
         .body(Session.class);
+    } finally { com.example.academic.performance.RequestProbe.auth(System.nanoTime()-start); }
   }
 }

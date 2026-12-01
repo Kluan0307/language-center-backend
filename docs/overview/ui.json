@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": [
+    "manager has signed six-month cash chart from canonical reports",
+    "overview no longer uses legacy cached finance totals",
+    "manager sees customer distribution and approval work",
+    "debt card uses receipt-backed debt endpoint",
+    "work queues use compact rows with exact scoped destinations",
+    "cash outage does not manufacture a zero chart",
+    "successful empty cash history has an explicit empty state",
+    "quick navigation labels working branch separately from aggregate reports",
+    "report link preserves aggregate scope",
+    "unauthorized dashboard URL cannot silently show a different branch",
+    "staff sees operational distributions without manager financial/approval cards",
+    "stats outage remains unknown instead of empty-success counts",
+    "teacher sees personal week chart and work, not finance",
+    "cancelled sessions do not appear as teaching sessions",
+    "future session never has an active attendance action",
+    "today action opens the actual session",
+    "teacher classes and actual sessions explicitly share the working branch",
+    "teacher schedule outage does not show an empty-success week",
+    "TEACHER overview fits mobile viewport",
+    "STAFF overview fits mobile viewport",
+    "ADMIN overview fits mobile viewport",
+    "SUPER_ADMIN overview fits mobile viewport",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 0,
+  "uniqueReceipts": 0
+}

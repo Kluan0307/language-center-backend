@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-11-29T16:39:20.920Z",
+  "phases": [
+    "TB4",
+    "TB5"
+  ],
+  "status": "passed",
+  "backendTests": {
+    "auth-service": {
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "academic-service": {
+      "tests": 377,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "teaching-service": {
+      "tests": 173,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "finance-service": {
+      "tests": 128,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frontendTests": 144,
+  "frontendBuildPassed": true,
+  "mysqlIntegrationChecks": 19,
+  "uiChecks": 14,
+  "uiRegression": {
+    "ql123": 22,
+    "ql45": 22,
+    "tb123": 12
+  },
+  "readOnlyLiveRoleObservations": 27,
+  "liveBrowserExceptions": 0,
+  "sourceBusinessDataUnchanged": true,
+  "temporaryResourcesCleaned": true,
+  "localMigration": {
+    "checkedAt": "2026-11-29T16:35:03.529Z",
+    "migration": "V035",
+    "existingTablesVerified": 102,
+    "existingRowsUnchanged": true,
+    "privateBackupCreated": true,
+    "addedTables": [
+      "management_notification_rollout"
+    ]
+  },
+  "externalEmailPushPaymentsNotInvoked": true,
+  "remainingPhase": "TB6: expanded concurrent-user, long reconnect and performance acceptance"
+}

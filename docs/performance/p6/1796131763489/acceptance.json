@@ -1,0 +1,7 @@
+{
+  "status": "blocked-before-load",
+  "checkedAt": "2026-12-01T13:29:24.403Z",
+  "reason": "Need at least 3072 MiB free host RAM before starting the additional isolated stack; observed 436 MiB",
+  "freeHostMemoryMB": 436.34765625,
+  "trafficSent": false
+}

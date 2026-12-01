@@ -22,6 +22,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 class WebsiteSecurityTest {
   @Configuration @EnableWebMvc @org.springframework.security.config.annotation.web.configuration.EnableWebSecurity @Import({SecurityConfig.class,WebsiteCatalogController.class,WebsiteIntakeController.class,WebsiteTeacherController.class,com.example.academic.common.GlobalExceptionHandler.class})
   static class Config {
+    @Bean com.example.academic.performance.ReadCache cache(){return new com.example.academic.performance.ReadCache(new BranchScope(),new io.micrometer.core.instrument.simple.SimpleMeterRegistry(),true,20,512);}
     @Bean com.example.academic.media.MediaAssetService media(){return mock(com.example.academic.media.MediaAssetService.class);}
     @Bean WebsiteCatalogService service(){return mock(WebsiteCatalogService.class);}
     @Bean WebsiteIntakeService intake(){return mock(WebsiteIntakeService.class);}
@@ -33,11 +34,14 @@ class WebsiteSecurityTest {
   @Autowired WebsiteCatalogService service;
   @Autowired WebsiteIntakeService intake;
   @Autowired WebsiteTeacherService teachers;
+  @Autowired com.example.academic.performance.ReadCache cache;
   MockMvc mvc;
-  @BeforeEach void setup(){reset(service,intake,teachers);mvc=MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();}
+  @BeforeEach void setup(){reset(service,intake,teachers);cache.invalidate();mvc=MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).addFilters(new com.example.academic.performance.ReadCacheInvalidationFilter(cache)).build();}
   @Test void anonymousCanOnlyReadPublicCatalog() throws Exception {
     when(service.list(WebsitePublication.Kind.PROGRAM,0,24,null,null,null,null,null)).thenReturn(new WebsiteDto.Page(List.of(),0,24,false));
     mvc.perform(get("/api/v1/academic/public/catalog/PROGRAM")).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store"));
+    mvc.perform(get("/api/v1/academic/public/catalog/PROGRAM")).andExpect(status().isOk());
+    verify(service,times(1)).list(WebsitePublication.Kind.PROGRAM,0,24,null,null,null,null,null);
     mvc.perform(get("/api/v1/academic/programs")).andExpect(status().isUnauthorized());
     mvc.perform(get("/api/v1/academic/website/publications/PROGRAM")).andExpect(status().isUnauthorized());
     mvc.perform(put("/api/v1/academic/public/catalog/PROGRAM")).andExpect(status().isUnauthorized());

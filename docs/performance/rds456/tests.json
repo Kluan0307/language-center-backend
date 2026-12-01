@@ -1,0 +1,34 @@
+﻿{
+    "checkedAt":  "2026-12-01T14:55:16.0778473Z",
+    "modules":  [
+                    {
+                        "module":  "auth-service",
+                        "tests":  113,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "module":  "academic-service",
+                        "tests":  409,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  4
+                    },
+                    {
+                        "module":  "finance-service",
+                        "tests":  172,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  1
+                    },
+                    {
+                        "module":  "teaching-service",
+                        "tests":  174,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    }
+                ],
+    "note":  "Opt-in MySQL/Redis tests executed separately; see evidence JSON."
+}

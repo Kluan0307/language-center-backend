@@ -1,0 +1,20 @@
+{
+  "installedAt": "2026-12-01T10:25:32.462Z",
+  "services": [
+    {
+      "service": "academic-service",
+      "oldImage": "sha256:9a370cad172ff32ec25ca13d9acc3cd6ae3271df4a9fed42693cbea2d84836a0",
+      "target": "language-center/academic-service:local",
+      "newImage": "sha256:1a28c388e3c26fa68c8b39a399ed8d09b18e46297799924238a11b8cfdd25c1b"
+    },
+    {
+      "service": "finance-service",
+      "oldImage": "sha256:737cadde2fb1491c001a516b5e7c23d994b664eb1a195e47d091acccd7caa38d",
+      "target": "language-center/finance-service:local",
+      "newImage": "sha256:4a77bcd3c56d7ba344a924ce5b491217c248d1d69693ecc7ce710912f948cf5e"
+    }
+  ],
+  "healthy": true,
+  "cacheEnabled": true,
+  "diagnosticsEnabled": false
+}

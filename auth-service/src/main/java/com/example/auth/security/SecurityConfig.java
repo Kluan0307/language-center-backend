@@ -93,7 +93,7 @@ public class SecurityConfig {
                     .hasAnyRole("SUPER_ADMIN", "ADMIN")
                     .requestMatchers(org.springframework.http.HttpMethod.PUT,"/api/v1/auth/student/me/devices/*").hasRole("STUDENT")
                     .requestMatchers(org.springframework.http.HttpMethod.DELETE,"/api/v1/auth/student/me/devices/*").hasRole("STUDENT")
-                    .requestMatchers("/api/v1/auth/me", "/api/v1/auth/me/password", "/api/v1/auth/me/logout-all")
+                    .requestMatchers("/api/v1/auth/me", "/api/v1/auth/session", "/api/v1/auth/me/password", "/api/v1/auth/me/logout-all")
                     .authenticated()
                     .requestMatchers("/api/v1/auth/accounts", "/api/v1/auth/accounts/**")
                     .hasAnyRole("SUPER_ADMIN", "ADMIN")

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface AccountRepository
     extends JpaRepository<Account, Long>,
         org.springframework.data.jpa.repository.JpaSpecificationExecutor<Account> {
+  @org.springframework.data.jpa.repository.EntityGraph(attributePaths = "branchAssignments")
   Optional<Account> findByUsername(String username);
 
   @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)

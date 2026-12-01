@@ -294,6 +294,7 @@ public class PlacementService {
     e.setRequestedByName(Users.current().username());
     e.setRequestedAt(LocalDateTime.now(BusinessTime.ZONE));
     exceptions.saveAndFlush(e);
+    com.example.academic.management.ManagementEvents.add(em,"placement:requested:"+e.getId()+":"+e.getVersion(),"PLACEMENT_REQUESTED",e.getId(),e.getBranchId(),"Có đề nghị ngoại lệ đầu vào chờ duyệt");
     return view(e);
   }
 
@@ -403,6 +404,7 @@ public class PlacementService {
     e.setDecidedByName(Users.current().username());
     e.setDecidedAt(LocalDateTime.now(BusinessTime.ZONE));
     exceptions.saveAndFlush(e);
+    com.example.academic.management.ManagementEvents.add(em,"placement:decided:"+e.getId()+":"+e.getVersion(),"PLACEMENT_DECIDED",e.getId(),e.getBranchId(),"Đề nghị ngoại lệ đầu vào đã có kết quả");
     return view(e);
   }
 

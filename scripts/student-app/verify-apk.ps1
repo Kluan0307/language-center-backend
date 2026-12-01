@@ -30,6 +30,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect APK manifest' }
 $packageLine = [string]($badging | Where-Object { $_ -match '^package:' } | Select-Object -First 1)
 if ($packageLine -notmatch "name='com.languagecenter.student'" -or $packageLine -notmatch "versionName='$([regex]::Escape($info.version))'" -or $packageLine -notmatch "versionCode='$($info.versionCode)'" ) { throw 'APK package/version differs from release metadata' }
 $tree = @(& (Join-Path $tools.FullName 'aapt.exe') dump xmltree $apkPath AndroidManifest.xml 2>&1)
+if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect APK AndroidManifest.xml' }
 if (($tree -join "`n") -match 'android:debuggable.*0xffffffff') { throw 'APK must not be debuggable' }
 if (-not ($badging | Where-Object { $_ -match '^launchable-activity:' })) { throw 'APK has no launchable activity' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -40,6 +41,7 @@ try {
   try { $runtime = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
   if ($runtime.extra.apiBaseUrl -ne $info.apiBaseUrl) { throw 'Embedded API URL differs from release metadata' }
   if ($runtime.version -ne $info.version) { throw 'Embedded Expo version differs from release metadata' }
+  if ($runtime.android.versionCode -ne $info.versionCode) { throw 'Embedded Expo build number differs from release metadata' }
   $entry = $zip.GetEntry('assets/index.android.bundle')
   $memory = [IO.MemoryStream]::new()
   $stream = $entry.Open()
@@ -68,6 +70,7 @@ $report = [ordered]@{
   file = $info.file; version = $info.version; versionCode = $info.versionCode; packageName = $info.packageName
   bytes = (Get-Item -LiteralPath $apkPath).Length; sha256 = $digest; sourceSha256 = $sourceDigest; apiBaseUrl = $info.apiBaseUrl
   architecture = $abis; signatureVerified = $true; debuggable = $false; nativeVersionVerified = $true
+  embeddedVersionCodeVerified = $true
   embeddedConfigVerified = $true; fixtureEndpointAbsent = $true
   certificateSha256 = $certificate; upgradeSigningMatch = $upgradeSigningMatch
   distribution = 'Internal only; local debug keystore signing'

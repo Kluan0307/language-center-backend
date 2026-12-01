@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-11-26T07:49:22.176Z",
+  "status": "APK_BUILT_VERIFIED_DEVICE_ACCEPTANCE_PENDING",
+  "version": "1.2.0",
+  "versionCode": 3,
+  "packageName": "com.languagecenter.student",
+  "file": "LanguageCenter-1.2.0-sandbox-arm64-20261126074713.apk",
+  "bytes": 28807685,
+  "sha256": "d421ed2cbf6a4c1ef61f7229c1af766f82a49ef543a85bf1e5c9bf50eceeda02",
+  "apiBaseUrl": "https://subsystem-handwork-subscript.ngrok-free.dev/api/v1",
+  "typecheck": "passed",
+  "unitTests": {
+    "passed": 127,
+    "failed": 0
+  },
+  "apkVerification": {
+    "file": "LanguageCenter-1.2.0-sandbox-arm64-20261126074713.apk",
+    "version": "1.2.0",
+    "versionCode": 3,
+    "packageName": "com.languagecenter.student",
+    "bytes": 28807685,
+    "sha256": "d421ed2cbf6a4c1ef61f7229c1af766f82a49ef543a85bf1e5c9bf50eceeda02",
+    "sourceSha256": "ca6695976ed2d2c232487886d1fac32204598aaa6eba7c13b3c000715e93320e",
+    "apiBaseUrl": "https://subsystem-handwork-subscript.ngrok-free.dev/api/v1",
+    "architecture": [
+      "arm64-v8a"
+    ],
+    "signatureVerified": true,
+    "debuggable": false,
+    "nativeVersionVerified": true,
+    "embeddedVersionCodeVerified": true,
+    "embeddedConfigVerified": true,
+    "fixtureEndpointAbsent": true,
+    "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "upgradeSigningMatch": true,
+    "distribution": "Internal only; local debug keystore signing",
+    "deviceAcceptance": "PENDING",
+    "gatewayReachable": false,
+    "gatewayHttpStatus": 404,
+    "gatewayError": "ERR_NGROK_3200",
+    "checkedAt": "2026-11-26T07:47:42.6308027Z"
+  },
+  "localGateway": [
+    {
+      "Path": "/api/v1/auth/me",
+      "Status": 401
+    },
+    {
+      "Path": "/api/v1/academic/student/me/profile",
+      "Status": 401
+    },
+    {
+      "Path": "/api/v1/finance/student/me/tuitions/summary",
+      "Status": 401
+    },
+    {
+      "Path": "/api/v1/teaching/student/me/documents",
+      "Status": 401
+    }
+  ],
+  "localGatewayRepair": "Recreated only api-gateway with existing image/config; Docker port-forward restored.",
+  "adbDevices": [],
+  "tunnelStartedByAgent": false,
+  "tunnelApproval": "Automatic approval rejected starting public ngrok tunnel; no workaround attempted.",
+  "environmentFilesChanged": false,
+  "databaseChanged": false,
+  "pending": [
+    "User approval or user-started ngrok to Docker Gateway 18080",
+    "Install/upgrade and physical device acceptance",
+    "Native VNPAY sandbox and push acceptance with provider configuration"
+  ]
+}

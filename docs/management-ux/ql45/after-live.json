@@ -1,0 +1,264 @@
+{
+  "checkedAt": "2026-11-27T17:42:48.078Z",
+  "rows": [
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Sinh buổi từ lịch tuần"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/attendance",
+      "route": "/attendance",
+      "heading": "Điểm danh",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Chọn buổi để điểm danh"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/grades",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/classes?classId=56&branchId=4",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "requestedRoute": "/grades?classId=56&branchId=4",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Sinh buổi từ lịch tuần"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/attendance",
+      "route": "/attendance",
+      "heading": "Điểm danh",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Chọn buổi để điểm danh"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/grades",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/classes?classId=26&branchId=1",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "ADMIN",
+      "requestedRoute": "/grades?classId=26&branchId=1",
+      "route": "/grades",
+      "heading": "Bảng điểm & đánh giá",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/classes",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/schedule",
+      "route": "/schedule",
+      "heading": "Lịch học",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/attendance",
+      "route": "/attendance",
+      "heading": "Điểm danh",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Chọn buổi để điểm danh"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/grades",
+      "route": "/forbidden",
+      "heading": "Bạn không có quyền truy cập",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Về tổng quan"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "STAFF",
+      "requestedRoute": "/classes?classId=26&branchId=1",
+      "route": "/classes",
+      "heading": "Lớp học",
+      "rows": 10,
+      "visiblePrimaryButtons": [
+        "Thêm lớp học"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-classes",
+      "route": "/my-classes",
+      "heading": "Lớp của tôi",
+      "rows": 5,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-schedule",
+      "route": "/my-schedule",
+      "heading": "Lịch dạy của tôi",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/attendance",
+      "route": "/attendance",
+      "heading": "Điểm danh",
+      "rows": 0,
+      "visiblePrimaryButtons": [
+        "Chọn buổi để điểm danh"
+      ],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/grades",
+      "route": "/grades",
+      "heading": "Bảng điểm",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/my-classes?classId=25&branchId=1",
+      "route": "/my-classes",
+      "heading": "Lớp của tôi",
+      "rows": 5,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    },
+    {
+      "role": "TEACHER",
+      "requestedRoute": "/grades?classId=25&branchId=1",
+      "route": "/grades",
+      "heading": "Bảng điểm",
+      "rows": 0,
+      "visiblePrimaryButtons": [],
+      "overflow": false,
+      "loadErrors": []
+    }
+  ],
+  "errors": [],
+  "businessFormsSubmitted": false,
+  "notes": "Existing local accounts used once for read-only UI audit. No password/config changed."
+}

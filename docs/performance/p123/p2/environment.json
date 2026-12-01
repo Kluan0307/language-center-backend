@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-01T10:16:18.911Z",
+  "databaseIsolation": "separate MySQL instance and anonymous disk volume, copied source data",
+  "limits": {
+    "mysql": {
+      "cpus": 1,
+      "memoryMiB": 768
+    },
+    "eachApplication": {
+      "cpus": 1,
+      "memoryMiB": 640
+    }
+  },
+  "services": [
+    "auth-service",
+    "academic-service",
+    "finance-service",
+    "api-gateway"
+  ],
+  "dbPoolSizes": {
+    "auth-service": "5",
+    "academic-service": "5",
+    "finance-service": "5"
+  },
+  "images": {
+    "mysql": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "auth-service": "sha256:a752a38ea013285125a978ab05a354b4474dff942b7510b54d6d429ee629962b",
+    "academic-service": "sha256:4006e04c2eb6ebd42f9f52f09e93d1244023075e278251ee31e43e23b6522c7a",
+    "finance-service": "sha256:24c126042e623f4018b2230d10e7b899f15c61596bca17911ec6281d381d74ac",
+    "api-gateway": "sha256:b47eae43ff105746d4fba120d5fdb8400f5feef866b8f3fc4a697af4abc00687"
+  },
+  "loadGenerator": {
+    "image": "grafana/k6:1.4.2",
+    "cpus": 2,
+    "memoryMiB": 512,
+    "maxVUs": 150
+  },
+  "host": {
+    "dockerCpus": 12,
+    "dockerMemoryGiB": 7.58,
+    "logicalProcessors": 12,
+    "physicalMemoryGiB": 15.65
+  },
+  "limitations": [
+    "Short local capacity probes, not production SLA or soak test",
+    "Three pre-authenticated manager accounts; not login or write workload",
+    "Generator limited to 150 VUs; dropped iterations are reported, not counted as successful traffic"
+  ]
+}

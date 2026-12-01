@@ -1,0 +1,39 @@
+// Read-only browser acceptance against the local public website. Never submits a lead.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
+const base='http://127.0.0.1:13000',output=path.resolve(__dirname,'../../tmp/consultation-prefill-browser');fs.mkdirSync(output,{recursive:true});
+let browser,socket,sequence=0;const pending=new Map(),checks=[],errors=[],skipped=[];
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+function send(method,params={}){return new Promise((resolve,reject)=>{const id=++sequence;const timeout=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},15000);pending.set(id,{resolve,reject,timeout});socket.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);return result.result.value;}
+async function wait(expression,label){for(let i=0;i<150;i++){if(await evaluate(expression))return;await delay(100);}throw Error('Timeout: '+label+'\n'+await evaluate('document.body.innerText'));}
+async function check(name,expression){assert.ok(await evaluate(expression),name);checks.push(name);}
+async function visit(route){const target=new URL(base+route);await send('Page.navigate',{url:target.href});await wait(`location.pathname===${JSON.stringify(target.pathname)} && location.search===${JSON.stringify(target.search)} && document.readyState==="complete" && !!document.querySelector("h1")`,'page ready');}
+async function choose(name,value){await evaluate(`(()=>{const e=document.querySelector('select[name="${name}"]');Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,${JSON.stringify(value)});e.dispatchEvent(new Event('change',{bubbles:true}));})()`);}
+async function courseCta(course){await visit('/khoa-hoc/'+course.slug);await evaluate(`document.querySelector('.enrollmentPanel a[href^="/tu-van?"]').click()`);await wait(`location.pathname==='/tu-van' && document.querySelector('select[name="course"]')?.value===${JSON.stringify(course.slug)} && !document.querySelector('select[name="course"]').disabled`,'course preselected');}
+async function run(){
+ const response=await fetch(base+'/api/catalog?kind=COURSE');assert.equal(response.status,200);
+ const catalog=await response.json(),courses=catalog.items.filter(c=>!c.branchSlug&&c.programSlug);assert.ok(courses.length>=2,'Need two public shared courses');
+ browser=spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=19231','--user-data-dir='+path.join(output,'chrome-profile'),'about:blank'],{windowsHide:true,stdio:'ignore'});
+ let target;for(let i=0;i<100;i++){try{target=(await(await fetch('http://127.0.0.1:19231/json/list')).json()).find(t=>t.type==='page');if(target)break;}catch{}await delay(100);}assert.ok(target,'Chrome ready');
+ socket=new WebSocket(target.webSocketDebuggerUrl);socket.onmessage=e=>{const message=JSON.parse(e.data);if(message.id){const entry=pending.get(message.id);pending.delete(message.id);if(entry){clearTimeout(entry.timeout);message.error?entry.reject(Error(message.error.message)):entry.resolve(message.result);}}else if(message.method==='Runtime.exceptionThrown')errors.push(message.params.exceptionDetails.exception?.description||message.params.exceptionDetails.text);};await new Promise((r,j)=>{socket.onopen=r;socket.onerror=j;});
+ await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await courseCta(courses[0]);
+ await check('shared course selected before any branch is chosen',`document.querySelector('select[name="course"]').value===${JSON.stringify(courses[0].slug)} && document.querySelector('select[name="branch"]').value===''`);
+ await check('program matches selected course',`document.querySelector('select[name="program"]').value===${JSON.stringify(courses[0].programSlug)}`);
+ const branch=await evaluate(`document.querySelector('select[name="branch"] option[value]:not([value=""])').value`);await choose('branch',branch);
+ await wait(`!document.querySelector('select[name="course"]').disabled && document.querySelector('select[name="course"]').value===${JSON.stringify(courses[0].slug)}`,'course retained after branch');checks.push('choosing branch preserves compatible shared course');
+ await evaluate(`document.querySelector('input[name="fullName"]').value='Read-only browser check'`);
+ await evaluate(`(()=>{const a=[...document.querySelectorAll('a[href="/tu-van"]')].find(a=>a.getBoundingClientRect().width>0);a.click();})()`);
+ await wait(`location.pathname==='/tu-van' && location.search==='' && document.querySelector('select[name="course"]')?.value===''`,'generic form context');checks.push('client navigation to generic form clears prior course');
+ await courseCta(courses[1]);await check('another course CTA preselects the new course',`document.querySelector('select[name="course"]').selectedOptions[0].textContent===${JSON.stringify(courses[1].name)}`);
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await check('prefilled form fits mobile viewport','document.documentElement.scrollWidth<=innerWidth+1');
+ await evaluate(`document.querySelector('select[name="course"]').scrollIntoView({block:'center',behavior:'instant'})`);const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(output,'prefill-mobile.png'),Buffer.from(screenshot.data,'base64'));
+ const classCatalog=await(await fetch(base+'/api/catalog?kind=CLASS')).json();const classCourse=classCatalog.items?.find(c=>c.courseSlug)?.courseSlug;
+ await visit('/khoa-hoc/'+(classCourse||courses[0].slug));
+ const classHref=await evaluate(`document.querySelector('.classCard a[href^="/tu-van?"]')?.getAttribute('href')`);
+ if(classHref){const expected=new URL(classHref,base);await evaluate(`document.querySelector('.classCard a[href^="/tu-van?"]').click()`);await wait(`document.querySelector('select[name="schoolClass"]')?.value===${JSON.stringify(expected.searchParams.get('lop'))} && !document.querySelector('select[name="schoolClass"]').disabled`,'class preselected');await check('class CTA retains course, branch and class',`document.querySelector('select[name="course"]').value===${JSON.stringify(expected.searchParams.get('khoa-hoc'))} && document.querySelector('select[name="branch"]').value===${JSON.stringify(expected.searchParams.get('chi-nhanh'))}`);}else skipped.push('No published recruiting class available for class CTA regression; catalog unchanged.');
+ await visit('/tu-van?khoa-hoc=not-a-published-course');await check('invalid course cannot be preselected',`document.querySelector('select[name="course"]').value==='' && document.body.innerText.includes('Một số lựa chọn trước đó đã thay đổi')`);
+ assert.equal(errors.length,0,errors.join('\n'));checks.push('no uncaught browser runtime exceptions');
+}
+run().then(()=>{fs.writeFileSync(path.join(output,'result.json'),JSON.stringify({status:'passed',checks,skipped,leadSubmitted:false},null,2));console.log(JSON.stringify({status:'passed',count:checks.length,checks,skipped},null,2));}).catch(error=>{fs.writeFileSync(path.join(output,'result.json'),JSON.stringify({status:'failed',error:error.stack,checks,errors},null,2));console.error(error.stack);process.exitCode=1;}).finally(async()=>{if(socket?.readyState===WebSocket.OPEN){try{await send('Browser.close');}catch{}socket.close();}if(browser&&!browser.killed)browser.kill();});

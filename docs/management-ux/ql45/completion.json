@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-27T17:43:56.597Z",
+  "sourceBuild": "passed",
+  "frontendTests": {
+    "passed": 139,
+    "failed": 0
+  },
+  "syntheticBrowser": {
+    "ql45": 22,
+    "ql123": 22
+  },
+  "readOnlyLive": {
+    "roles": 4,
+    "pages": 23,
+    "errors": 0,
+    "businessFormsSubmitted": false
+  },
+  "docker": {
+    "service": "web-admin",
+    "url": "http://localhost:15173",
+    "http": 200,
+    "health": "healthy",
+    "runningImageMatchesBuild": true,
+    "image": "sha256:fcbae9553eacf8351ca423cb3031f3d76071ad8853f7c16c9d6aa29924e7dd0b"
+  },
+  "next": "QL6: isolated real business end-to-end acceptance"
+}

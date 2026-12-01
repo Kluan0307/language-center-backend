@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-11-29T16:50:38.523Z",
+  "status": "passed",
+  "checks": [
+    "Twenty concurrent committed Leads dispatch through two real Academic workers without duplicate recipients",
+    "Concurrent read retries across replicas are idempotent and preserve other recipients unread state",
+    "Two operators handling the same Lead yield one commit and one conflict without duplicate transition",
+    "Parallel mark-all honors server observation cutoff and leaves later arrivals unread",
+    "Surviving worker completes replay after primary interruption without extra notifications or lost read state",
+    "Existing JWT loses read and mark-read access immediately when branch assignment is revoked",
+    "Resource moved outside original notification branch disappears instead of leaking its updated details",
+    "Every role queue count matches its item query after concurrent business changes",
+    "Scope escalation, invalid pagination and oversized notification pages are rejected",
+    "Ten-thousand-row inbox meets local p95 under two-second target for 120 requests at concurrency eight",
+    "Stable createdAt/id pagination has no overlap on a quiescent large inbox"
+  ],
+  "metrics": {
+    "performance": {
+      "notificationRowsAdded": 10000,
+      "requests": 120,
+      "concurrency": 8,
+      "academicReplicas": 2,
+      "dbPoolPerReplica": 3,
+      "warmupRequests": 5,
+      "p50Ms": 1148.8,
+      "p95Ms": 1869.7,
+      "maxMs": 2081.9,
+      "byRoute": [
+        {
+          "route": "/management/notifications?size=20",
+          "p50Ms": 1367.3,
+          "p95Ms": 1866.6,
+          "maxMs": 1962.9
+        },
+        {
+          "route": "/management/notifications?size=20&unreadOnly=true",
+          "p50Ms": 1041.9,
+          "p95Ms": 1465.7,
+          "maxMs": 1771.1
+        },
+        {
+          "route": "/management/notifications?size=20&actionableOnly=true",
+          "p50Ms": 1676.7,
+          "p95Ms": 1965.4,
+          "maxMs": 2081.9
+        },
+        {
+          "route": "/management/notifications?size=20&page=10",
+          "p50Ms": 1249.6,
+          "p95Ms": 1667.3,
+          "maxMs": 1794.8
+        },
+        {
+          "route": "/management/work-summary",
+          "p50Ms": 415,
+          "p95Ms": 722.9,
+          "maxMs": 1034.5
+        }
+      ],
+      "targetP95Ms": 2000
+    }
+  },
+  "realMySQL": true,
+  "realHttpAcrossTwoAcademicReplicas": true,
+  "syntheticVolumeInDisposableCloneOnly": true,
+  "sourceBusinessDataUnchanged": true,
+  "temporaryResourcesCleaned": true,
+  "failure": null
+}

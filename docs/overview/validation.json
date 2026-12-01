@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-01T09:28:56.752Z",
+  "frontend": {
+    "tests": 157,
+    "build": "passed",
+    "existingBundleSizeWarning": true
+  },
+  "ui": {
+    "dashboardChecks": 23,
+    "managementRegressionChecks": 21,
+    "actualBrowserObservations": 10,
+    "accounts": 5,
+    "uncaughtErrors": 0
+  },
+  "docker": {
+    "healthyContainers": 9
+  },
+  "businessFormsSubmitted": false,
+  "backendChanged": false,
+  "migrationRequired": false
+}

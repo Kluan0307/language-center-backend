@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    "branch comparison shows assigned branches and inactive branch honestly",
+    "branch chart retains signed prior-period money",
+    "negative comparison base does not fabricate a percentage",
+    "receivables are explicitly current rather than historical closing debt",
+    "branch chart has no irrelevant time-bucket grouping selector",
+    "branch drilldowns retain period, exact branch and remove aggregate scope",
+    "comparison fits 390px without page overflow",
+    "failed cash source is not rendered as zero money or stale chart",
+    "single-branch view can expand only to assigned comparison scope",
+    "NONE comparison never invents previous-period figures",
+    "comparison CSV retains both periods and numeric negative money for spreadsheet totals",
+    "debt full CSV downloads beyond page 20 with one request on double click",
+    "finance full CSV downloads beyond page 20 with one request on double click",
+    "admissions full CSV downloads beyond page 20 with one request on double click",
+    "training full CSV downloads beyond page 20 with one request on double click",
+    "CSV error response is readable and never saved as a fake report",
+    "leaving report cancels an in-flight export and prevents a stale download",
+    "empty assigned scope has a distinct state",
+    "academic failure never shows old branch table",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 0,
+  "uniqueReceipts": 0
+}

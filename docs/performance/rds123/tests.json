@@ -1,0 +1,16 @@
+﻿[
+    {
+        "service":  "academic-service",
+        "tests":  406,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "service":  "finance-service",
+        "tests":  170,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    }
+]

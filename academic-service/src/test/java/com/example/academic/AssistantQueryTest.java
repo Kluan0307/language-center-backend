@@ -1020,6 +1020,7 @@ class AssistantQueryTest {
             .build();
     var auth = SecurityContextHolder.getContext().getAuthentication();
     SecurityContextHolder.clearContext();
+    org.springframework.security.test.context.TestSecurityContextHolder.clearContext();
     mvc.perform(
             org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(
                 "/api/v1/academic/assistant-query/students"))

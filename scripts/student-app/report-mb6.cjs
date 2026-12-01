@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..'),app=path.resolve(root,'../../language-center-student-app');
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+const artifact=read(path.join(app,'artifacts/latest-android.json'));
+const verification=read(path.join(app,'artifacts/latest-android-verification.json'));
+const localGateway=read(path.join(root,'storage/mb6/local-gateway-probes.json'));
+if(!localGateway.every(probe=>[401,403].includes(probe.Status)))throw Error('Local gateway access checks have not passed.');
+if(artifact.version!=='1.2.0'||artifact.versionCode!==3||verification.sha256!==artifact.sha256||!verification.signatureVerified||!verification.nativeVersionVerified||!verification.embeddedConfigVerified||!verification.fixtureEndpointAbsent||!verification.upgradeSigningMatch)throw Error('APK has not passed MB6 verification.');
+const apk=path.join(app,'artifacts',artifact.file),bytes=fs.readFileSync(apk);
+if(crypto.createHash('sha256').update(bytes).digest('hex')!==artifact.sha256)throw Error('APK digest mismatch');
+const report={checkedAt:new Date().toISOString(),status:'APK_BUILT_VERIFIED_DEVICE_ACCEPTANCE_PENDING',version:artifact.version,versionCode:artifact.versionCode,packageName:artifact.packageName,file:artifact.file,bytes:bytes.length,sha256:artifact.sha256,apiBaseUrl:artifact.apiBaseUrl,typecheck:'passed',unitTests:{passed:127,failed:0},apkVerification:verification,localGateway,localGatewayRepair:'Recreated only api-gateway with existing image/config; Docker port-forward restored.',adbDevices:[],tunnelStartedByAgent:false,tunnelApproval:'Automatic approval rejected starting public ngrok tunnel; no workaround attempted.',environmentFilesChanged:false,databaseChanged:false,pending:['User approval or user-started ngrok to Docker Gateway 18080','Install/upgrade and physical device acceptance','Native VNPAY sandbox and push acceptance with provider configuration']};
+fs.mkdirSync(path.join(root,'docs/student-app/mb6'),{recursive:true});fs.writeFileSync(path.join(root,'docs/student-app/mb6/completion.json'),JSON.stringify(report,null,2)+'\n');
+const mobileReadme=path.join(app,'README.md');let mobile=fs.readFileSync(mobileReadme,'utf8');
+// Replace the old handoff paragraphs with one current status; retain the usage/build guide.
+mobile=mobile.replace(/^\*\*MB4–MB5[^\n]*\r?\n\r?\n/,'').replace(/^\*\*MB1–MB3[^\n]*\r?\n\r?\n/,'');
+mobile=mobile.replace(/^Bản cài nội bộ mới:[^\n]*/m,'Bản cài nội bộ mới: **1.2.0 (versionCode 3)**, [APK Android ARM64 '+(bytes.length/1000000).toFixed(1)+' MB](artifacts/'+artifact.file+'). Đã xác minh chữ ký khớp bản trước, không debuggable, đúng phiên bản và HTTPS API nhúng. Xem [manifest/SHA-256](artifacts/latest-android.json) và [xác minh](artifacts/latest-android-verification.json). Chưa có thiết bị ADB để cài/nghiệm thu. URL HTTPS hiện chưa có tunnel hoạt động; cần mở ngrok tới Gateway Docker cổng 18080.');
+const note='**MB6 (26/11/2026):** đã build/xác minh APK 1.2.0 (3), bao gồm MB1–MB5. Dùng URL HTTPS của bản trước; chưa mở tunnel do bộ duyệt tự động từ chối, chưa nghiệm thu điện thoại. Xem backend `docs/student-app/MB6.md` để cài và kiểm tra. Đây là APK nội bộ, chưa phải bản Google Play.';
+if(!mobile.includes('**MB6 (26/11/2026)'))mobile=note+'\n\n'+mobile;
+fs.writeFileSync(mobileReadme,mobile);
+const backendReadme=path.join(root,'README.md');let backend=fs.readFileSync(backendReadme,'utf8');
+if(!backend.includes('**Mobile MB6'))fs.writeFileSync(backendReadme,'**Mobile MB6 (26/11/2026):** đã build/xác minh APK 1.2.0 (3), giữ chữ ký để cài đè bản trước. HTTPS tunnel chưa mở và chưa có thiết bị ADB; nghiệm thu native còn chờ. [APK, cài đặt và trạng thái](docs/student-app/MB6.md).\n\n'+backend);
+console.log(JSON.stringify({status:report.status,file:artifact.file,megabytes:Number((bytes.length/1000000).toFixed(1)),gatewayReachable:verification.gatewayReachable,physicalDeviceTested:false}));

@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T18:06:47.338Z",
+  "frontend": {
+    "unitTests": 157,
+    "build": "passed",
+    "existingBundleSizeWarning": true
+  },
+  "ui": {
+    "bc9Checks": 29,
+    "cashRegressionChecks": 15,
+    "otherReportsRegressionChecks": 23,
+    "actualBrowserObservations": 40,
+    "actualAccounts": 5,
+    "uncaughtBrowserErrors": 0
+  },
+  "reconciliation": {
+    "checkGroups": 9,
+    "sourceBusinessUnchanged": true,
+    "quality": {
+      "unknownCorrectionTypes": 0,
+      "orphanPayments": 0,
+      "invalidAttendanceAssociation": 0,
+      "legacyAttendance": 0,
+      "cacheMismatches": 0
+    }
+  },
+  "performance": {
+    "scope": "5 sequential warm samples per endpoint, source dataset only; not a load test",
+    "maxObservedP95Ms": 70,
+    "slowTargets": 0
+  },
+  "backend": {
+    "codeChangedInBC9": false,
+    "priorValidatedAcademicTests": 390,
+    "priorValidatedFinanceTests": 158,
+    "priorIsolatedMySqlChecks": 22
+  },
+  "docker": {
+    "healthyContainers": 9
+  },
+  "expectedAuthenticationWrites": "Normal login sessions and accounts.last_login; excluded from business fingerprint",
+  "humanUserAcceptance": false,
+  "productionLoadTest": false,
+  "migrationRequired": false
+}

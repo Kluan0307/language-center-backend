@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": [
+    "debt report is explicitly current, not historical closing balance",
+    "receipt and cache discrepancy is visible",
+    "debt row links to exact bill and branch",
+    "debt export clearly limits detail to one page",
+    "debt does not show misleading period comparison controls",
+    "aging drilldown filters both summary and bill list",
+    "admission distinguishes conversion events from lead cohort",
+    "legacy conversion date is never fabricated",
+    "admission chart renders comparison series",
+    "admission report preserves explicit assigned branch",
+    "admission filters retain course, assignee dimension and assigned scope",
+    "unmarked attendance is not reported as absent",
+    "official outcomes do not mix score scales",
+    "legacy roster gaps have a clear warning",
+    "class outcome opens exact class and branch",
+    "attendance coverage includes late but preserves unrecorded count",
+    "attendance drilldown opens actual sessions for the exact report range",
+    "report refresh also refreshes class details",
+    "training report contains horizontal table scroll at 390px",
+    "debt report fits 390px",
+    "empty-success has a separate state",
+    "outage does not render empty-success or stale chart",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 0,
+  "uniqueReceipts": 0
+}

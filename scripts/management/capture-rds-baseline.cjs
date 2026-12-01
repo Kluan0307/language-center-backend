@@ -1,0 +1,8 @@
+// Read-only inventory: exact counts and schema/image fingerprints, no student/contact data.
+const c=require('../docker/data-common.cjs'),{fs,path,root}=c;const tables=['students','leads','school_classes','class_sessions','enrollments','enrollment_periods','attendances','tuition','payments','payment_corrections','final_results'];
+const counts=Object.fromEntries(tables.map(t=>[t,Number(c.mysql('SELECT COUNT(*) FROM `'+t+'`'))]));const states=c.context().states;
+const schema=c.mysql("SELECT table_name,index_name,seq_in_index,column_name FROM information_schema.statistics WHERE table_schema=DATABASE() ORDER BY table_name,index_name,seq_in_index");
+const record={capturedAt:new Date().toISOString(),dataset:counts,schemaSha256:c.sha(schema),images:Object.fromEntries(states.map(s=>[s.Config.Labels['com.docker.compose.service'],s.Image])),roles:c.mysql('SELECT role,COUNT(*) FROM accounts GROUP BY role').trim().split('\n').map(s=>{const [role,n]=s.split('\t');return {role,count:Number(n)};}),limitations:counts.final_results===0?['No official final_results: training-result workload is not representative; cannot accept full system capacity on this dataset']:[],businessDataWritten:false};
+const folder=path.join(root,'docs/performance/rds123');fs.mkdirSync(folder,{recursive:true});
+if(process.argv.includes('--after')){const before=JSON.parse(fs.readFileSync(path.join(folder,'baseline.json'),'utf8'));c.assert.deepEqual(record.dataset,before.dataset);c.assert.equal(record.schemaSha256,before.schemaSha256);record.datasetCountsAndSchemaPreserved=true;}
+fs.writeFileSync(path.join(folder,process.argv.includes('--after')?'after.json':'baseline.json'),JSON.stringify(record,null,2));console.log('Exact dataset inventory captured; final_results='+counts.final_results);

@@ -1,0 +1,16 @@
+// Controlled P6 ramp / ten-minute acceptance. Uses a private copy, never the live Gateway.
+const fs=require('fs'),path=require('path'),{execFileSync,spawn}=require('child_process');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/performance/p6');fs.mkdirSync(out,{recursive:true});
+const soak=process.argv.includes('--soak'),rate=Number(process.argv.find(x=>/^--rate=/.test(x))?.split('=')[1]||500);
+if(![500,1000].includes(rate))throw Error('Acceptance rate must be 500 or 1000');
+const runId=String(Date.now()),folder=path.join(out,runId);fs.mkdirSync(folder,{recursive:true});
+let freeMB;try{execFileSync('docker',['info','--format','{{.NCPU}}'],{stdio:'pipe',windowsHide:true,timeout:15000});freeMB=Number(execFileSync('powershell',['-NoProfile','-Command','(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory'],{encoding:'utf8',windowsHide:true}).trim())/1024;if(freeMB<3072)throw Error('Need at least 3072 MiB free host RAM before starting the additional isolated stack; observed '+Math.round(freeMB)+' MiB');}catch(e){fs.writeFileSync(path.join(folder,'acceptance.json'),JSON.stringify({status:'blocked-before-load',checkedAt:new Date().toISOString(),reason:e.message.includes('3072')?e.message:'Docker Engine unavailable',freeHostMemoryMB:freeMB??null,trafficSent:false},null,2));console.error('P6 preflight failed; see '+folder);process.exitCode=1;return;}
+const cacheMode=process.env.PERF_CACHE_MODE||'redis';if(!['redis','caffeine','off'].includes(cacheMode))throw Error('Invalid cache mode');
+const env={...process.env,PERF_REDIS:String(cacheMode==='redis'),PERF_CACHE_MODE:cacheMode,PERF_P6:'true',PERF_RUN_ID:runId,PERF_VARIANT:'original',PERF_AUTH_P4:'false',PERF_SOAK:String(soak),PERF_PROFILE_ONLY:'false',PERF_RATES:soak?String(rate):'50,100,200,500,1000',PERF_SECONDS:soak?'600':'20'};
+const child=spawn(process.execPath,[path.join(__dirname,'run-report-load.cjs')],{env,stdio:'inherit',windowsHide:true});
+child.on('error',e=>{console.error(e.message);process.exitCode=1;});child.on('exit',code=>{
+ const file=path.join(folder,'load.json');let data;if(fs.existsSync(file))data=JSON.parse(fs.readFileSync(file,'utf8'));
+ const stages=(data?.stages||[]).map(s=>({targetRps:s.targetRps,seconds:s.seconds,requests:s.requests,achievedRps:s.requestRate,p95ms:s.duration?.['p(95)'],errors:s.failedRate,dropped:s.dropped,passed:soak&&s.seconds===600&&s.exitCode===0&&!s.aborted&&s.failedRate<0.001&&s.contentFailureRate<0.001&&s.duration?.['p(95)']<500&&s.dropped/Math.max(1,s.scheduled)<0.01&&s.requests>=s.scheduled*0.99&&s.requestRate>=s.targetRps*0.99}));
+ const passed=code===0&&soak&&stages.length===1&&stages[0].passed;
+ fs.writeFileSync(path.join(folder,'acceptance.json'),JSON.stringify({checkedAt:new Date().toISOString(),cacheProvider:cacheMode,mode:soak?'600-second-acceptance':'short-ramp',status:passed?'passed':soak?'not-passed':data?.status==='measured'?'ramp-only':'incomplete',stages,sourceBusinessUnchanged:data?.sourceBusinessUnchanged??false,stopReason:data?.stopReason??data?.error??null,notes:'Only six read-only report APIs and three pre-authenticated manager accounts; this does not accept all project workflows.'},null,2));process.exitCode=passed||(!soak&&code===0)?0:1;
+});

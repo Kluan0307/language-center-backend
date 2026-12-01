@@ -1,0 +1,151 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "1650.55"
+    },
+    "grouping_operation": {
+      "using_temporary_table": true,
+      "using_filesort": false,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "e",
+            "access_type": "index",
+            "possible_keys": [
+              "PRIMARY",
+              "idx_enrollment_class_status"
+            ],
+            "key": "idx_enrollment_class_status",
+            "used_key_parts": [
+              "class_id",
+              "study_status"
+            ],
+            "key_length": "9",
+            "rows_examined_per_scan": 433,
+            "rows_produced_per_join": 433,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "1.25",
+              "eval_cost": "43.30",
+              "prefix_cost": "44.55",
+              "data_read_per_join": "903K"
+            },
+            "used_columns": [
+              "id",
+              "class_id"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "cs",
+            "access_type": "ref",
+            "possible_keys": [
+              "uk_session_source",
+              "idx_session_date_teacher",
+              "idx_session_date_room",
+              "idx_report_completed_date"
+            ],
+            "key": "uk_session_source",
+            "used_key_parts": [
+              "class_id"
+            ],
+            "key_length": "8",
+            "ref": [
+              "lc_performance.e.class_id"
+            ],
+            "rows_examined_per_scan": 8,
+            "rows_produced_per_join": 311,
+            "filtered": "9.00",
+            "cost_info": {
+              "read_cost": "866.00",
+              "eval_cost": "31.18",
+              "prefix_cost": "1256.95",
+              "data_read_per_join": "1M"
+            },
+            "used_columns": [
+              "id",
+              "class_id",
+              "session_date",
+              "status"
+            ],
+            "attached_condition": "((`lc_performance`.`cs`.`status` = 'COMPLETED') and (`lc_performance`.`cs`.`session_date` >= DATE'2026-01-01') and (`lc_performance`.`cs`.`session_date` <= DATE'2026-12-01'))"
+          }
+        },
+        {
+          "table": {
+            "table_name": "ep",
+            "access_type": "ref",
+            "possible_keys": [
+              "idx_period_enrollment",
+              "idx_report_enrollment_period"
+            ],
+            "key": "idx_period_enrollment",
+            "used_key_parts": [
+              "enrollment_id"
+            ],
+            "key_length": "8",
+            "ref": [
+              "lc_performance.e.id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 311,
+            "filtered": "13.33",
+            "first_match": "cs",
+            "cost_info": {
+              "read_cost": "77.94",
+              "eval_cost": "31.18",
+              "prefix_cost": "1366.07",
+              "data_read_per_join": "7K"
+            },
+            "used_columns": [
+              "id",
+              "active_from",
+              "active_until",
+              "enrollment_id"
+            ],
+            "attached_condition": "((`lc_performance`.`ep`.`active_from` <= `lc_performance`.`cs`.`session_date`) and ((`lc_performance`.`ep`.`active_until` is null) or (`lc_performance`.`ep`.`active_until` > `lc_performance`.`cs`.`session_date`)))"
+          }
+        },
+        {
+          "table": {
+            "table_name": "a",
+            "access_type": "ref",
+            "possible_keys": [
+              "uk_attendance_enrollment_date",
+              "fk_attendance_session",
+              "idx_report_attendance_session"
+            ],
+            "key": "idx_report_attendance_session",
+            "used_key_parts": [
+              "class_session_id",
+              "enrollment_id"
+            ],
+            "key_length": "17",
+            "ref": [
+              "lc_performance.cs.id",
+              "lc_performance.e.id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 311,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "253.30",
+              "eval_cost": "31.18",
+              "prefix_cost": "1650.55",
+              "data_read_per_join": "323K"
+            },
+            "used_columns": [
+              "id",
+              "enrollment_id",
+              "class_session_id"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

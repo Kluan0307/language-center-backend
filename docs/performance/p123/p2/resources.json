@@ -1,0 +1,614 @@
+[
+  {
+    "at": "2026-12-01T10:16:44.620Z",
+    "freeHostMemoryMB": 1002,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "6.43%",
+        "memory": "440.2MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "25.46%",
+        "memory": "334.2MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "13.67%",
+        "memory": "354.2MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "6.93%",
+        "memory": "308.3MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "11.14%",
+        "memory": "192.3MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:16:50.452Z",
+    "freeHostMemoryMB": 969,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "4.76%",
+        "memory": "439.9MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "14.93%",
+        "memory": "336.5MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "15.30%",
+        "memory": "356.1MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "28.97%",
+        "memory": "311.7MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "23.59%",
+        "memory": "193MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:16:57.468Z",
+    "freeHostMemoryMB": 932,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "0.73%",
+        "memory": "439.8MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "0.16%",
+        "memory": "337.5MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "0.24%",
+        "memory": "356.7MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "0.19%",
+        "memory": "311.8MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "0.11%",
+        "memory": "193.9MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:03.677Z",
+    "freeHostMemoryMB": 969,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "6.59%",
+        "memory": "439.8MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "15.21%",
+        "memory": "343.8MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "14.30%",
+        "memory": "361.5MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "9.54%",
+        "memory": "313.4MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "9.80%",
+        "memory": "195.4MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:09.489Z",
+    "freeHostMemoryMB": 952,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "8.43%",
+        "memory": "440.2MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "11.81%",
+        "memory": "341.3MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "14.34%",
+        "memory": "362.9MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "8.12%",
+        "memory": "315.1MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "8.84%",
+        "memory": "196.4MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:15.626Z",
+    "freeHostMemoryMB": 930,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "6.23%",
+        "memory": "440.2MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "13.01%",
+        "memory": "342.9MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "12.97%",
+        "memory": "364.5MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "6.52%",
+        "memory": "316.1MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "7.57%",
+        "memory": "197.5MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:24.657Z",
+    "freeHostMemoryMB": 901,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "0.53%",
+        "memory": "440.2MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "0.12%",
+        "memory": "343.2MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "0.10%",
+        "memory": "364.8MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "0.09%",
+        "memory": "316.6MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "0.10%",
+        "memory": "197.5MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:30.505Z",
+    "freeHostMemoryMB": 901,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "21.18%",
+        "memory": "443.1MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "37.93%",
+        "memory": "346.5MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "34.77%",
+        "memory": "367.6MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "16.96%",
+        "memory": "318.7MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "21.57%",
+        "memory": "198.7MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:37.161Z",
+    "freeHostMemoryMB": 993,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "23.10%",
+        "memory": "443MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "39.00%",
+        "memory": "348.5MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "35.53%",
+        "memory": "370.4MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "20.65%",
+        "memory": "321.3MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "36.24%",
+        "memory": "200MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:43.800Z",
+    "freeHostMemoryMB": 1531,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "18.59%",
+        "memory": "442.8MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "26.52%",
+        "memory": "349.6MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "27.81%",
+        "memory": "372.7MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "15.47%",
+        "memory": "323.3MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "13.91%",
+        "memory": "199MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:53.751Z",
+    "freeHostMemoryMB": 1416,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "0.61%",
+        "memory": "442.8MiB / 768MiB",
+        "pids": "45"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "0.11%",
+        "memory": "349.6MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "0.13%",
+        "memory": "373MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "0.11%",
+        "memory": "323.4MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "0.12%",
+        "memory": "199.1MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:17:59.614Z",
+    "freeHostMemoryMB": 1393,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "44.24%",
+        "memory": "452.1MiB / 768MiB",
+        "pids": "50"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "72.00%",
+        "memory": "355MiB / 640MiB",
+        "pids": "33"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "67.22%",
+        "memory": "377.6MiB / 640MiB",
+        "pids": "41"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "34.02%",
+        "memory": "324.7MiB / 640MiB",
+        "pids": "37"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "35.53%",
+        "memory": "200.8MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:18:05.785Z",
+    "freeHostMemoryMB": 1364,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "53.13%",
+        "memory": "451.7MiB / 768MiB",
+        "pids": "50"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "88.97%",
+        "memory": "360.4MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "54.52%",
+        "memory": "379.7MiB / 640MiB",
+        "pids": "40"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "96.30%",
+        "memory": "356.9MiB / 640MiB",
+        "pids": "51"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "41.16%",
+        "memory": "202.3MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:18:12.560Z",
+    "freeHostMemoryMB": 1368,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "40.10%",
+        "memory": "452.1MiB / 768MiB",
+        "pids": "50"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "48.24%",
+        "memory": "361.2MiB / 640MiB",
+        "pids": "33"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "50.63%",
+        "memory": "381.3MiB / 640MiB",
+        "pids": "41"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "40.19%",
+        "memory": "329MiB / 640MiB",
+        "pids": "38"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "23.00%",
+        "memory": "207.2MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:18:22.470Z",
+    "freeHostMemoryMB": 1326,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "0.57%",
+        "memory": "451.8MiB / 768MiB",
+        "pids": "50"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "0.12%",
+        "memory": "363.7MiB / 640MiB",
+        "pids": "32"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "0.21%",
+        "memory": "383.6MiB / 640MiB",
+        "pids": "40"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "0.13%",
+        "memory": "329MiB / 640MiB",
+        "pids": "38"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "0.11%",
+        "memory": "209.7MiB / 640MiB",
+        "pids": "22"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:18:28.809Z",
+    "freeHostMemoryMB": 1238,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "101.79%",
+        "memory": "490.4MiB / 768MiB",
+        "pids": "52"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "101.83%",
+        "memory": "377.5MiB / 640MiB",
+        "pids": "95"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "64.04%",
+        "memory": "408MiB / 640MiB",
+        "pids": "86"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "77.70%",
+        "memory": "338.7MiB / 640MiB",
+        "pids": "60"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "46.14%",
+        "memory": "215.8MiB / 640MiB",
+        "pids": "23"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-01T10:18:35.007Z",
+    "freeHostMemoryMB": 1079,
+    "containers": [
+      {
+        "name": "lc-perf-1796120072232-mysql",
+        "cpu": "86.12%",
+        "memory": "489.7MiB / 768MiB",
+        "pids": "52"
+      },
+      {
+        "name": "lc-perf-1796120072232-auth",
+        "cpu": "103.95%",
+        "memory": "388.6MiB / 640MiB",
+        "pids": "158"
+      },
+      {
+        "name": "lc-perf-1796120072232-academic",
+        "cpu": "80.11%",
+        "memory": "420.8MiB / 640MiB",
+        "pids": "122"
+      },
+      {
+        "name": "lc-perf-1796120072232-finance",
+        "cpu": "53.41%",
+        "memory": "355.3MiB / 640MiB",
+        "pids": "83"
+      },
+      {
+        "name": "lc-perf-1796120072232-gateway",
+        "cpu": "74.65%",
+        "memory": "235MiB / 640MiB",
+        "pids": "27"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": "not-measured",
+  "checkedAt": "2026-12-01T10:14:23.019Z",
+  "workload": "Equal mix of six read-only dashboard/report APIs through real Gateway, real session verification and isolated MySQL",
+  "stages": [],
+  "stopReason": null,
+  "sourceBusinessUnchanged": true
+}

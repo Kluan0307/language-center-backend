@@ -40,6 +40,7 @@ public class TuitionDeliveryService {
         e.setTuitionDelivery(Enrollment.TuitionDelivery.CREATED);
         e.setTuitionDeliveryError(null);
       } catch (RuntimeException ex) {
+        if(e.getTuitionDelivery()!=Enrollment.TuitionDelivery.FAILED)com.example.academic.management.ManagementEvents.add(entityManager,"billing:failed:"+e.getId()+":"+e.getVersion(),"BILLING_FAILED",e.getId(),e.getSchoolClass().getBranchId(),"Đăng ký chưa đồng bộ được học phí");
         e.setTuitionDelivery(Enrollment.TuitionDelivery.FAILED);
         e.setTuitionDeliveryError("Tuition delivery failed; retry after checking finance");
         log.warn(

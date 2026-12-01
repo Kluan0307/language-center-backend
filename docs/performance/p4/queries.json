@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-01T10:33:52.041Z",
+  "requests": 5,
+  "selects": 11,
+  "averageSelectsPerRequest": 2.2,
+  "notes": "Sequential local smoke on shared database; concurrent requests/jobs can affect count. Not a throughput benchmark."
+}

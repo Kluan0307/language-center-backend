@@ -12,6 +12,20 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class JwtUtil {
+  public record VerifiedToken(String username,Long accountId,long sessionVersion) {}
+
+  /** Verify the signature/expiry once per authentication, then read validated claims. */
+  public VerifiedToken verify(String token) {
+    return extractClaim(token,claims->{
+      String username=claims.getSubject();var expiry=claims.getExpiration();
+      if(username==null||username.isBlank()||expiry==null||!expiry.after(new Date()))throw new IllegalArgumentException("Invalid token identity/expiry");
+      Object id=claims.get("accountId"),version=claims.get("sv");
+      if(!(id instanceof Number)||!id.toString().matches("[0-9]+"))throw new IllegalArgumentException("Invalid account id");
+      long account=Long.parseLong(id.toString());if(account<=0)throw new IllegalArgumentException("Invalid account id");
+      if(version!=null&&(!(version instanceof Number)||!version.toString().matches("[0-9]+")))throw new IllegalArgumentException("Invalid session version");
+      return new VerifiedToken(username,account,version==null?0:Long.parseLong(version.toString()));
+    });
+  }
 
   @Value("${jwt.secret}")
   private String secret;

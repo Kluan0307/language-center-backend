@@ -1,0 +1,373 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T18:06:47.187Z",
+  "rows": [
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "academic",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "finance",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "debt",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "admissions",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "training",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "branches",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "academic",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "finance",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "debt",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "admissions",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "training",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "tab": "branches",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "academic",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "ADMIN",
+      "tab": "finance",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "ADMIN",
+      "tab": "debt",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "ADMIN",
+      "tab": "admissions",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "training",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "branches",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "academic",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "ADMIN",
+      "tab": "finance",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "ADMIN",
+      "tab": "debt",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "ADMIN",
+      "tab": "admissions",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "training",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "branches",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "foreign-scope",
+      "explicitRejection": true
+    },
+    {
+      "role": "ADMIN",
+      "tab": "academic",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "ADMIN",
+      "tab": "finance",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "ADMIN",
+      "tab": "debt",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "ADMIN",
+      "tab": "admissions",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "training",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "branches",
+      "width": 1440,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "academic",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 1
+    },
+    {
+      "role": "ADMIN",
+      "tab": "finance",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 5
+    },
+    {
+      "role": "ADMIN",
+      "tab": "debt",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 4
+    },
+    {
+      "role": "ADMIN",
+      "tab": "admissions",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "training",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "branches",
+      "width": 390,
+      "overflow": false,
+      "errors": [],
+      "tables": 3
+    },
+    {
+      "role": "ADMIN",
+      "tab": "foreign-scope",
+      "explicitRejection": true
+    },
+    {
+      "role": "STAFF",
+      "route": "/reports",
+      "denied": true
+    },
+    {
+      "role": "TEACHER",
+      "route": "/reports",
+      "denied": true
+    }
+  ],
+  "errors": [],
+  "containers": [
+    {
+      "service": "academic-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "api-gateway",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "assistant-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "auth-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "finance-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "mysql",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "teaching-service",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "web-admin",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    },
+    {
+      "service": "website",
+      "status": "running",
+      "health": "healthy",
+      "imageMatchesCurrentTag": true
+    }
+  ],
+  "businessFormsSubmitted": false,
+  "expectedAuthenticationWrites": "Normal login last_login and session metadata only"
+}

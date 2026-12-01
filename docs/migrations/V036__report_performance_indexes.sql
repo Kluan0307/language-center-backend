@@ -1,0 +1,38 @@
+-- P2: additive, rerunnable report indexes. No table data is modified.
+-- Execute with the migration/root user, not the runtime user. No stored procedure required.
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='attendances' AND index_name='idx_report_attendance_session'),'SELECT 1','CREATE INDEX idx_report_attendance_session ON attendances (class_session_id,enrollment_id,status)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='enrollment_periods' AND index_name='idx_report_enrollment_period'),'SELECT 1','CREATE INDEX idx_report_enrollment_period ON enrollment_periods (enrollment_id,active_from,active_until)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='class_sessions' AND index_name='idx_report_completed_date'),'SELECT 1','CREATE INDEX idx_report_completed_date ON class_sessions (status,session_date,class_id)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='lead_activities' AND index_name='idx_report_lead_conversion'),'SELECT 1','CREATE INDEX idx_report_lead_conversion ON lead_activities (lead_id,new_status,occurred_at,old_status)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='leads' AND index_name='idx_report_lead_branch_created'),'SELECT 1','CREATE INDEX idx_report_lead_branch_created ON leads (branch_id,created_at,status)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='leads' AND index_name='idx_report_lead_created'),'SELECT 1','CREATE INDEX idx_report_lead_created ON leads (created_at,branch_id)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='students' AND index_name='idx_report_student_registered'),'SELECT 1','CREATE INDEX idx_report_student_registered ON students (registered_at,branch_id)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='enrollments' AND index_name='idx_report_enrollment_created'),'SELECT 1','CREATE INDEX idx_report_enrollment_created ON enrollments (enrolled_at,class_id,student_id)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;
+SET @report_index_ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='final_results' AND index_name='idx_report_result_confirmed'),'SELECT 1','CREATE INDEX idx_report_result_confirmed ON final_results (state,confirmed_at,class_id,branch_id)');
+PREPARE report_index_stmt FROM @report_index_ddl;
+EXECUTE report_index_stmt;
+DEALLOCATE PREPARE report_index_stmt;

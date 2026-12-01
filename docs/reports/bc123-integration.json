@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": [
+    "MySQL microsecond boundaries, zero-filled dates and total agree",
+    "Ledger parses MySQL numeric IDs and paginates the complete selected set",
+    "Method filter applies to summary, dense chart and breakdown",
+    "Refund of a January receipt appears in February and can produce negative cash",
+    "Refund drilldown preserves original receipt and correction identity",
+    "System-wide and assigned-branches reports have distinct scopes",
+    "Real Spring Security rejects non-manager roles and foreign branches",
+    "Malformed ranges, methods, grouping and pagination fail explicitly",
+    "Zero comparison base does not fabricate a percentage",
+    "Year and quarter aggregate the same signed events into calendar months",
+    "Course filters use original tuition association without duplicating transferred enrollment",
+    "Mixed currency fails explicitly instead of silently summing incompatible money"
+  ],
+  "isolatedMySql": true,
+  "sourceBusinessUnchanged": true
+}

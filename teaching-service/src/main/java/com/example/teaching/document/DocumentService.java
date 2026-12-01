@@ -102,6 +102,7 @@ public class DocumentService {
       d.setLastSubmittedAt(d.getUploadedAt());
       repository.saveAndFlush(d);
       record(d, "UPLOADED", null);
+      com.example.teaching.management.ManagementEvents.add(em,"document:pending:"+d.getId()+":"+d.getRevision(),"DOCUMENT_PENDING",d.getId(),d.getBranchId(),"Có tài liệu chờ duyệt");
       return DocumentDto.of(d);
     } catch (RuntimeException ex) {
       storage.delete(key);
@@ -129,6 +130,7 @@ public class DocumentService {
     d.setReviewedAt(LocalDateTime.now(com.example.teaching.common.BusinessTime.ZONE));
     d.setRejectReason(r.status() == Document.Status.REJECTED ? r.reason().trim() : null);
     record(d, "REVIEWED", r.reason());
+    com.example.teaching.management.ManagementEvents.add(em,"document:reviewed:"+d.getId()+":"+d.getRevision(),"DOCUMENT_REVIEWED",d.getId(),d.getBranchId(),"Tài liệu của bạn đã có kết quả duyệt");
     repository.flush();
     return DocumentDto.of(d);
   }
@@ -265,6 +267,7 @@ public class DocumentService {
       d.setReviewedAt(null);
       d.setRejectReason(null);
       record(d, "RESUBMITTED", reason.trim());
+      com.example.teaching.management.ManagementEvents.add(em,"document:pending:"+d.getId()+":"+d.getRevision(),"DOCUMENT_PENDING",d.getId(),d.getBranchId(),"Tài liệu đã được gửi lại để duyệt");
       repository.flush();
       return DocumentDto.of(d);
     } catch (RuntimeException ex) {

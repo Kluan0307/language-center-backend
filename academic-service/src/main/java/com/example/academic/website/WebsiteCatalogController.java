@@ -9,14 +9,15 @@ import org.springframework.http.*;
 @RestController @RequiredArgsConstructor @RequestMapping("/api/v1/academic")
 public class WebsiteCatalogController {
   private final WebsiteCatalogService service;
+  private final com.example.academic.performance.ReadCache cache;
   private final com.example.academic.media.MediaAssetService media;
   @GetMapping("/public/audiences")
-  public ResponseEntity<List<com.example.academic.course.CourseClassificationView.Audience>> audiences(){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.audiences());}
+  public ResponseEntity<List<com.example.academic.course.CourseClassificationView.Audience>> audiences(){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(cache.publicCatalog(java.util.List.of("audiences"),()->service.audiences()));}
   // Enum paths intentionally use PROGRAM/COURSE/BRANCH/CLASS consistently in both APIs.
   @GetMapping("/public/catalog/{kind}")
-  public ResponseEntity<WebsiteDto.Page> list(@PathVariable WebsitePublication.Kind kind,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="24") int size,@RequestParam(required=false) String program,@RequestParam(required=false) String course,@RequestParam(required=false) String branch,@RequestParam(required=false) String keyword,@RequestParam(required=false) java.math.BigDecimal maxTuition,@RequestParam(required=false) String audience){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(audience==null?service.list(kind,page,size,program,course,branch,keyword,maxTuition):service.list(kind,page,size,program,course,branch,keyword,maxTuition,audience));}
+  public ResponseEntity<WebsiteDto.Page> list(@PathVariable WebsitePublication.Kind kind,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="24") int size,@RequestParam(required=false) String program,@RequestParam(required=false) String course,@RequestParam(required=false) String branch,@RequestParam(required=false) String keyword,@RequestParam(required=false) java.math.BigDecimal maxTuition,@RequestParam(required=false) String audience){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(cache.publicCatalog(java.util.Arrays.asList("list",kind,page,size,program,course,branch,keyword,maxTuition,audience),()->audience==null?service.list(kind,page,size,program,course,branch,keyword,maxTuition):service.list(kind,page,size,program,course,branch,keyword,maxTuition,audience)));}
   @GetMapping("/public/catalog/{kind}/{slug}")
-  public ResponseEntity<WebsiteDto.Item> detail(@PathVariable WebsitePublication.Kind kind,@PathVariable String slug){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.detail(kind,slug));}
+  public ResponseEntity<WebsiteDto.Item> detail(@PathVariable WebsitePublication.Kind kind,@PathVariable String slug){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(cache.publicCatalog(java.util.Arrays.asList("detail",kind,slug),()->service.detail(kind,slug)));}
   @GetMapping("/website/publications/{kind}") @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN')")
   public List<WebsitePublication> edits(@PathVariable WebsitePublication.Kind kind,@RequestParam(defaultValue="0") int page){return service.edits(kind,page);}
   @PutMapping("/website/publications/{kind}") @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN')")

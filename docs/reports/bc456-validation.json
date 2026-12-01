@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-30T17:25:01.056Z",
+  "academic": {
+    "tests": 382,
+    "failures": 0,
+    "errors": 0
+  },
+  "finance": {
+    "tests": 150,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "tests": 150,
+    "build": "passed",
+    "existingBundleSizeWarning": true
+  },
+  "ui": {
+    "newReportChecks": 23,
+    "cashRegressionChecks": 15,
+    "managementRegressionChecks": 21
+  },
+  "mysql": {
+    "checks": 13,
+    "sourceBusinessUnchanged": true
+  },
+  "local": {
+    "apiChecks": 30,
+    "healthyContainers": 9,
+    "temporaryAcceptanceContainers": 0
+  },
+  "migrationRequired": false,
+  "humanUserAcceptance": false
+}

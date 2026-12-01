@@ -1,0 +1,14 @@
+{
+  "version": "RDS1-v1",
+  "primaryScope": "Management read-only dashboard/report APIs, not full-system capacity",
+  "baseline": "baseline.json",
+  "rampRps": [50, 100, 200, 500, 1000],
+  "rampSeconds": 20,
+  "acceptanceSeconds": 600,
+  "criteria": {"p95MsLessThan": 500, "httpErrorRateLessThan": 0.001, "contentErrorRateLessThan": 0.001, "droppedFractionLessThan": 0.01, "completedFractionAtLeast": 0.99},
+  "comparisons": ["cache-disabled", "caffeine", "redis"],
+  "controls": ["same dataset fingerprint", "same image IDs and CPU/RAM/pool", "same duration and generator limits", "authorization verified before cache", "record cache hits/misses/failures", "cold and warm cache runs"],
+  "existingWorkload": {"routes": ["academic/stats/overview", "finance/reports/cash", "finance/reports/debt", "academic/reports/admissions", "academic/reports/training", "academic/reports/branches"], "weights": "equal", "actors": "three preauthenticated manager accounts"},
+  "requiredAdditionalScenarios": ["multiple dates and course/branch filters", "staff/teacher workflows tested separately", "official confirmed/reopened/revised final results", "refund and void transactions", "larger dataset", "Redis failure and restart", "concurrent cache expiry"],
+  "acceptFullSystemOnCurrentDataset": false
+}

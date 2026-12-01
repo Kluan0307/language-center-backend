@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const read=p=>{const b=fs.readFileSync(p);return b[0]===255&&b[1]===254?b.toString('utf16le'):b.toString('utf8');};
+const json=p=>JSON.parse(read(p));
+const suite=fs.readdirSync('finance-service/target/surefire-reports').filter(p=>/^TEST-.*\.xml$/.test(p)).map(p=>read(path.join('finance-service/target/surefire-reports',p)));
+const total=key=>suite.reduce((n,s)=>n+Number(s.match(new RegExp(' '+key+'="(\\d+)"'))?.[1]??0),0);
+assert.equal(total('failures')+total('errors'),0);
+const web=read('storage/bc123-web-tests.log');assert.match(web,/# fail 0/);assert.match(read('storage/bc123-web-build.log'),/built in/);
+const ui=json('tmp/tb6-live/bc123-ui/result.json'),integration=json('docs/reports/bc123-integration.json'),local=json('docs/reports/bc123-local.json');
+const regression=['ux123','ux456','ux78'].map(p=>json('tmp/tb6-live/'+p+'-ui/result.json'));
+for(const r of [ui,integration,local,...regression])assert.equal(r.status,'passed');
+const result={status:'passed',checkedAt:new Date().toISOString(),finance:{tests:total('tests'),failures:total('failures'),errors:total('errors')},frontend:{tests:Number(web.match(/# pass (\d+)/)[1]),build:'passed',existingBundleSizeWarning:true},reportUi:{checks:ui.checks.length,uncaughtErrors:ui.errors,syntheticApis:true},mySql:{checks:integration.checks.length,sourceBusinessUnchanged:integration.sourceBusinessUnchanged},regressionUi:{checks:regression.reduce((n,r)=>n+r.checks.length,0)},local:{apiChecks:local.checks.length,healthyContainers:local.containers.length,temporaryContainers:local.temporaryAcceptanceContainers},migrationRequired:false,humanUserAcceptance:false};
+fs.writeFileSync('docs/reports/bc123-validation.json',JSON.stringify(result,null,2));fs.writeFileSync('docs/reports/bc123-ui.json',JSON.stringify(ui,null,2));console.log(JSON.stringify(result,null,2));

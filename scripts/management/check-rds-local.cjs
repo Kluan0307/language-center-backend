@@ -1,0 +1,19 @@
+// Read-only smoke against the normal local Gateway. Only ordinary login updates last_login.
+const c=require('../docker/data-common.cjs'),{assert,fs,path,root}=c;
+const states=c.context().states,gateway=states.find(s=>s.Config.Labels['com.docker.compose.service']==='api-gateway'),port=gateway.NetworkSettings.Ports['8080/tcp'][0].HostPort,base='http://127.0.0.1:'+port;
+const keepAlive=setInterval(()=>{},1000),checks=[];
+async function get(route,token){const r=await fetch(base+route,{headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});const body=await r.json();return {r,body};}
+const hits=()=>Number(c.compose(['exec','-T','redis','sh','-c','REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli INFO stats']).match(/keyspace_hits:(\d+)/)?.[1]||0);
+async function run(){const beforeHits=hits();const tokens={};for(const username of ['superadmin','admin1']){const r=await fetch(base+'/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password:'123456'}),signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);tokens[username]=(await r.json()).token;}
+ for(const route of ['/api/v1/academic/stats/overview','/api/v1/academic/reports/admissions?grouping=MONTH','/api/v1/academic/reports/training?grouping=MONTH','/api/v1/academic/reports/branches','/api/v1/finance/reports/cash?grouping=MONTH','/api/v1/finance/reports/debt','/api/v1/academic/courses/classification-catalog','/api/v1/academic/public/catalog/COURSE']){
+  const routeHits=hits();const first=await get(route,tokens.superadmin),second=await get(route,tokens.superadmin);assert.equal(first.r.status,200);assert.equal(second.r.status,200);assert.equal(first.r.headers.get('server-timing'),null,'Diagnostic timing must be off normally');
+  if(!route.endsWith('/debt')){assert.deepEqual(first.body,second.body);assert.ok(hits()>routeHits,'Repeated endpoint must hit Redis: '+route);}checks.push({route,status:200,repeatedResponseEqual:!route.endsWith('/debt'),redisHitVerified:!route.endsWith('/debt'),diagnosticsOff:true});
+ }
+ for(const route of ['/api/v1/academic/reports/training?branchId=999999','/api/v1/finance/reports/cash?branchId=999999']){const result=await get(route,tokens.admin1);assert.ok([403,404].includes(result.r.status));checks.push({route,status:result.r.status});}
+ const unauthorized=await get('/api/v1/finance/reports/cash');assert.ok([401,403].includes(unauthorized.r.status));checks.push({route:'anonymous cash report',status:unauthorized.r.status});
+ const live=JSON.parse(c.docker(['inspect',...c.compose(['ps','-q']).split(/\s+/).filter(Boolean)]));assert.equal(live.length,10);assert.ok(live.every(s=>s.State.Health?.Status==='healthy'));assert.equal(c.docker(['ps','-aq','--filter','label=lc.acceptance=perf']).trim(),'');assert.equal(c.docker(['network','ls','--filter','label=lc.acceptance=perf','--format','{{.Name}}']).trim(),'');
+ const leftovers=fs.readdirSync(path.join(root,'storage')).filter(n=>/^lc-perf-\d+$/.test(n));let secretFiles=0;for(const name of leftovers){const scan=folder=>{for(const f of fs.readdirSync(folder,{withFileTypes:true})){const full=path.join(folder,f.name);if(f.isDirectory())scan(full);else if(f.name.endsWith('.env')||f.name==='session.json')secretFiles++;}};scan(path.join(root,'storage',name));}assert.equal(secretFiles,0);
+ assert.ok(hits()>beforeHits,'Redis must show cache hits from the repeated API reads');
+ fs.writeFileSync(path.join(root,'docs/performance/rds123/local-smoke.json'),JSON.stringify({checkedAt:new Date().toISOString(),checks,healthyContainers:10,redisHitsIncreased:hits()>beforeHits,temporaryContainers:0,temporaryNetworks:0,temporaryEnvironmentOrTokenFiles:secretFiles},null,2));console.log(checks.length+' API checks passed; 10 containers healthy; temporary stack removed');
+}
+run().catch(e=>{console.error(e.message);process.exitCode=1;}).finally(()=>clearInterval(keepAlive));

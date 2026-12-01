@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-11-29T16:53:24.622Z",
+  "phase": "TB6",
+  "status": "passed",
+  "changes": [
+    "online recovery for bell and sidebar",
+    "open notification page polling and reconnect",
+    "clear list state when live role or branch assignments change"
+  ],
+  "realMySQLIntegrationChecks": 11,
+  "realHttpAcademicReplicas": 2,
+  "browserChecks": 24,
+  "frontendTests": 144,
+  "frontendBuildPassed": true,
+  "badgeRegressionChecks": 12,
+  "readOnlyLiveRoleObservations": 27,
+  "liveBrowserExceptions": 0,
+  "performance": {
+    "notificationRowsAdded": 10000,
+    "requests": 120,
+    "concurrency": 8,
+    "academicReplicas": 2,
+    "dbPoolPerReplica": 3,
+    "warmupRequests": 5,
+    "p50Ms": 1148.8,
+    "p95Ms": 1869.7,
+    "maxMs": 2081.9,
+    "byRoute": [
+      {
+        "route": "/management/notifications?size=20",
+        "p50Ms": 1367.3,
+        "p95Ms": 1866.6,
+        "maxMs": 1962.9
+      },
+      {
+        "route": "/management/notifications?size=20&unreadOnly=true",
+        "p50Ms": 1041.9,
+        "p95Ms": 1465.7,
+        "maxMs": 1771.1
+      },
+      {
+        "route": "/management/notifications?size=20&actionableOnly=true",
+        "p50Ms": 1676.7,
+        "p95Ms": 1965.4,
+        "maxMs": 2081.9
+      },
+      {
+        "route": "/management/notifications?size=20&page=10",
+        "p50Ms": 1249.6,
+        "p95Ms": 1667.3,
+        "maxMs": 1794.8
+      },
+      {
+        "route": "/management/work-summary",
+        "p50Ms": 415,
+        "p95Ms": 722.9,
+        "maxMs": 1034.5
+      }
+    ],
+    "targetP95Ms": 2000
+  },
+  "sourceBusinessDataUnchanged": true,
+  "temporaryResourcesCleaned": true,
+  "newMigrationRequired": false,
+  "limitations": [
+    "Local synthetic 10,000-row inbox concentrated in Lead events; not a production SLA",
+    "Browser reconnect/visibility events simulated; actual 30-second foreground timer exercised",
+    "No long-duration physical network outage or external provider acceptance"
+  ]
+}

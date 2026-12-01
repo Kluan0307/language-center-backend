@@ -205,7 +205,30 @@ public class AuthService {
 
   @Transactional(readOnly = true)
   public UserResponse getByUsername(String username) {
+    var authentication=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+    if(authentication!=null && authentication.isAuthenticated()
+        && authentication.getPrincipal() instanceof com.example.auth.security.AccountPrincipal principal
+        && principal.getUsername().equals(username) && principal.authenticatedAccount()!=null) {
+      var account=principal.authenticatedAccount();
+      if(!Boolean.TRUE.equals(account.getStatus()))throw ApiException.forbidden();
+      return getUserResponseByAccount(account);
+    }
     return getUserResponseByAccount(getCaller(username));
+  }
+
+  public record SessionResponse(Long accountId,Long profileId,Long branchId,java.util.List<Long> branchIds,Role role,String username,boolean status,boolean mustChangePassword) {}
+  @Transactional(readOnly=true)
+  public SessionResponse session(String username){
+    var authentication=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+    Account account=authentication!=null&&authentication.isAuthenticated()
+      && authentication.getPrincipal() instanceof com.example.auth.security.AccountPrincipal principal
+      && principal.getUsername().equals(username)&&principal.authenticatedAccount()!=null?principal.authenticatedAccount():getCaller(username);
+    if(!Boolean.TRUE.equals(account.getStatus()))throw ApiException.forbidden();
+    if(account.getRole()==Role.STUDENT){var profile=studentAccounts.profile(account.getId());return new SessionResponse(account.getId(),profile.id(),profile.branchId(),java.util.List.of(),account.getRole(),account.getUsername(),true,account.isMustChangePassword());}
+    String entity=switch(account.getRole()){case SUPER_ADMIN->"SuperAdmin";case ADMIN->"Admin";case STAFF->"Staff";case TEACHER->"Teacher";default->throw ApiException.forbidden();};
+    var ids=entityManager.createQuery("select p.id from "+entity+" p where p.account.id=:id",Long.class).setParameter("id",account.getId()).getResultList();
+    if(ids.size()>1)throw ApiException.forbidden();
+    return new SessionResponse(account.getId(),ids.isEmpty()?null:ids.getFirst(),account.getBranchId(),account.activeBranchIds(),account.getRole(),account.getUsername(),true,account.isMustChangePassword());
   }
 
   // ===================== HÀM PHỤ =====================

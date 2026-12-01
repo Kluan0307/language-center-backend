@@ -1,0 +1,114 @@
+﻿[
+    {
+        "module":  "auth",
+        "test":  "invalidation.CacheInvalidatorConcurrencyTest",
+        "tests":  2,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "academic",
+        "test":  "invalidation.CacheInvalidatorConcurrencyTest",
+        "tests":  2,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "academic",
+        "test":  "invalidation.CacheCommitInvalidationTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "academic",
+        "test":  "performance.ReadCacheTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "academic",
+        "test":  "SessionFailureTest",
+        "tests":  4,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "academic",
+        "test":  "performance.RedisResilienceTest",
+        "tests":  8,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "finance",
+        "test":  "invalidation.CacheInvalidatorConcurrencyTest",
+        "tests":  2,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "finance",
+        "test":  "invalidation.CacheCommitInvalidationTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "finance",
+        "test":  "performance.ReadCacheTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "finance",
+        "test":  "SessionFailureTest",
+        "tests":  4,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "finance",
+        "test":  "performance.RedisResilienceTest",
+        "tests":  8,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "teaching",
+        "test":  "invalidation.CacheInvalidatorConcurrencyTest",
+        "tests":  2,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "teaching",
+        "test":  "invalidation.CacheCommitInvalidationTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    },
+    {
+        "module":  "teaching",
+        "test":  "SessionFailureTest",
+        "tests":  4,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0
+    }
+]

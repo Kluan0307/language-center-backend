@@ -1,0 +1,411 @@
+{
+  "query_block": {
+    "union_result": {
+      "using_temporary_table": false,
+      "query_specifications": [
+        {
+          "dependent": false,
+          "cacheable": true,
+          "query_block": {
+            "select_id": 1,
+            "cost_info": {
+              "query_cost": "103589.01"
+            },
+            "table": {
+              "table_name": "x",
+              "access_type": "ALL",
+              "rows_examined_per_scan": 920769,
+              "rows_produced_per_join": 920769,
+              "filtered": "100.00",
+              "cost_info": {
+                "read_cost": "11512.11",
+                "eval_cost": "92076.90",
+                "prefix_cost": "103589.01",
+                "data_read_per_join": "154M"
+              },
+              "used_columns": [
+                "student_id",
+                "branch_id",
+                "course_id",
+                "due_date",
+                "amount",
+                "receipt_paid",
+                "debt",
+                "credit",
+                "mismatch",
+                "aging",
+                "currency"
+              ],
+              "materialized_from_subquery": {
+                "using_temporary_table": true,
+                "dependent": false,
+                "cacheable": true,
+                "query_block": {
+                  "select_id": 2,
+                  "cost_info": {
+                    "query_cost": "354769.47"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "t",
+                        "access_type": "ALL",
+                        "rows_examined_per_scan": 10000,
+                        "rows_produced_per_join": 8999,
+                        "filtered": "90.00",
+                        "cost_info": {
+                          "read_cost": "100.25",
+                          "eval_cost": "900.00",
+                          "prefix_cost": "1000.25",
+                          "data_read_per_join": "9M"
+                        },
+                        "used_columns": [
+                          "id",
+                          "student_id",
+                          "student_name",
+                          "class_id",
+                          "class_name",
+                          "course_id",
+                          "course_name",
+                          "branch_id",
+                          "amount",
+                          "paid_amount",
+                          "currency",
+                          "due_date",
+                          "status"
+                        ],
+                        "attached_condition": "(`lc_rds456_sql`.`t`.`status` <> 'CANCELLED')"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "pr",
+                        "access_type": "ref",
+                        "possible_keys": [
+                          "<auto_key0>"
+                        ],
+                        "key": "<auto_key0>",
+                        "used_key_parts": [
+                          "tuition_id",
+                          "branch_id"
+                        ],
+                        "key_length": "18",
+                        "ref": [
+                          "lc_rds456_sql.t.id",
+                          "lc_rds456_sql.t.branch_id"
+                        ],
+                        "rows_examined_per_scan": 10,
+                        "rows_produced_per_join": 89999,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "22500.00",
+                          "eval_cost": "9000.00",
+                          "prefix_cost": "32500.25",
+                          "data_read_per_join": "3M"
+                        },
+                        "used_columns": [
+                          "tuition_id",
+                          "branch_id",
+                          "paid"
+                        ],
+                        "materialized_from_subquery": {
+                          "using_temporary_table": true,
+                          "dependent": false,
+                          "cacheable": true,
+                          "query_block": {
+                            "select_id": 5,
+                            "cost_info": {
+                              "query_cost": "2044.45"
+                            },
+                            "grouping_operation": {
+                              "using_temporary_table": true,
+                              "using_filesort": false,
+                              "table": {
+                                "table_name": "payments",
+                                "access_type": "ALL",
+                                "rows_examined_per_scan": 20202,
+                                "rows_produced_per_join": 2020,
+                                "filtered": "10.00",
+                                "cost_info": {
+                                  "read_cost": "1842.43",
+                                  "eval_cost": "202.02",
+                                  "prefix_cost": "2044.45",
+                                  "data_read_per_join": "236K"
+                                },
+                                "used_columns": [
+                                  "id",
+                                  "tuition_id",
+                                  "branch_id",
+                                  "amount",
+                                  "status"
+                                ],
+                                "attached_condition": "(`lc_rds456_sql`.`payments`.`status` = 'PAID')"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "cr",
+                        "access_type": "ref",
+                        "possible_keys": [
+                          "<auto_key0>"
+                        ],
+                        "key": "<auto_key0>",
+                        "used_key_parts": [
+                          "tuition_id",
+                          "branch_id"
+                        ],
+                        "key_length": "18",
+                        "ref": [
+                          "lc_rds456_sql.t.id",
+                          "lc_rds456_sql.t.branch_id"
+                        ],
+                        "rows_examined_per_scan": 10,
+                        "rows_produced_per_join": 920769,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "230192.30",
+                          "eval_cost": "92076.92",
+                          "prefix_cost": "354769.47",
+                          "data_read_per_join": "35M"
+                        },
+                        "used_columns": [
+                          "tuition_id",
+                          "branch_id",
+                          "corrected"
+                        ],
+                        "materialized_from_subquery": {
+                          "using_temporary_table": true,
+                          "dependent": false,
+                          "cacheable": true,
+                          "query_block": {
+                            "select_id": 6,
+                            "cost_info": {
+                              "query_cost": "2266.86"
+                            },
+                            "grouping_operation": {
+                              "using_temporary_table": true,
+                              "using_filesort": false,
+                              "nested_loop": [
+                                {
+                                  "table": {
+                                    "table_name": "c",
+                                    "access_type": "ALL",
+                                    "possible_keys": [
+                                      "idx_correction_tuition",
+                                      "idx_correction_payment"
+                                    ],
+                                    "rows_examined_per_scan": 13333,
+                                    "rows_produced_per_join": 2666,
+                                    "filtered": "20.00",
+                                    "cost_info": {
+                                      "read_cost": "1066.89",
+                                      "eval_cost": "266.66",
+                                      "prefix_cost": "1333.55",
+                                      "data_read_per_join": "333K"
+                                    },
+                                    "used_columns": [
+                                      "id",
+                                      "payment_id",
+                                      "tuition_id",
+                                      "branch_id",
+                                      "amount",
+                                      "type"
+                                    ],
+                                    "attached_condition": "((`lc_rds456_sql`.`c`.`type` in ('VOID','REFUND')) and (`lc_rds456_sql`.`c`.`payment_id` is not null))"
+                                  }
+                                },
+                                {
+                                  "table": {
+                                    "table_name": "p",
+                                    "access_type": "eq_ref",
+                                    "possible_keys": [
+                                      "PRIMARY",
+                                      "idx_payment_tuition"
+                                    ],
+                                    "key": "PRIMARY",
+                                    "used_key_parts": [
+                                      "id"
+                                    ],
+                                    "key_length": "8",
+                                    "ref": [
+                                      "lc_rds456_sql.c.payment_id"
+                                    ],
+                                    "rows_examined_per_scan": 1,
+                                    "rows_produced_per_join": 133,
+                                    "filtered": "5.00",
+                                    "cost_info": {
+                                      "read_cost": "666.65",
+                                      "eval_cost": "13.33",
+                                      "prefix_cost": "2266.86",
+                                      "data_read_per_join": "15K"
+                                    },
+                                    "used_columns": [
+                                      "id",
+                                      "tuition_id",
+                                      "branch_id",
+                                      "status"
+                                    ],
+                                    "attached_condition": "((`lc_rds456_sql`.`p`.`status` = 'PAID') and (`lc_rds456_sql`.`p`.`branch_id` = `lc_rds456_sql`.`c`.`branch_id`) and (`lc_rds456_sql`.`p`.`tuition_id` = `lc_rds456_sql`.`c`.`tuition_id`))"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "dependent": false,
+          "cacheable": true,
+          "query_block": {
+            "select_id": 7,
+            "cost_info": {
+              "query_cost": "1024358.01"
+            },
+            "grouping_operation": {
+              "using_filesort": true,
+              "cost_info": {
+                "sort_cost": "920769.00"
+              },
+              "table": {
+                "table_name": "x",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 920769,
+                "rows_produced_per_join": 920769,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "11512.11",
+                  "eval_cost": "92076.90",
+                  "prefix_cost": "103589.01",
+                  "data_read_per_join": "154M"
+                },
+                "used_columns": [
+                  "student_id",
+                  "branch_id",
+                  "course_id",
+                  "due_date",
+                  "amount",
+                  "receipt_paid",
+                  "debt",
+                  "credit",
+                  "mismatch",
+                  "aging",
+                  "currency"
+                ],
+                "materialized_from_subquery": {
+                  "sharing_temporary_table_with": {
+                    "select_id": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "dependent": false,
+          "cacheable": true,
+          "query_block": {
+            "select_id": 13,
+            "cost_info": {
+              "query_cost": "1024358.01"
+            },
+            "grouping_operation": {
+              "using_filesort": true,
+              "cost_info": {
+                "sort_cost": "920769.00"
+              },
+              "table": {
+                "table_name": "x",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 920769,
+                "rows_produced_per_join": 920769,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "11512.11",
+                  "eval_cost": "92076.90",
+                  "prefix_cost": "103589.01",
+                  "data_read_per_join": "154M"
+                },
+                "used_columns": [
+                  "student_id",
+                  "branch_id",
+                  "course_id",
+                  "due_date",
+                  "amount",
+                  "receipt_paid",
+                  "debt",
+                  "credit",
+                  "mismatch",
+                  "aging",
+                  "currency"
+                ],
+                "materialized_from_subquery": {
+                  "sharing_temporary_table_with": {
+                    "select_id": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "dependent": false,
+          "cacheable": true,
+          "query_block": {
+            "select_id": 19,
+            "cost_info": {
+              "query_cost": "1024358.01"
+            },
+            "grouping_operation": {
+              "using_filesort": true,
+              "cost_info": {
+                "sort_cost": "920769.00"
+              },
+              "table": {
+                "table_name": "x",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 920769,
+                "rows_produced_per_join": 920769,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "11512.11",
+                  "eval_cost": "92076.90",
+                  "prefix_cost": "103589.01",
+                  "data_read_per_join": "154M"
+                },
+                "used_columns": [
+                  "student_id",
+                  "branch_id",
+                  "course_id",
+                  "due_date",
+                  "amount",
+                  "receipt_paid",
+                  "debt",
+                  "credit",
+                  "mismatch",
+                  "aging",
+                  "currency"
+                ],
+                "materialized_from_subquery": {
+                  "sharing_temporary_table_with": {
+                    "select_id": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

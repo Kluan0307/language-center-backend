@@ -1,0 +1,17 @@
+{
+  "appliedAt": "2026-12-01T10:25:19.575Z",
+  "migration": "V036__report_performance_indexes.sql",
+  "indexes": [
+    "attendances\tidx_report_attendance_session\tclass_session_id,enrollment_id,status",
+    "class_sessions\tidx_report_completed_date\tstatus,session_date,class_id",
+    "enrollment_periods\tidx_report_enrollment_period\tenrollment_id,active_from,active_until",
+    "enrollments\tidx_report_enrollment_created\tenrolled_at,class_id,student_id",
+    "final_results\tidx_report_result_confirmed\tstate,confirmed_at,class_id,branch_id",
+    "lead_activities\tidx_report_lead_conversion\tlead_id,new_status,occurred_at,old_status",
+    "leads\tidx_report_lead_branch_created\tbranch_id,created_at,status",
+    "leads\tidx_report_lead_created\tcreated_at,branch_id",
+    "students\tidx_report_student_registered\tregistered_at,branch_id"
+  ],
+  "businessDataUnchanged": true,
+  "sha256": "b7c49938c6bd72a6b57907c9851db7998045e02b646ee0e6b793d0d3838e3234"
+}

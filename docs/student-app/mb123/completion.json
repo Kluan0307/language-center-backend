@@ -1,0 +1,61 @@
+{
+  "completedAt": "2026-11-26T06:59:17.702Z",
+  "scope": [
+    "MB1",
+    "MB2",
+    "MB3"
+  ],
+  "typecheck": "passed",
+  "unitTests": {
+    "passed": 119,
+    "failed": 0
+  },
+  "webExport": "passed",
+  "ui": {
+    "status": "passed",
+    "checks": [
+      "home provides three study shortcuts",
+      "home fits 360px",
+      "điểm số opens the selected enrollment directly",
+      "chooser intent cleared after điểm số",
+      "chuyên cần opens the selected enrollment directly",
+      "chooser intent cleared after chuyên cần",
+      "tài liệu opens the selected enrollment directly",
+      "chooser intent cleared after tài liệu",
+      "class shortcut preserves class identity",
+      "login preserves intended class chooser",
+      "empty history has a contact route",
+      "profile displays app version",
+      "anonymous connectivity check never authenticates",
+      "login and connectivity feedback fit 320px",
+      "home shortcuts fit 320px",
+      "no uncaught browser runtime exceptions"
+    ]
+  },
+  "regression": {
+    "status": "passed",
+    "checks": [
+      "measured class detail request count: 1",
+      "shared class context reuses one owned response",
+      "last published grade stays readable during temporary outage",
+      "manual refresh recovers without changing screens",
+      "forbidden response removes previously cached grades",
+      "resume outage keeps the unsent draft",
+      "resume does not return to login",
+      "reconnection preserves the draft",
+      "new account cannot see previous account class data",
+      "new account fetches fresh private data",
+      "no uncaught browser runtime exceptions"
+    ]
+  },
+  "usesSyntheticFixtures": true,
+  "realDatabaseChanged": false,
+  "environmentChanged": false,
+  "apkBuilt": false,
+  "physicalDeviceTested": false,
+  "installedApkVersion": "unknown",
+  "pending": [
+    "MB4–MB5 feature/state improvements",
+    "MB6 new version/build/install and physical acceptance"
+  ]
+}

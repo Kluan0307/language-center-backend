@@ -1,0 +1,30 @@
+{
+  "installedAt": "2026-12-01T14:14:38.127Z",
+  "redisHealthy": true,
+  "services": [
+    {
+      "service": "academic-service",
+      "image": "sha256:263fc636739b1226cf470a3149af681186f48d834ebf8c245fda017efaed4ab4"
+    },
+    {
+      "service": "finance-service",
+      "image": "sha256:99374473778c762d6ea176fb34183f84e7538924d1a828e164274fafabefc2f1"
+    },
+    {
+      "service": "redis",
+      "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+    }
+  ],
+  "rollback": [
+    {
+      "service": "academic-service",
+      "image": "sha256:1585a8ed55c6d5f32a98bc6d5ca7835bcc860d44568301b62685f24633994dc1",
+      "tag": "language-center/academic-service:local"
+    },
+    {
+      "service": "finance-service",
+      "image": "sha256:807b57f991097b2cb93a111b3be5204ff428affd9238c5271555d5a2c1355bf6",
+      "tag": "language-center/finance-service:local"
+    }
+  ]
+}

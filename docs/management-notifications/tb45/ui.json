@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": [
+    "opening bell does not mark messages read",
+    "bell offers recent messages and a full inbox",
+    "open marks only selected notification and retains return context",
+    "processed informational notification remains visible",
+    "reading inbox keeps business badge unchanged",
+    "unread filter uses backend count and rows",
+    "mark-all leaves arrivals after observation unread",
+    "revoked target never navigates to protected resource",
+    "inbox error does not claim zero unread",
+    "new identity sees only its authorized messages",
+    "notification page fits 390px",
+    "bell fits mobile header",
+    "popup fits mobile viewport",
+    "no uncaught browser errors or unhandled APIs"
+  ],
+  "errors": [],
+  "unhandled": [],
+  "syntheticOnly": true,
+  "paymentRequests": 0,
+  "uniqueReceipts": 0
+}

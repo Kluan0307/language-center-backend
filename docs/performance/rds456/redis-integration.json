@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-01T14:44:24.155Z",
+  "passed": true,
+  "realRedis": true,
+  "crossClientJsonRoundTrip": true,
+  "crossClientInvalidation": true,
+  "postCommitCrossOwnerInvalidation": true,
+  "rollbackPreservesCache": true,
+  "redisConnectionFailureFallsBack": true
+}
