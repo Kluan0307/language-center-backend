@@ -12,7 +12,7 @@ public record ExamDto(
     String examType,
     LocalDate examDate,
     BigDecimal weight,
-    BigDecimal maxScore,long version) {
+    BigDecimal maxScore,long version,Long classSessionId) {
   public static ExamDto of(Exam e) {
     return new ExamDto(
         e.getId(),
@@ -22,14 +22,14 @@ public record ExamDto(
         e.getExamType(),
         e.getExamDate(),
         e.getWeight(),
-        e.getMaxScore(),e.getVersion());
+        e.getMaxScore(),e.getVersion(),e.getClassSessionId());
   }
 
   public record Request(
       @NotNull @Positive Long classId,
       @NotBlank @Size(max = 255) String name,
       @NotBlank @Size(max = 50) String examType,
-      @NotNull LocalDate examDate,
+      LocalDate examDate,
       @NotNull
           @DecimalMin(value = "0", inclusive = false)
           @DecimalMax("100")
@@ -39,5 +39,11 @@ public record ExamDto(
           @DecimalMin(value = "0", inclusive = false)
           @DecimalMax("10000")
           @Digits(integer = 5, fraction = 2)
-          BigDecimal maxScore) {}
+          BigDecimal maxScore,
+      @Positive Long classSessionId) {
+    public Request(Long classId, String name, String examType, LocalDate examDate,
+        BigDecimal weight, BigDecimal maxScore) {
+      this(classId,name,examType,examDate,weight,maxScore,null);
+    }
+  }
 }

@@ -29,6 +29,8 @@ public class Exam extends BaseEntity {
   @Column(nullable = false)
   private LocalDate examDate;
 
+  private Long classSessionId;
+
   @Column(nullable = false, precision = 7, scale = 2)
   private BigDecimal weight;
 

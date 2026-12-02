@@ -55,7 +55,7 @@ public class GradingLegacyService {
     var m=new GradingMark();m.setId(g.getId());m.setActivityId(e.getId());m.setStudentId(g.getStudentId());m.setComponent(component.code());m.setScore(g.getScore());m.setStatus(Status.GRADED);m.setComment(g.getStudentComment());m.setVersion(g.getVersion()==null?0:g.getVersion());
     try{GradingRules.mark(spec.kind(),component,new Mark(g.getStudentId(),component.code(),null,Status.GRADED,g.getScore(),null,g.getStudentComment()));}catch(ApiException ex){blockers.add("Điểm cũ không phù hợp quy chế: "+e.getName());}marks.add(m);
    }
-   activities.add(a);sourceRows.add(Arrays.asList(e.getId(),e.getVersion(),e.getName(),e.getExamType(),e.getExamDate(),e.getMaxScore(),e.getWeight(),roster));
+   activities.add(a);sourceRows.add(Arrays.asList(e.getId(),e.getVersion(),e.getName(),e.getExamType(),e.getExamDate(),e.getMaxScore(),e.getWeight(),e.getClassSessionId(),roster));
   }
   var context=academic.evaluationContext(id,spec.minAttendancePercent()!=null);if(context==null||context.enrollments()==null||context.sessions()==null||context.attendance()==null)throw ApiException.bad("Nguồn học vụ chưa đủ để xem trước");
   var b=new GradingBinding();b.setClassId(id);b.setTemplateId(template.getId());b.setName(template.getName());
@@ -72,6 +72,7 @@ public class GradingLegacyService {
   var t=em.find(GradingTemplate.class,command.plan().templateId());var b=new GradingBinding();b.setClassId(id);b.setBranchId(c.branchId());b.setCourseId(c.courseId());b.setTemplateId(t.getId());b.setName(t.getName());b.setSpecification(t.getSpecification());b.setRevision(1);b.setAssignedBy(Users.current().accountId());b.setAssignedAt(LocalDateTime.now(BusinessTime.ZONE));em.persist(b);em.flush();
   var copied=new ArrayList<Object>();for(var mapping:command.plan().mappings()){
    var e=exams.findById(mapping.examId()).orElseThrow();var a=grading.create(id,new ActivityCommand(e.getName(),e.getExamDate(),List.of(mapping.component())));
+   em.find(GradingActivity.class,a.id()).setClassSessionId(e.getClassSessionId());
    var input=grades.findByExamId(e.getId()).stream().map(g->new Mark(g.getStudentId(),mapping.component(),null,Status.GRADED,g.getScore(),null,g.getStudentComment())).toList();
    if(!input.isEmpty())grading.save(id,a.id(),new SaveMarks(input,command.reason()));copied.add(Arrays.asList(e.getId(),a.id(),mapping.component(),input.size()));
   }

@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:3000",
+  "base": "http://127.0.0.1:3197",
   "error": "Filtered navigation remains active",
   "errors": [],
   "checks": [
@@ -236,38 +236,38 @@
       "type": "error",
       "args": [
         "%o\n\n%s",
-        "Error: Thông tin hiện chưa tải được. Vui lòng thử lại sau.\n    at request (about://React/Server/D:%5Choctap%5CKLTN%5Clanguage-center%5Clanguage-center-website%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C_00zy2j7c1l3uu._.js?0:479:15)\n    at getCatalog (about://React/Server/D:%5Choctap%5CKLTN%5Clanguage-center%5Clanguage-center-website%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C_00zy2j7c1l3uu._.js?1:487:18)\n    at Courses (about://React/Server/file:///D:/hoctap/KLTN/language-center/language-center-website/.next/dev/server/chunks/ssr/%255Broot-of-the-server%255D__117le4nk-w07m._.js?id=%255Bproject%255D/src/app/khoa-hoc/page.tsx+%255Bapp-rsc%255D+(ecmascript)?2:44:53)\n    at resolveErrorDev (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2029:105)\n    at processFullStringRow (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2548:29)\n    at processFullBinaryRow (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2507:9)\n    at processBinaryChunk (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2614:221)\n    at progress (http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2801:13)",
+        "Error: Thông tin hiện chưa tải được. Vui lòng thử lại sau.\n    at request (about://React/Server/D:%5Choctap%5CKLTN%5Clanguage-center%5Clanguage-center-website%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C_00zy2j7c1l3uu._.js?0:480:15)\n    at getCatalog (about://React/Server/D:%5Choctap%5CKLTN%5Clanguage-center%5Clanguage-center-website%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C_00zy2j7c1l3uu._.js?1:488:18)\n    at Courses (about://React/Server/D:%5Choctap%5CKLTN%5Clanguage-center%5Clanguage-center-website%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__117le4nk-w07m._.js?2:69:53)\n    at resolveErrorDev (http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2029:105)\n    at processFullStringRow (http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2548:29)\n    at processFullBinaryRow (http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2507:9)\n    at processBinaryChunk (http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2614:221)\n    at progress (http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2801:13)",
         "The above error occurred in the <Courses> component. It was handled by the <ErrorBoundaryHandler> error boundary."
       ]
     }
   ],
   "page": {
-    "url": "http://127.0.0.1:3000/khoa-hoc?audience=SECONDARY",
+    "url": "http://127.0.0.1:3197/khoa-hoc?audience=SECONDARY",
     "ready": "complete",
     "header": true,
-    "offset": "126.09375px",
+    "offset": "130.09375px",
     "scripts": [
-      "http://127.0.0.1:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
-      "http://127.0.0.1:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_1165-soo5tfpf._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/_1anvha4rlo79g._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/turbopack-_11q0wbt2n0d9y._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
-      "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/src_components_1m1x1yv8-ha0e._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/src_app_error_tsx_0ts9uj72u-_iy._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/src_components_1m1x1yv8-ha0e._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/src_app_error_tsx_0ts9uj72u-_iy._.js",
-      "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js"
+      "http://127.0.0.1:3197/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+      "http://127.0.0.1:3197/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_client_1165-soo5tfpf._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/_1anvha4rlo79g._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/turbopack-_11q0wbt2n0d9y._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+      "http://127.0.0.1:3197/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/src_components_1m1x1yv8-ha0e._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/src_app_error_tsx_0ts9uj72u-_iy._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/src_components_1m1x1yv8-ha0e._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/src_app_error_tsx_0ts9uj72u-_iy._.js",
+      "http://127.0.0.1:3197/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js"
     ],
-    "devError": "Runtime ErrorServerThông tin hiện chưa tải được. Vui lòng thử lại sau."
+    "devError": "Runtime ErrorServerThông tin hiện chưa tải được. Vui lòng thử lại sau.\nsrc\\lib\\catalog.ts (25:16) @ request\n  23 |   if(!response.ok)throw new CatalogUnavailable();  24 |   return await response.json() as T;> 25 |  }catch {throw new CatalogUnavailable();}     |                ^  26 | }  27 | export async function getCatalog(kind:Kind,params:Record<string,string|number>={}):Promise<CatalogPage>{  28 |  const query=new URLSearchParams(Object.entries(params).map(([k,v])=>[k,String(v)]));\nCall Stack 8"
   }
 }

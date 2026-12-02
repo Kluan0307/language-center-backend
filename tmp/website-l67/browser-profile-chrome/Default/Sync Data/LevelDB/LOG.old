@@ -1,2 +1,3 @@
-2026/11/20-15:14:42.075 9728 Creating DB D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\Sync Data\LevelDB since it was missing.
-2026/11/20-15:14:42.085 9728 Reusing MANIFEST D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/12/02-20:49:17.240 5c94 Reusing MANIFEST D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/12/02-20:49:17.240 5c94 Recovering log #3
+2026/12/02-20:49:17.240 5c94 Reusing old log D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\Sync Data\LevelDB/000003.log 

@@ -55,12 +55,19 @@ public class ExamService {
     evaluationLock.lock(c.id(),c.branchId());
     if(gradingBindings.existsById(c.id()))throw ApiException.conflict("Lớp dùng quy chế mới; tạo bài tại Đánh giá theo quy chế");
     Exam e = id == null ? new Exam() : locked(id);
-    if(id!=null&&policies.currentReferences(e.getClassId(),id)&&(!e.getExamDate().equals(r.examDate())||e.getMaxScore().compareTo(r.maxScore())!=0||e.getWeight().compareTo(r.weight())!=0))throw ApiException.conflict("Bài đang thuộc quy tắc đã xác nhận; quản lý điều chỉnh quy tắc trước, không sửa ngầm ngày/thang/trọng số");
     if (id != null && !e.getClassId().equals(r.classId()))
       throw ApiException.bad("Cannot move an exam to another class");
+    if (Boolean.TRUE.equals(c.closed())) throw ApiException.conflict("Lớp đã đóng.");
+    Long sessionId = r.classSessionId() == null ? e.getClassSessionId() : r.classSessionId();
+    boolean sessionChanged = !java.util.Objects.equals(e.getClassSessionId(), sessionId);
+    var date = sessionId == null ? r.examDate()
+        : sessionChanged ? academic.assessmentDate(c.id(),sessionId) : e.getExamDate();
+    if (date == null) throw ApiException.bad("Chọn buổi học cho bài kiểm tra.");
+    boolean timingChanged = sessionChanged || !date.equals(e.getExamDate());
+    if(id!=null&&policies.currentReferences(e.getClassId(),id)&&(timingChanged||e.getMaxScore().compareTo(r.maxScore())!=0||e.getWeight().compareTo(r.weight())!=0))throw ApiException.conflict("Bài đang thuộc quy tắc đã xác nhận; quản lý điều chỉnh quy tắc trước, không sửa ngầm lịch, thang điểm hoặc trọng số");
     if (id != null
         && (grades.existsByExamId(id) || e.getRosterFrozenAt() != null)
-        && (!e.getExamDate().equals(r.examDate())
+        && (timingChanged
             || e.getMaxScore().compareTo(r.maxScore()) != 0
             || e.getWeight().compareTo(r.weight()) != 0))
       throw ApiException.conflict("Cannot change scoring rules after grades exist");
@@ -68,7 +75,8 @@ public class ExamService {
     e.setClassId(c.id());
     e.setName(r.name().trim());
     e.setExamType(r.examType().trim());
-    e.setExamDate(r.examDate());
+    e.setExamDate(date);
+    e.setClassSessionId(sessionId);
     e.setWeight(r.weight());
     e.setMaxScore(r.maxScore());
     if (id == null) {

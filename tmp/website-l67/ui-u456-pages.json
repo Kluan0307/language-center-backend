@@ -3,126 +3,126 @@
     {
       "route": "/khoa-hoc",
       "width": 320,
-      "h1": "30px",
-      "firstCardTop": 800.96875
+      "h1": "28px",
+      "firstCardTop": 771.96875
     },
     {
       "route": "/chuong-trinh",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chi-nhanh",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/giao-vien",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/khoa-hoc/giao-tiep-a1",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chuong-trinh/tieng-anh",
       "width": 320,
-      "h1": "30px",
-      "firstCardTop": 533.453125
+      "h1": "28px",
+      "firstCardTop": 520.953125
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 320,
-      "h1": "30px",
-      "firstCardTop": 1313.140625
+      "h1": "28px",
+      "firstCardTop": 1288.640625
     },
     {
       "route": "/giao-vien/giao-vien-an",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/tu-van",
       "width": 320,
-      "h1": "30px",
-      "formTop": 405.46875
+      "h1": "28px",
+      "formTop": 354.96875
     },
     {
       "route": "/gioi-thieu",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chinh-sach-bao-mat",
       "width": 320,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/khoa-hoc",
       "width": 390,
-      "h1": "30px",
-      "firstCardTop": 772.171875
+      "h1": "28px",
+      "firstCardTop": 743.171875
     },
     {
       "route": "/chuong-trinh",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chi-nhanh",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/giao-vien",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/khoa-hoc/giao-tiep-a1",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chuong-trinh/tieng-anh",
       "width": 390,
-      "h1": "30px",
-      "firstCardTop": 503.0625
+      "h1": "28px",
+      "firstCardTop": 490.5625
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 390,
-      "h1": "30px",
-      "firstCardTop": 1286.890625
+      "h1": "28px",
+      "firstCardTop": 1262.390625
     },
     {
       "route": "/giao-vien/giao-vien-an",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/tu-van",
       "width": 390,
-      "h1": "30px",
-      "formTop": 367.96875
+      "h1": "28px",
+      "formTop": 354.96875
     },
     {
       "route": "/gioi-thieu",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/chinh-sach-bao-mat",
       "width": 390,
-      "h1": "30px"
+      "h1": "28px"
     },
     {
       "route": "/khoa-hoc",
       "width": 768,
       "h1": "30px",
-      "firstCardTop": 576.875
+      "firstCardTop": 552.875
     },
     {
       "route": "/chuong-trinh",
@@ -148,13 +148,13 @@
       "route": "/chuong-trinh/tieng-anh",
       "width": 768,
       "h1": "30px",
-      "firstCardTop": 479.859375
+      "firstCardTop": 483.28125
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 768,
       "h1": "30px",
-      "firstCardTop": 1217.4375
+      "firstCardTop": 1198.46875
     },
     {
       "route": "/giao-vien/giao-vien-an",
@@ -165,7 +165,7 @@
       "route": "/tu-van",
       "width": 768,
       "h1": "30px",
-      "formTop": 301.671875
+      "formTop": 293.671875
     },
     {
       "route": "/gioi-thieu",
@@ -181,7 +181,7 @@
       "route": "/khoa-hoc",
       "width": 1024,
       "h1": "31.744px",
-      "firstCardTop": 579.0625
+      "firstCardTop": 560.65625
     },
     {
       "route": "/chuong-trinh",
@@ -207,13 +207,13 @@
       "route": "/chuong-trinh/tieng-anh",
       "width": 1024,
       "h1": "31.744px",
-      "firstCardTop": 434.046875
+      "firstCardTop": 464.671875
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 1024,
       "h1": "31.744px",
-      "firstCardTop": 863.984375
+      "firstCardTop": 858.296875
     },
     {
       "route": "/giao-vien/giao-vien-an",
@@ -224,7 +224,7 @@
       "route": "/tu-van",
       "width": 1024,
       "h1": "31.744px",
-      "formTop": 303.859375
+      "formTop": 301.453125
     },
     {
       "route": "/gioi-thieu",
@@ -240,7 +240,7 @@
       "route": "/khoa-hoc",
       "width": 1280,
       "h1": "39.68px",
-      "firstCardTop": 642.078125
+      "firstCardTop": 630.078125
     },
     {
       "route": "/chuong-trinh",
@@ -266,13 +266,13 @@
       "route": "/chuong-trinh/tieng-anh",
       "width": 1280,
       "h1": "39.68px",
-      "firstCardTop": 497.0625
+      "firstCardTop": 549.453125
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 1280,
       "h1": "39.68px",
-      "firstCardTop": 927
+      "firstCardTop": 929
     },
     {
       "route": "/giao-vien/giao-vien-an",
@@ -283,7 +283,7 @@
       "route": "/tu-van",
       "width": 1280,
       "h1": "39.68px",
-      "formTop": 366.875
+      "formTop": 370.875
     },
     {
       "route": "/gioi-thieu",
@@ -299,7 +299,7 @@
       "route": "/khoa-hoc",
       "width": 1366,
       "h1": "42.346px",
-      "firstCardTop": 645.390625
+      "firstCardTop": 633.390625
     },
     {
       "route": "/chuong-trinh",
@@ -325,13 +325,13 @@
       "route": "/chuong-trinh/tieng-anh",
       "width": 1366,
       "h1": "42.346px",
-      "firstCardTop": 500.375
+      "firstCardTop": 554.375
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 1366,
       "h1": "42.346px",
-      "firstCardTop": 930.3125
+      "firstCardTop": 932.3125
     },
     {
       "route": "/giao-vien/giao-vien-an",
@@ -342,7 +342,7 @@
       "route": "/tu-van",
       "width": 1366,
       "h1": "42.346px",
-      "formTop": 370.1875
+      "formTop": 374.1875
     },
     {
       "route": "/gioi-thieu",
@@ -358,7 +358,7 @@
       "route": "/khoa-hoc",
       "width": 1440,
       "h1": "44px",
-      "firstCardTop": 647.46875
+      "firstCardTop": 635.46875
     },
     {
       "route": "/chuong-trinh",
@@ -384,13 +384,13 @@
       "route": "/chuong-trinh/tieng-anh",
       "width": 1440,
       "h1": "44px",
-      "firstCardTop": 502.453125
+      "firstCardTop": 556.453125
     },
     {
       "route": "/chi-nhanh/chi-nhanh-1",
       "width": 1440,
       "h1": "44px",
-      "firstCardTop": 932.390625
+      "firstCardTop": 934.390625
     },
     {
       "route": "/giao-vien/giao-vien-an",
@@ -401,7 +401,7 @@
       "route": "/tu-van",
       "width": 1440,
       "h1": "44px",
-      "formTop": 372.265625
+      "formTop": 376.265625
     },
     {
       "route": "/gioi-thieu",

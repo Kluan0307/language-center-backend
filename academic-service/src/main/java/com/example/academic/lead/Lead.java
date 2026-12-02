@@ -10,7 +10,8 @@ import lombok.*;
 @Entity
 @Table(
     name = "leads",
-    indexes = @Index(name = "idx_lead_followup", columnList = "branch_id,status,next_contact_at"))
+    indexes = @Index(name = "idx_lead_followup", columnList = "branch_id,status,next_contact_at"),
+    uniqueConstraints = @UniqueConstraint(name = "uk_leads_phone", columnNames = "phone"))
 @Getter
 @Setter
 public class Lead extends BaseEntity {

@@ -16,7 +16,10 @@ public class GradingController {
  @GetMapping("/classes/{classId}/binding") public BindingView binding(@PathVariable Long classId){return service.binding(classId);}
  @PutMapping("/classes/{classId}/binding") @PreAuthorize("hasAnyRole('SUPER_ADMIN','ADMIN')") public BindingView assign(@PathVariable Long classId,@Valid @RequestBody Assignment r){return service.assign(classId,r);}
  @GetMapping("/classes/{classId}/activities") public List<ActivityView> list(@PathVariable Long classId){return service.activities(classId);}
- @PostMapping("/classes/{classId}/activities") public ActivityView create(@PathVariable Long classId,@Valid @RequestBody ActivityCommand r){return service.create(classId,r);}
+ @PostMapping("/classes/{classId}/activities") public ActivityView create(@PathVariable Long classId,@Valid @RequestBody ActivityCommand r){
+  if(r.classSessionId()==null)throw com.example.teaching.common.ApiException.bad("Chọn buổi học cho bài đánh giá.");
+  return service.create(classId,r);
+ }
  @PatchMapping("/classes/{classId}/activities/{id}") public ActivityView edit(@PathVariable Long classId,@PathVariable Long id,@Valid @RequestBody ActivityEdit r){return service.edit(classId,id,r);}
  @GetMapping("/classes/{classId}/activities/{id}/sheet") public Sheet sheet(@PathVariable Long classId,@PathVariable Long id){return service.sheet(classId,id);}
  @PutMapping("/classes/{classId}/activities/{id}/marks") public Sheet marks(@PathVariable Long classId,@PathVariable Long id,@Valid @RequestBody SaveMarks r){return service.save(classId,id,r);}

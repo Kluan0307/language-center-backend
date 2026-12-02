@@ -25,6 +25,17 @@ public class AcademicDirectory {
 
   public record Detail(SchoolClass schoolClass) {}
 
+  public record ClassSession(Long classId, java.time.LocalDate sessionDate, String status) {}
+
+  public java.time.LocalDate assessmentDate(Long classId, Long sessionId) {
+    var session = api.get(base + "/api/v1/academic/sessions/" + sessionId, ClassSession.class);
+    if (session == null || !classId.equals(session.classId()) || session.sessionDate() == null
+        || !("SCHEDULED".equals(session.status()) || "COMPLETED".equals(session.status()))) {
+      throw ApiException.bad("Chọn một buổi học hợp lệ của lớp.");
+    }
+    return session.sessionDate();
+  }
+
   public record Student(Long id, String fullName, Long enrollmentId, String source) {
     public Student(Long id, String name) {
       this(id, name, null, "UNRESOLVED");

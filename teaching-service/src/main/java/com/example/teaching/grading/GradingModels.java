@@ -29,14 +29,17 @@ public final class GradingModels {
       @NotBlank @Size(min=3,max=500) String reason) {}
   public record BindingView(Long classId,Long branchId,Long courseId,long revision,String templateId,
       String name,Spec spec,boolean locked,LocalDateTime assignedAt) {}
-  public record ActivityCommand(@NotBlank @Size(max=160) String name,@NotNull LocalDate date,
+  public record ActivityCommand(@NotBlank @Size(max=160) String name,LocalDate date,
       @NotEmpty @Size(max=20) List<@NotBlank String> components,@Positive Long retakeOf,
-      @Positive Long conversionId,@Size(max=1000) List<@NotNull @Positive Long> studentIds) {
+      @Positive Long conversionId,@Size(max=1000) List<@NotNull @Positive Long> studentIds,@Positive Long classSessionId) {
+    public ActivityCommand(String name,LocalDate date,List<String> components,Long retakeOf,Long conversionId,List<Long> studentIds){this(name,date,components,retakeOf,conversionId,studentIds,null);}
     public ActivityCommand(String name,LocalDate date,List<String> components){this(name,date,components,null,null,null);}
   }
   public record ActivityView(Long id,Long classId,String name,LocalDate date,List<String> components,
-      boolean rosterFrozen,int rosterSize,Long retakeOf,Long conversionId,long version) {}
-  public record ActivityEdit(@NotNull @PositiveOrZero Long expectedVersion,@NotBlank @Size(max=160) String name,@NotNull LocalDate date,@NotBlank @Size(min=3,max=500) String reason) {}
+      boolean rosterFrozen,int rosterSize,Long retakeOf,Long conversionId,long version,Long classSessionId) {}
+  public record ActivityEdit(@NotNull @PositiveOrZero Long expectedVersion,@NotBlank @Size(max=160) String name,LocalDate date,@NotBlank @Size(min=3,max=500) String reason,@Positive Long classSessionId) {
+    public ActivityEdit(Long expectedVersion,String name,LocalDate date,String reason){this(expectedVersion,name,date,reason,null);}
+  }
   public record Mark(@NotNull @Positive Long studentId,@NotBlank String component,
       @PositiveOrZero Long expectedVersion,@NotNull Status status,
       @Digits(integer=5,fraction=2) BigDecimal score,Level level,

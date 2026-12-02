@@ -11,6 +11,7 @@ public class GradingActivity {
  @Column(nullable=false) private Long classId;
  @Column(nullable=false,length=160) private String name;
  @Column(nullable=false) private LocalDate assessmentDate;
+ private Long classSessionId;
  @Column(nullable=false,columnDefinition="TEXT") private String components;
  private LocalDateTime rosterFrozenAt;
  private Long retakeOf;

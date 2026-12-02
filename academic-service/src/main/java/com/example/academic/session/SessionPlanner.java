@@ -110,16 +110,25 @@ public class SessionPlanner {
 
   @Transactional(readOnly = true)
   public PageResponse<SessionDto> list(int page,int size,Long branch,Long classId,Long teacher,ClassSession.Status status,LocalDate from,LocalDate to,boolean allAssigned) {
+    return list(page,size,branch,classId,teacher,status,from,to,allAssigned,false);
+  }
+
+  @Transactional(readOnly = true)
+  public PageResponse<SessionDto> list(int page,int size,Long branch,Long classId,Long teacher,ClassSession.Status status,LocalDate from,LocalDate to,boolean allAssigned,boolean classAgenda) {
     var selected=scope.selection(branch,allAssigned);
     if (from != null && to != null && from.isAfter(to))
       throw ApiException.bad("Từ ngày không được sau đến ngày");
+    boolean ownClassAgenda = false;
     if (classId != null) {
       var c = classes.findById(classId).orElseThrow(ApiException::missing);
       scope.check(c.getBranchId());
+      var user=Users.current();
+      ownClassAgenda=classAgenda && user.profileId()!=null && Objects.equals(user.profileId(),c.getTeacherId());
     }
     if (Users.current().role() == Role.TEACHER) {
       teacher = Users.current().profileId();
       if (teacher == null) throw ApiException.forbidden();
+      if (ownClassAgenda) teacher = null;
     }
     Specification<ClassSession> spec =
         Query.<ClassSession>all().and((r,q,b)->selected==null?b.conjunction():selected.isEmpty()?b.disjunction():r.get("schoolClass").get("branchId").in(selected))

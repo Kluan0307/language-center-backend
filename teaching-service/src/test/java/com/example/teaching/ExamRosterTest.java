@@ -101,6 +101,15 @@ class ExamRosterTest {
   }
 
   @Test
+  void selectedSessionProvidesTheDateAndIsPersisted() {
+    when(academic.assessmentDate(9L, 42L)).thenReturn(today.plusDays(3));
+    var saved = exams.save(null,
+        new ExamDto.Request(9L, "Session exam", "FINAL", today, BigDecimal.ONE, BigDecimal.TEN, 42L));
+    assertEquals(today.plusDays(3), saved.examDate());
+    assertEquals(42L, examRows.findById(saved.id()).orElseThrow().getClassSessionId());
+  }
+
+  @Test
   void dateAndRulesCannotChangeAfterFirstGrade() {
     save(11L);
     assertThrows(

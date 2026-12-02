@@ -17,4 +17,8 @@ public interface LeadRepository extends JpaRepository<Lead, Long>, JpaSpecificat
   Optional<Lead> lock(@Param("id") Long id);
 
   boolean existsByConvertedStudentId(Long studentId);
+
+  boolean existsByPhone(String phone);
+
+  boolean existsByPhoneAndIdNot(String phone, Long id);
 }

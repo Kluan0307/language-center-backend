@@ -32,10 +32,7 @@ public class WebsiteIntakeService {
   private final EntityManager em;
 
   public static String normalizePhone(String input){
-    String phone=input==null?"":input.replaceAll("[\\s.()-]","");
-    if(phone.startsWith("+84"))phone="0"+phone.substring(3);
-    if(!phone.matches("0[35789][0-9]{8}"))throw ApiException.bad("Nhập số điện thoại di động Việt Nam hợp lệ.");
-    return phone;
+    return com.example.academic.lead.LeadPhone.normalize(input);
   }
   public static String hash(String input){
     try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(input.getBytes(StandardCharsets.UTF_8)));}
@@ -80,11 +77,14 @@ public class WebsiteIntakeService {
     limiter.take("phone:"+phoneHash,3,Duration.ofHours(1));
     var ids=jdbc.queryForList("""
       select id from leads where branch_id=? and status in ('NEW','CONTACTED','CONSULTING')
-      and replace(replace(replace(replace(replace(replace(phone,' ',''),'-',''),'.',''),'(',''),')',''),'+84','0')=?
+      and phone=?
       order by id desc limit 1
       """,Long.class,branch.getId(),phone);
     Lead lead=ids.isEmpty()?new Lead():em.find(Lead.class,ids.getFirst(),LockModeType.PESSIMISTIC_WRITE);
     boolean fresh=lead.getId()==null;
+    if (fresh && leads.existsByPhone(phone)) {
+      throw ApiException.conflict("Yêu cầu chưa thể tiếp nhận. Vui lòng liên hệ trung tâm để được hỗ trợ.");
+    }
     var recipient=routing.choose(branch.getId(),fresh?null:lead.getAssignedTo());
     Long oldOwner=lead.getAssignedTo();String oldOwnerName=lead.getAssignedToName();
     lead.setAssignedTo(recipient.id());lead.setAssignedToName(recipient.name());

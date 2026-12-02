@@ -1,2 +1,3 @@
-2026/11/20-15:14:42.201 1ac Creating DB D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\shared_proto_db\metadata since it was missing.
-2026/11/20-15:14:42.210 1ac Reusing MANIFEST D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\shared_proto_db\metadata/MANIFEST-000001
+2026/12/02-20:49:17.369 50b4 Reusing MANIFEST D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\shared_proto_db\metadata/MANIFEST-000001
+2026/12/02-20:49:17.370 50b4 Recovering log #3
+2026/12/02-20:49:17.370 50b4 Reusing old log D:\hoctap\KLTN\language-center\language-center-backend\language-center-backend\tmp\website-l67\browser-profile-chrome\Default\shared_proto_db\metadata/000003.log 

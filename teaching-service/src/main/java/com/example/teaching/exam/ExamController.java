@@ -35,6 +35,8 @@ public class ExamController {
 
   @PostMapping
   public ExamDto create(@Valid @RequestBody ExamDto.Request r) {
+    if (r.classSessionId() == null)
+      throw com.example.teaching.common.ApiException.bad("Chọn buổi học cho bài kiểm tra.");
     return service.save(null, r);
   }
 

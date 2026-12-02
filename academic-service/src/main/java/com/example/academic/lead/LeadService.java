@@ -135,8 +135,12 @@ public class LeadService {
     Long branch = id == null ? scope.create(r.branchId()) : l.getBranchId();
     if (id == null) branches.lock(branch);
     l.setBranchId(branch);
+    String phone = LeadPhone.normalize(r.phone());
+    boolean duplicate = id == null ? repository.existsByPhone(phone)
+        : repository.existsByPhoneAndIdNot(phone, id);
+    if (duplicate) throw ApiException.conflict("Số điện thoại đã được sử dụng cho một hồ sơ tư vấn.");
     l.setFullName(r.fullName().trim());
-    l.setPhone(r.phone().trim());
+    l.setPhone(phone);
     l.setEmail(r.email());
     l.setSource(r.source());
     l.setDesiredLevel(r.desiredLevel());

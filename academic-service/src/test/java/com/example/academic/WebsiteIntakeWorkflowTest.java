@@ -72,7 +72,27 @@ class WebsiteIntakeWorkflowTest {
   @Test void inactiveStaffFallsBackToAssignedAdmin(){jdbc.update("update staffs set work_status='INACTIVE'");service.submit(request());assertEquals(201L,leads.findAll().getFirst().getAssignedTo());}
   @Test void noRecipientDoesNotClaimSuccess(){jdbc.update("update accounts set status=false");var e=assertThrows(ApiException.class,()->service.submit(request()));assertEquals(503,e.getStatus().value());assertEquals(0,leads.count());assertEquals(0,inquiries.count());}
   @Test void courseAndBranchMustMatch(){actor();var other=branch("CN2","chi-nhanh-2");person(103L,"STAFF",other.getId());SecurityContextHolder.clearContext();var r=request();var wrong=new WebsiteIntakeDto.Request(r.requestId(),r.fullName(),r.phone(),null,"chi-nhanh-2","tieng-anh","giao-tiep",null,null,true,"");assertThrows(ApiException.class,()->service.submit(wrong));assertEquals(0,leads.count());}
-  @Test void requestsAtDifferentBranchesRemainSeparate(){service.submit(request());actor();var other=branch("CN2","chi-nhanh-2");person(103L,"STAFF",other.getId());SecurityContextHolder.clearContext();service.submit(request(UUID.randomUUID().toString(),"0901234567","chi-nhanh-2","Nguyễn An"));assertEquals(2,leads.count());assertEquals(Set.of(branch.getId(),other.getId()),new HashSet<>(leads.findAll().stream().map(Lead::getBranchId).toList()));}
+  @Test void samePhoneCannotCreateLeadAtAnotherBranch() {
+    service.submit(request());
+    actor();
+    var other = branch("CN2", "chi-nhanh-2");
+    person(103L, "STAFF", other.getId());
+    SecurityContextHolder.clearContext();
+    var error = assertThrows(ApiException.class, () -> service.submit(
+        request(UUID.randomUUID().toString(), "84 901 234 567", "chi-nhanh-2", "Nguyễn An")));
+    assertEquals(409, error.getStatus().value());
+    assertEquals(1, leads.count());
+  }
+
+  @Test void staffCannotCreateAnotherLeadWithSameNormalizedPhone() {
+    service.submit(request());
+    actor();
+    var duplicate = new LeadDto.Request(
+        "Nguyễn Bình", "+84 901.234.567", null, "REFERRAL", null, null, null, branch.getId(), null);
+    var error = assertThrows(ApiException.class, () -> leadService.save(null, duplicate));
+    assertEquals(409, error.getStatus().value());
+    assertEquals(1, leads.count());
+  }
   @Test void durablePhoneQuotaAndValidationAreEnforced(){for(int i=0;i<3;i++)service.submit(request());var e=assertThrows(ApiException.class,()->service.submit(request()));assertEquals(429,e.getStatus().value());assertEquals(3,inquiries.count());assertThrows(ApiException.class,()->WebsiteIntakeService.normalizePhone("hello"));assertThrows(ApiException.class,()->WebsiteIntakeService.normalizePhone("123"));}
   @Test void draftCourseCannotBeSubmitted(){var p=publications.findByKindAndSourceId(Kind.COURSE,course.getId()).orElseThrow();p.setState(State.DRAFT);em.flush();assertThrows(ApiException.class,()->service.submit(request()));assertEquals(0,leads.count());}
   @Test void publicTeachersNeedPublicationAndActiveMembership(){actor();jdbc.update("insert into accounts(id,username,status,role) values(301,'teacher',true,'TEACHER')");jdbc.update("insert into teachers(id,account_id,full_name,specialization,qualification,work_status) values(1,301,'Giáo viên An','GE','Thạc sĩ','ACTIVE')");jdbc.update("insert into account_branches(account_id,branch_id,status) values(301,?,true)",branch.getId());assertTrue(teachers.list(0,12,null).items().isEmpty());var p=teachers.edit(new WebsiteTeacherService.Edit(1L,0L,"giao-vien-an",State.PUBLISHED,"Nội dung được duyệt","Giao tiếp",null,false));assertNull(teachers.detail("giao-vien-an").qualification());teachers.edit(new WebsiteTeacherService.Edit(1L,p.getVersion(),"giao-vien-an",State.PUBLISHED,"Nội dung được duyệt","Giao tiếp",null,true));assertEquals("Thạc sĩ",teachers.detail("giao-vien-an").qualification());jdbc.update("update teachers set work_status='INACTIVE'");assertTrue(teachers.list(0,12,null).items().isEmpty());assertThrows(ApiException.class,()->teachers.detail("giao-vien-an"));assertFalse(Arrays.stream(WebsiteTeacherService.Profile.class.getRecordComponents()).anyMatch(c->List.of("accountId","phone","email","teacherId").contains(c.getName())));}

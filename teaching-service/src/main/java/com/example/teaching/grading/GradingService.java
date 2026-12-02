@@ -56,10 +56,17 @@ public class GradingService {
   b.setRevision(b.getRevision()+1);b.setTemplateId(t.getId());b.setName(t.getName());b.setSpecification(t.getSpecification());b.setAssignedBy(Users.current().accountId());b.setAssignedAt(now());bindings.saveAndFlush(b);event(classId,"CLASS_ASSIGNMENT",r.reason(),before,view(b));return view(b);
  }
  private List<String> components(GradingActivity a){return Arrays.asList(a.getComponents().split(","));}
- private ActivityView view(GradingActivity a){return new ActivityView(a.getId(),a.getClassId(),a.getName(),a.getAssessmentDate(),components(a),a.getRosterFrozenAt()!=null,a.getCandidates().size(),a.getRetakeOf(),a.getConversionId(),a.getVersion());}
+ private ActivityView view(GradingActivity a){return new ActivityView(a.getId(),a.getClassId(),a.getName(),a.getAssessmentDate(),components(a),a.getRosterFrozenAt()!=null,a.getCandidates().size(),a.getRetakeOf(),a.getConversionId(),a.getVersion(),a.getClassSessionId());}
  public ActivityView edit(Long classId,Long id,ActivityEdit r){var c=school(classId,true);barriers.mutable(classId,c.branchId());writeGuard.check(classId);var a=activity(classId,id);em.refresh(a,LockModeType.PESSIMISTIC_WRITE);if(a.getVersion()!=r.expectedVersion())throw ApiException.conflict("Bài đánh giá đã đổi; tải lại");if(a.getRosterFrozenAt()!=null||!marks(id).isEmpty())throw ApiException.conflict("Đã bắt đầu nhập kết quả; không được đổi ngày hoặc thông tin bài");
   for(var record:em.createQuery("select i from GradingLegacyImport i where i.classId=:id",GradingLegacyImport.class).setParameter("id",classId).getResultList())for(var copy:json.readTree(record.getSnapshot()).get("copies"))if(copy.get(1).asLong()==id)throw ApiException.conflict("Bài được sao chép đối chiếu từ dữ liệu cũ; giữ nguyên dấu vết nguồn");
-  reason(r.reason());var before=view(a);a.setName(r.name().trim());a.setAssessmentDate(r.date());em.flush();event(classId,"ACTIVITY_EDITED",r.reason(),before,view(a));return view(a);
+  reason(r.reason());var before=view(a);
+  Long sessionId=r.classSessionId()==null?a.getClassSessionId():r.classSessionId();
+  LocalDate date=sessionId==null?(r.date()==null?a.getAssessmentDate():r.date()):
+      Objects.equals(sessionId,a.getClassSessionId())?a.getAssessmentDate():academic.assessmentDate(classId,sessionId);
+  if(a.getRetakeOf()!=null&&date.isBefore(activity(classId,a.getRetakeOf()).getAssessmentDate()))
+    throw ApiException.bad("Buổi thi lại không được trước ngày bài gốc.");
+  a.setName(r.name().trim());a.setAssessmentDate(date);a.setClassSessionId(sessionId);
+  em.flush();event(classId,"ACTIVITY_EDITED",r.reason(),before,view(a));return view(a);
  }
  @Transactional(readOnly=true) public List<ActivityView> activities(Long id){school(id,false);return em.createQuery("select a from GradingActivity a where a.classId=:id order by a.assessmentDate desc,a.id desc",GradingActivity.class).setParameter("id",id).setMaxResults(200).getResultList().stream().map(this::view).toList();}
  public ActivityView create(Long id,ActivityCommand r){
@@ -68,8 +75,10 @@ public class GradingService {
   if(s.kind()==Kind.INTERNAL&&r.components().size()!=1)throw ApiException.bad("Mỗi bài điểm nội bộ thuộc một thành phần quy chế");
   long count=em.createQuery("select count(a) from GradingActivity a where a.classId=:id",Long.class).setParameter("id",id).getSingleResult();if(count>=200)throw ApiException.bad("Lớp có tối đa 200 bài đánh giá");
   if(r.conversionId()!=null){if(s.kind()!=Kind.TOEIC_LR)throw ApiException.bad("Bảng quy đổi này chỉ dành cho TOEIC L&R");conversions.require(r.conversionId());}
-  var a=new GradingActivity();a.setClassId(id);a.setName(r.name().trim());a.setAssessmentDate(r.date());a.setComponents(String.join(",",r.components()));a.setCreatedBy(Users.current().accountId());a.setConversionId(r.conversionId());
-  if(r.retakeOf()!=null){var original=activity(id,r.retakeOf());if(original.getRetakeOf()!=null||original.getRosterFrozenAt()==null||r.date().isBefore(original.getAssessmentDate())||!new HashSet<>(components(original)).equals(new HashSet<>(r.components())))throw ApiException.bad("Thi lại phải tham chiếu bài gốc đã chốt danh sách, đúng thành phần và không trước ngày bài gốc");
+  LocalDate date=r.classSessionId()==null?r.date():academic.assessmentDate(id,r.classSessionId());
+  if(date==null)throw ApiException.bad("Chọn buổi học cho bài đánh giá.");
+  var a=new GradingActivity();a.setClassId(id);a.setName(r.name().trim());a.setAssessmentDate(date);a.setClassSessionId(r.classSessionId());a.setComponents(String.join(",",r.components()));a.setCreatedBy(Users.current().accountId());a.setConversionId(r.conversionId());
+  if(r.retakeOf()!=null){var original=activity(id,r.retakeOf());if(original.getRetakeOf()!=null||original.getRosterFrozenAt()==null||date.isBefore(original.getAssessmentDate())||!new HashSet<>(components(original)).equals(new HashSet<>(r.components())))throw ApiException.bad("Thi lại phải tham chiếu bài gốc đã chốt danh sách, đúng thành phần và không trước ngày bài gốc");
    var selected=r.studentIds()==null?original.getCandidates().stream().map(GradingActivity.Candidate::getStudentId).toList():r.studentIds();if(selected.isEmpty()||new HashSet<>(selected).size()!=selected.size()||selected.stream().anyMatch(student->original.getCandidates().stream().noneMatch(x->x.getStudentId().equals(student))))throw ApiException.bad("Danh sách thi lại không thuộc bài gốc");
    for(var candidate:original.getCandidates())if(selected.contains(candidate.getStudentId()))a.getCandidates().add(new GradingActivity.Candidate(candidate.getStudentId(),candidate.getStudentName(),candidate.getEnrollmentId()));a.setRetakeOf(original.getId());a.setRosterFrozenAt(now());
   }else if(r.studentIds()!=null)throw ApiException.bad("Chỉ chọn riêng học viên cho bài thi lại");
