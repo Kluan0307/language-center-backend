@@ -24,6 +24,8 @@ async function run(){
  const plan=await api('academic',admin,'/classes/'+school.id+'/duration-plan');await api('academic',admin,'/classes/'+school.id+'/duration-plan','PUT',{expectedRevision:plan.revision,source:'CUSTOM',expectedMinutes:60,reason});
  pass('New class references real course, teacher, room, admission policy and a 60-minute duration plan');
  let lead=await api('academic',staff,'/leads','POST',{fullName:'Học viên nghiệm thu Q6',phone:'09'+String(Date.now()).slice(-8),branchId,interestedCourseId:courseId,preferredClassId:school.id,source:'ACCEPTANCE'});
+ await api('academic',staff,'/leads','POST',{fullName:'Hồ sơ trùng',phone:'+84 '+lead.phone.slice(1),branchId,source:'ACCEPTANCE'},409);
+ pass('Lead phone uniqueness rejects an equivalent international-format number');
  lead=await api('academic',staff,'/leads/'+lead.id+'/status','PATCH',{version:lead.version,status:'CONTACTED',note:reason});
  let selection={leadVersion:lead.version,mode:'ENROLL',classId:school.id,acknowledgeSimilarProfiles:false};
  let preview=await api('academic',staff,'/leads/'+lead.id+'/intake/preview','POST',selection);assert.ok(preview.blockers.length>0);
@@ -74,7 +76,8 @@ async function run(){
  await api('teaching',admin,'/grading/classes/'+school.id+'/binding','PUT',{templateId:template.id,expectedRevision:0,reason});
  let activity,records;
  for(const component of template.spec.components){
-  activity=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities','POST',{name:'Đánh giá Q6 · '+component.name,date,components:[component.code]});
+  activity=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities','POST',{name:'Đánh giá Q6 · '+component.name,classSessionId:session.id,components:[component.code]});
+  assert.equal(activity.classSessionId,session.id);assert.equal(activity.date,session.sessionDate);
   records=[{studentId:intake.studentId,component:component.code,expectedVersion:null,status:'GRADED',score:component.maxScore,level:null,comment:'Hoàn thành mục tiêu khóa học'}];
   await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/marks','PUT',{records,reason});
  }
@@ -98,5 +101,5 @@ async function run(){
  evidence.finalResultId=result.id;evidence.finalOutcome=result.outcome;evidence.billAmount=Number(tuition.amount);evidence.finalBalance=0;
 }
 (async()=>{let failure,cleaned=false,unchanged=false;try{await run();}catch(e){failure=e;stack.logs();fs.writeFileSync(path.join(stack.folder,'failure.txt'),e.stack);console.error(e.message);}finally{try{await stack.cleanup();cleaned=true;}catch(e){failure??=e;console.error('Cleanup failed: '+e.message);}try{unchanged=before===stack.digest();assert.ok(unchanged,'Source business data changed');}catch(e){failure??=e;}}
- const report={checkedAt:new Date().toISOString(),status:failure?'failed':'passed',checks,evidence,realServices:['auth','academic','teaching','finance'],syntheticApiResponses:false,isolatedFullDatabaseClone:true,externalProvidersDisabled:true,sourceBusinessTables:stack.sourceTables,sourceBusinessDataUnchanged:unchanged,temporaryResourcesCleaned:cleaned,failure:failure?.message??null};const out=path.join(root,'docs/management-ux/ql6');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'integration.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));if(failure)process.exitCode=1;
+ const report={checkedAt:new Date().toISOString(),status:failure?'failed':'passed',checks,evidence,realServices:['auth','academic','teaching','finance'],syntheticApiResponses:false,isolatedFullDatabaseClone:true,externalProvidersDisabled:true,sourceBusinessTables:stack.sourceTables,sourceBusinessDataUnchanged:unchanged,temporaryResourcesCleaned:cleaned,failure:failure?.message??null};const out=path.join(root,'docs/management-ux/ql6');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'current-integration.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));if(failure)process.exitCode=1;
 })().finally(()=>clearInterval(keepAlive));

@@ -26,6 +26,8 @@ module.exports=(options={})=>{
    const env=Object.fromEntries(original.Config.Env.map(v=>[v.slice(0,v.indexOf('=')),v.slice(v.indexOf('=')+1)]));
    Object.assign(env,{DB_URL:'jdbc:mysql://ql6-mysql:3306/'+db+'?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh',DB_USERNAME:user,DB_PASSWORD:password,DB_POOL_SIZE:'3',JWT_SECRET:jwt,AUTH_BOOTSTRAP_ENABLED:'false',ACADEMIC_SEED_BRANCHES_ENABLED:'false',NOTIFICATION_JOBS_ENABLED:'false',NOTIFICATIONS_PUSH_ENABLED:'false',PAYMENT_JOBS_ENABLED:'false',VNPAY_ENABLED:'false',VNPAY_TMN_CODE:'',VNPAY_HASH_SECRET:'',EXPO_PUSH_ACCESS_TOKEN:'',CLOUDINARY_API_SECRET:'',CLOUDINARY_API_KEY:'',CLOUDINARY_ENABLED:'false'});
    for(const [s,p] of Object.entries(ports))env[s.replace('-service','').toUpperCase()+'_URL']='http://'+names[s]+':'+p;
+   // This network has no Redis instance. Keep acceptance traffic isolated from live cache generations.
+   Object.assign(env,{READ_CACHE_ENABLED:'false',READ_CACHE_PROVIDER:'caffeine',CACHE_INVALIDATION_TRANSACTIONS_ENABLED:'false'});
    Object.assign(env,options.environment??{});
    const args=['create','--name',names[service],'--label','lc.acceptance=ql6','--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','640m','--tmpfs','/tmp:rw,size=67108864,mode=1777','--tmpfs','/app/data/documents:rw,uid=10001,gid=10001,size=16777216','-p','127.0.0.1::'+port];
    for(const [k,v] of Object.entries(env))args.push('-e',k+'='+v);args.push(options.images?.[service]??original.Image);safe(args);created.push(names[service]);safe(['start',names[service]]);bases[service.split('-')[0]]='http://'+safe(['port',names[service],String(port)]).trim();
