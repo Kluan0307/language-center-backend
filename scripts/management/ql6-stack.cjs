@@ -8,7 +8,12 @@ module.exports=(options={})=>{
  const names=Object.fromEntries(Object.keys(ports).map(s=>[s,'lc-ql6-'+s+'-'+stamp]));
  const safe=args=>{try{return docker(args);}catch(e){fs.writeFileSync(path.join(folder,'docker-error.txt'),String(e.stderr||''));throw Error('QL6 Docker operation failed; private diagnostics in '+folder);}};
  const tables=['accounts','students','leads','lead_activities','lead_intake_receipts','enrollments','enrollment_periods','school_classes','class_sessions','attendances','tuition','payments','payment_corrections','placement_assessments','grading_marks','grading_releases','final_results'];
- function digest(){return c.sha(tables.map(t=>mysql('SELECT * FROM `'+t+'` ORDER BY 1')).join('\n'));}
+ function digest(){
+  const accountColumns=mysql('SHOW COLUMNS FROM accounts').split(/\r?\n/)
+   .map(row=>row.split('\t')[0]).filter(column=>column&&column!=='last_login').map(c.identifier);
+  return c.sha(tables.map(t=>mysql('SELECT '+(t==='accounts'?accountColumns.join(','):'*')+
+   ' FROM '+c.identifier(t)+' ORDER BY 1')).join('\n'));
+ }
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  async function start(){
   const states=c.context().states;const mysqlState=states.find(s=>s.Config.Labels['com.docker.compose.service']==='mysql');

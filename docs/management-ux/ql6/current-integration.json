@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T16:41:52.706Z",
+  "checkedAt": "2026-12-02T17:13:49.790Z",
   "status": "passed",
   "checks": [
     "Five accounts authenticate on isolated Auth; no source sessions created",
@@ -14,8 +14,8 @@
     "Replacement full receipt, correction history and MySQL net cash reconcile to tuition",
     "Real revenue/debt report agrees with receipt-minus-void SQL totals",
     "Teacher finance, unassigned admin branch and staff grade access denied by real backends",
-    "Actual-session attendance replays without duplicates, blocks unauthorized/stale changes and reconciles 60 taught minutes",
-    "Real grading calculates PASS; teacher submits, manager approves/publishes and published marks lock",
+    "Teacher corrects assigned attendance with an audited reason; stale writes fail and taught minutes remain unchanged",
+    "Teacher enters and corrects draft marks; manager approves/publishes and published marks lock",
     "Published results finalize once and Academic completion links exact result without changing financial balance",
     "Manager closes completed class with verified results; staff denied and close replay creates no new revision"
   ],

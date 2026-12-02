@@ -146,9 +146,8 @@ public class AttendanceService {
         || (correction && request.version() == null))
       throw ApiException.conflict("Buổi học đã thay đổi. Hãy tải lại trước khi lưu");
     String reason = request.reason() == null ? null : request.reason().trim();
-    if (correction
-        && (!manager() || reason == null || reason.length() < 3 || reason.length() > 500))
-      throw ApiException.bad("Admin phải nhập lý do sửa điểm danh từ 3 đến 500 ký tự");
+    if (correction && (reason == null || reason.length() < 3 || reason.length() > 500))
+      throw ApiException.bad("Nhập lý do sửa điểm danh từ 3 đến 500 ký tự");
     var user = Users.current();
     for (var item : request.records()) {
       var a = saved.get(item.enrollmentId());

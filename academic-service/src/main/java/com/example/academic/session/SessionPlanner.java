@@ -52,9 +52,11 @@ public class SessionPlanner {
   public boolean canAttend(ClassSession s) {
     if (s.getStatus() == ClassSession.Status.CANCELLED || s.getSessionDate().isAfter(today()))
       return false;
-    if (s.getStatus() == ClassSession.Status.COMPLETED) return manager();
-    if (s.getSchoolClass().getStatus() == SchoolClass.Status.FINISHED) return false;
     var u = Users.current();
+    // Corrections are available to the teacher assigned to the actual session.
+    if (s.getStatus() == ClassSession.Status.COMPLETED && manager()) return true;
+    if (s.getSchoolClass().getStatus() == SchoolClass.Status.FINISHED) return false;
+    if (s.getStatus() == ClassSession.Status.COMPLETED && u.role() != Role.TEACHER) return false;
     return u.role() != Role.TEACHER || Objects.equals(u.profileId(), s.getTeacherId());
   }
 

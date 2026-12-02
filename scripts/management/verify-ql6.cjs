@@ -69,9 +69,14 @@ async function run(){
  const attendance={classId:school.id,sessionId:session.id,sessionDate:date,version:sheet.version,records:[{enrollmentId:enrollment.id,status:'PRESENT',hasPermission:false}]};
  sheet=await api('academic',teacher,'/attendances/bulk','POST',attendance);assert.equal(sheet.records[0].saved,true);
  const attendanceReplay=await api('academic',teacher,'/attendances/bulk','POST',attendance);assert.equal(attendanceReplay.version,sheet.version);assert.equal(attendanceReplay.records.length,1);
- const changedAttendance={...attendance,records:[{enrollmentId:enrollment.id,status:'ABSENT',hasPermission:false}],reason};await api('academic',teacher,'/attendances/bulk','POST',changedAttendance,403);await api('academic',admin,'/attendances/bulk','POST',changedAttendance,409);
+ const changedAttendance={...attendance,records:[{enrollmentId:enrollment.id,status:'LATE',hasPermission:false}],reason};
+ await api('academic',teacher,'/attendances/bulk','POST',changedAttendance,409);
+ await api('academic',teacher,'/attendances/bulk','POST',{...changedAttendance,version:sheet.version,reason:undefined},400);
+ sheet=await api('academic',teacher,'/attendances/bulk','POST',{...changedAttendance,version:sheet.version});
+ assert.equal(sheet.records[0].status,'LATE');
+ assert.equal((await api('academic',admin,'/sessions/'+session.id+'/attendance-changes'))[0].newStatus,'LATE');
  const duration=await api('academic',admin,'/classes/'+school.id+'/duration-progress');assert.equal(duration.taughtMinutes,60);assert.equal(duration.timeReadyForClosure,true);
- pass('Actual-session attendance replays without duplicates, blocks unauthorized/stale changes and reconciles 60 taught minutes');
+ pass('Teacher corrects assigned attendance with an audited reason; stale writes fail and taught minutes remain unchanged');
  const templates=await api('teaching',admin,'/grading/templates'),template=templates.find(t=>t.code==='INTERNAL');assert.ok(template);
  await api('teaching',admin,'/grading/classes/'+school.id+'/binding','PUT',{templateId:template.id,expectedRevision:0,reason});
  let activity,records;
@@ -82,11 +87,15 @@ async function run(){
   await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/marks','PUT',{records,reason});
  }
  assert.ok(activity&&records);
+ const gradedSheet=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/sheet');
+ const updated=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/marks','PUT',
+  {records:[{...records[0],expectedVersion:gradedSheet.records[0].version,score:9}],reason});
+ assert.equal(Number(updated.records[0].score),9);
  let outcome=await api('teaching',teacher,'/grading/classes/'+school.id+'/preview');assert.equal(outcome.report.students.length,1);assert.equal(outcome.report.students[0].academicStatus,'PASS');
  const action=async(actor,kind,p,expected=200)=>api('teaching',actor,'/grading/classes/'+school.id+'/workflow/'+kind,'POST',{requestId:key(),expectedRevision:p.workflow.revision,fingerprint:p.fingerprint,reason},expected);
  outcome=await action(teacher,'SUBMIT',outcome);await action(teacher,'APPROVE',outcome,403);outcome=await action(admin,'APPROVE',outcome);outcome=await action(admin,'PUBLISH',outcome);assert.equal(outcome.workflow.state,'PUBLISHED');
  await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/marks','PUT',{records,reason},409);
- pass('Real grading calculates PASS; teacher submits, manager approves/publishes and published marks lock');
+ pass('Teacher enters and corrects draft marks; manager approves/publishes and published marks lock');
  const completion=await api('teaching',admin,'/grading/classes/'+school.id+'/completion/preview','POST');assert.deepEqual(completion.blockers,[]);
  const confirm={requestId:key(),fingerprint:completion.fingerprint,reason};const results=await api('teaching',admin,'/grading/classes/'+school.id+'/completion/confirm','POST',confirm);const replayResults=await api('teaching',admin,'/grading/classes/'+school.id+'/completion/confirm','POST',confirm);
  // MySQL DATETIME(6) rounds Java nanoseconds. Compare identity/revision/content,

@@ -67,14 +67,14 @@ async function run(){
  const attendance={classId:school.id,sessionId:session.id,sessionDate:date,version:sheet.version,records:[{enrollmentId:enrollment.id,status:'PRESENT',hasPermission:false}]};
  sheet=await api('academic',teacher,'/attendances/bulk','POST',attendance);assert.equal(sheet.records[0].saved,true);
  const attendanceReplay=await api('academic',teacher,'/attendances/bulk','POST',attendance);assert.equal(attendanceReplay.version,sheet.version);assert.equal(attendanceReplay.records.length,1);
- const changedAttendance={...attendance,records:[{enrollmentId:enrollment.id,status:'ABSENT',hasPermission:false}],reason};await api('academic',teacher,'/attendances/bulk','POST',changedAttendance,403);await api('academic',admin,'/attendances/bulk','POST',changedAttendance,409);
+ const changedAttendance={...attendance,records:[{enrollmentId:enrollment.id,status:'ABSENT',hasPermission:false}],reason};await api('academic',teacher,'/attendances/bulk','POST',changedAttendance,409);await api('academic',admin,'/attendances/bulk','POST',changedAttendance,409);
  const duration=await api('academic',admin,'/classes/'+school.id+'/duration-progress');assert.equal(duration.taughtMinutes,60);assert.equal(duration.timeReadyForClosure,true);
  pass('Actual-session attendance replays without duplicates, blocks unauthorized/stale changes and reconciles 60 taught minutes');
  const templates=await api('teaching',admin,'/grading/templates'),template=templates.find(t=>t.code==='INTERNAL');assert.ok(template);
  await api('teaching',admin,'/grading/classes/'+school.id+'/binding','PUT',{templateId:template.id,expectedRevision:0,reason});
  let activity,records;
  for(const component of template.spec.components){
-  activity=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities','POST',{name:'Đánh giá Q6 · '+component.name,date,components:[component.code]});
+  activity=await api('teaching',teacher,'/grading/classes/'+school.id+'/activities','POST',{name:'Đánh giá Q6 · '+component.name,classSessionId:session.id,components:[component.code]});
   records=[{studentId:intake.studentId,component:component.code,expectedVersion:null,status:'GRADED',score:component.maxScore,level:null,comment:'Hoàn thành mục tiêu khóa học'}];
   await api('teaching',teacher,'/grading/classes/'+school.id+'/activities/'+activity.id+'/marks','PUT',{records,reason});
  }

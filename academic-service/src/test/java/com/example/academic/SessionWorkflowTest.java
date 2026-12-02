@@ -296,7 +296,9 @@ class SessionWorkflowTest {
     assertThrows(ApiException.class, () -> attendance.summary(c.getId()));
     var saved = attendance.bulk(bulk(s, e, Attendance.Status.PRESENT, null, s.getVersion()));
     assertEquals(ClassSession.Status.COMPLETED, saved.sessionStatus());
-    assertFalse(saved.canEdit());
+    assertTrue(saved.canEdit());
+    var corrected = attendance.bulk(bulk(s, e, Attendance.Status.LATE, "Cập nhật giờ đến", saved.version()));
+    assertEquals(Attendance.Status.LATE, corrected.records().getFirst().status());
   }
 
   @Test
@@ -321,12 +323,14 @@ class SessionWorkflowTest {
     assertThrows(
         ApiException.class,
         () -> planner.cancel(s.getId(), new SessionDto.Action("Cancel learned", s.getVersion())));
+    actor(Role.TEACHER, 1L, a, List.of(a));
     assertThrows(
         ApiException.class,
         () -> attendance.bulk(bulk(s, e, Attendance.Status.ABSENT, null, s.getVersion())));
     var previous = s.getVersion();
     attendance.bulk(bulk(s, e, Attendance.Status.ABSENT, "Correct attendance", previous));
     assertTrue(s.getVersion() > previous);
+    actor(Role.ADMIN, 1L, a, List.of(a));
     assertEquals(1, attendance.changes(s.getId()).size());
     assertEquals(Attendance.Status.PRESENT, attendance.changes(s.getId()).getFirst().oldStatus());
     assertThrows(
